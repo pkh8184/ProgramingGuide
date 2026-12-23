@@ -43,7 +43,7 @@ public class HelloCode : MonoBehaviour
 }
 ```
 
-지금은 전체를 이해하지 않아도 된다. `Debug.Log("문구");`가 Console 창에 문구를 출력한다는 것만 알면 된다.
+지금은 전체를 이해하지 않아도 된다. 각 줄의 뜻은 [코드 읽는 법](code-structure.html)에서 설명한다.
 
 ## 실행하기
 

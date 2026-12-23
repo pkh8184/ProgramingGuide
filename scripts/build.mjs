@@ -4,7 +4,8 @@ import path from 'node:path';
 import { Marked } from 'marked';
 import hljs from 'highlight.js/lib/core';
 import csharp from 'highlight.js/lib/languages/csharp';
-import { parseInfo, scriptName } from './snippets.mjs';
+import { dictHeading, explain, incomplete, loadDictionary, undocumented } from './dictionary.mjs';
+import { extractSnippets, parseInfo, scriptName } from './snippets.mjs';
 
 hljs.registerLanguage('csharp', csharp);
 
@@ -16,6 +17,8 @@ const PREVIEW = `<div class="game">
 <canvas id="game" width="960" height="540" tabindex="0" role="img" aria-label="코인 러시 미리 해보기. WASD나 방향키로 움직인다."></canvas>
 </div>`;
 
+const dictionary = loadDictionary(slugs);
+let current = '';
 let headings = [];
 let checks = 0;
 const marked = new Marked({
@@ -25,9 +28,13 @@ const marked = new Marked({
       if (info.lang !== 'csharp') return `<pre class="form"><code>${esc(text)}</code></pre>\n`;
       const name = info.isFile ? `${scriptName(text)}.cs` : info.error ? `오류가 나는 코드 (${info.error})` : '예제';
       const copy = info.error ? '' : '<button type="button" class="copy">복사</button>';
-      return `<figure class="code${info.error ? ' bad' : ''}"><figcaption><span>${name}</span>${copy}</figcaption><pre><code>${hljs.highlight(text, { language: 'csharp' }).value}</code></pre></figure>\n`;
+      return `<figure class="code${info.error ? ' bad' : ''}"><figcaption><span>${name}</span>${copy}</figcaption><pre><code>${hljs.highlight(text, { language: 'csharp' }).value}</code></pre></figure>\n${info.error ? '' : explain(text, dictionary, current, info.isFile)}`;
     },
-    heading({ tokens, depth }) {
+    heading({ tokens, depth, text }) {
+      if (depth === 3 && current.startsWith('dict-')) {
+        const { name, id } = dictHeading(text);
+        return `<h3 id="${id}">${esc(name)}</h3>\n`;
+      }
       const html = this.parser.parseInline(tokens);
       if (depth !== 2) return `<h${depth}>${html}</h${depth}>\n`;
       const id = `s${headings.length + 1}`;
@@ -50,10 +57,11 @@ const pages = new Map();
 for (const slug of slugs) {
   const source = fs.readFileSync(`content/${slug}.md`, 'utf8');
   const [, title, summary, body] = source.match(/^# (.+)\r?\n> (.+)\r?\n([\s\S]*)$/);
+  current = slug;
   headings = [];
   checks = 0;
   const html = marked.parse(body).replace('<p>{{preview}}</p>', PREVIEW);
-  const text = body.replace(/\]\([^)]*\)/g, ']').replace(/[#>*`|[\]{}]/g, ' ').replace(/\s+/g, ' ');
+  const text = body.replace(/^(### .+?) \{.+\}$/gm, '$1').replace(/\]\([^)]*\)/g, ']').replace(/[#>*`|[\]{}]/g, ' ').replace(/\s+/g, ' ');
   pages.set(slug, { slug, title, summary, html, headings, text, hasGame: html.includes('id="game"') });
 }
 
@@ -130,12 +138,17 @@ slugs.forEach((slug, i) => {
   const p = pages.get(slug);
   fs.writeFileSync(`dist/${slug}.html`, layout({ title: `${p.title} - Unity C# 가이드`, description: p.summary, slug, main: article(p, i), game: p.hasGame }));
 });
-fs.writeFileSync('dist/search-index.js', `window.PAGES = ${JSON.stringify([...pages.values()].map(({ slug, title, summary, text }) => ({ slug, title, summary, text })))};\n`);
+fs.writeFileSync('dist/search-index.js', `window.PAGES = ${JSON.stringify([...pages.values()].map(({ slug, title, summary, text }) => ({ slug, title, summary, text, names: dictionary.filter((d) => d.slug === slug).flatMap((d) => [d.name, ...d.name.split('.')].map((n) => [n.toLowerCase(), d.id])) })))};\n`);
 
 const broken = [];
+const snippets = slugs.flatMap((slug) => extractSnippets(fs.readFileSync(`content/${slug}.md`, 'utf8')).map((s) => ({ ...s, slug })));
+broken.push(...undocumented(snippets, dictionary), ...incomplete(slugs));
 for (const file of fs.readdirSync('dist').filter((f) => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join('dist', file), 'utf8');
-  for (const [, href] of html.matchAll(/href="([^"#:]+)"/g)) if (!fs.existsSync(path.join('dist', href))) broken.push(`${file} -> ${href}`);
+  for (const [, href, id] of html.matchAll(/href="([^"#:]+)(?:#([^"]+))?"/g)) {
+    const target = path.join('dist', href);
+    if (!fs.existsSync(target) || (id && !fs.readFileSync(target, 'utf8').includes(`id="${id}"`))) broken.push(`${file} -> ${href}${id ? `#${id}` : ''}`);
+  }
   if (html.includes('{{')) broken.push(`${file}: 바뀌지 않은 {{ }}`);
 }
 const unused = fs.readdirSync('content').filter((f) => f.endsWith('.md') && !slugs.includes(f.slice(0, -3)));

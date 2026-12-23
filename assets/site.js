@@ -74,13 +74,14 @@
       const title = p.title.toLowerCase();
       const all = `${title} ${p.summary} ${p.text}`.toLowerCase();
       if (!words.every((w) => all.includes(w))) return 0;
-      return words.reduce((n, w) => n + (title === w ? 100 : title.includes(w) || (p.slug === 'errors' && /^cs\d/.test(w)) ? 50 : 0) + Math.min(all.split(w).length - 1, 20), 1);
+      return words.reduce((n, w) => n + (title === w ? 100 : p.names.some(([n]) => n === w) ? 80 : title.includes(w) || (p.slug === 'errors' && /^cs\d/.test(w)) ? 50 : 0) + Math.min(all.split(w).length - 1, 20), 1);
     };
     const found = pages.map((p) => [score(p), p]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 12);
     $('results').replaceChildren(...found.map(([, p]) => {
       const a = document.createElement('a');
       const small = document.createElement('small');
-      a.href = `${p.slug}.html`;
+      const id = p.names.find(([n]) => n === words[0])?.[1];
+      a.href = `${p.slug}.html${id ? `#${encodeURIComponent(id)}` : ''}`;
       small.textContent = p.summary;
       a.append(p.title, small);
       return a;

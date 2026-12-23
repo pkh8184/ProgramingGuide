@@ -18,6 +18,7 @@ const engine = path.join(data, 'Managed/UnityEngine');
 const refs = [
   path.join(data, 'NetStandard/ref/2.1.0/netstandard.dll'),
   ...fs.readdirSync(engine).filter((f) => /^UnityEngine.*\.dll$/.test(f)).map((f) => path.join(engine, f)),
+  path.join(engine, 'UnityEditor.CoreModule.dll'),
   ...['Unity.InputSystem', 'Unity.TextMeshPro', 'UnityEngine.UI'].map((n) => path.join(packages, `${n}.dll`)),
 ];
 
@@ -32,7 +33,7 @@ for (const file of fs.readdirSync('content').filter((f) => f.endsWith('.md'))) {
     const line = `#line ${s.line} "${file}"\n`;
     const source = s.isFile
       ? `namespace ${ns} {\n${line}${s.code}\n}`
-      : `namespace ${ns} { using UnityEngine; using System.Collections.Generic; class Body : MonoBehaviour { void Run() {\n${line}${s.code}\n} } }`;
+      : `namespace ${ns} { using UnityEngine; using UnityEngine.InputSystem; using UnityEngine.SceneManagement; using TMPro; using System.Collections.Generic; class Body : MonoBehaviour { void Run(${s.given.join(', ')}) {\n${line}${s.code}\n} } }`;
     const out = path.join(work, `${good.length + bad.length}.cs`);
     fs.writeFileSync(out, source);
     (s.error ? bad : good).push({ ...s, file, out });

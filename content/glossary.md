@@ -13,13 +13,18 @@
 | [배열](list.html) | 개수가 정해진 데이터 묶음 |
 | [리스트](list.html) | 개수를 바꿀 수 있는 데이터 묶음 |
 | [인덱스](list.html) | 묶음에서 몇 번째인지 나타내는 숫자. 0부터 시작한다 |
-| [메서드](method.html) | 코드를 묶어 이름을 붙인 것. 함수 |
-| [매개변수](method.html) | 메서드가 받는 데이터 |
-| [호출](method.html) | 메서드를 실행하는 것 |
-| [클래스](class.html) | 변수와 메서드를 묶은 설계도 |
+| [함수](method.html) | 코드를 묶어 이름을 붙인 것. 메서드라고도 부른다 |
+| [매개변수](method.html) | 함수가 받는 데이터 |
+| [호출](method.html) | 함수를 실행하는 것 |
+| [클래스](class.html) | 변수와 함수를 묶은 설계도 |
 | [객체](class.html) | 클래스로 만든 실제 데이터 |
-| [상속](class.html) | 다른 클래스의 기능을 물려받는 것 |
+| [MonoBehaviour](monobehaviour.html) | 물체에 붙일 수 있는 스크립트의 기본 클래스 |
+| [상속](monobehaviour.html) | 다른 클래스의 기능을 물려받는 것 |
 | [접근 제한자](access.html) | 다른 클래스가 쓸 수 있는지 정하는 것 |
+| [속성](inspector.html) | `[SerializeField]`처럼 변수 앞에 붙이는 설정 |
+| [using](using.html) | 다른 네임스페이스의 클래스를 쓰겠다고 알리는 줄 |
+| [코루틴](dict-using.html) | 중간에 기다렸다가 이어서 실행할 수 있는 함수 |
+| [인터페이스](dict-type.html) | 정해진 함수를 만들겠다는 약속 |
 | [네임스페이스](namespace.html) | 클래스를 묶어 구분하는 이름 |
 | [주석](study-guide.html) | 실행되지 않는 메모. `//` 뒤에 적는다 |
 

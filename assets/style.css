@@ -56,6 +56,14 @@ pre code { font: inherit; }
 .code figcaption { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 8px 0 20px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
 .copy { min-height: 36px; padding: 0 12px; background: none; border: 0; border-radius: 6px; color: var(--soft); }
 .copy:hover { background: #26262b; color: var(--ink); }
+.explain { margin: -8px 0 32px; font-size: 15px; }
+.explain summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.explain summary::before { content: '▸'; color: var(--muted); }
+.explain[open] summary::before { content: '▾'; }
+.explain .table { margin: 0 0 16px; }
+.explain table { font-size: 15px; }
+.explain td:first-child { width: 38%; }
+.explain p { margin: 8px 0 2px; color: var(--muted); }
 .bad { border-color: #6d2938; }
 .bad figcaption { color: #ff8ea1; border-color: #6d2938; }
 .form { margin: 16px 0; background: #0f1a15; border-radius: 10px; color: #b9f5d8; }
