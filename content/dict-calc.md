@@ -133,7 +133,7 @@ Debug.Log(direction.x);   // 1
 Vector2 direction = Vector2.zero;   // 처음에는 멈춤
 ```
 
-### Vector3.right {\bVector3\.right\b}
+### Vector3.right {\bVector3\.(right|left|up|down)\b}
 오른쪽으로 1만큼을 뜻하는 `(1, 0, 0)`. `Vector3.left`, `Vector3.up`, `Vector3.down`도 있다.
 
 ```csharp
@@ -161,3 +161,58 @@ Debug.Log(transform.rotation);
 ```csharp
 transform.rotation = Quaternion.identity;   // 회전을 없앰
 ```
+
+## 더 많은 시간
+
+### Time.time {\bTime\.time\b}
+게임이 시작된 뒤 지난 시간(초).
+
+### Time.unscaledDeltaTime {\bTime\.unscaledDeltaTime\b}
+이전 프레임부터 걸린 실제 시간. `timeScale`이 0이어도 흐른다. 일시 정지 창에 쓴다.
+
+### StopAllCoroutines {\bStopAllCoroutines\b}
+이 스크립트에서 실행 중인 코루틴을 모두 멈춘다.
+
+## 더 많은 계산
+
+### Mathf.Abs {\bMathf\.Abs\b}
+음수를 양수로 바꾼다. 방향과 관계없이 크기만 볼 때 쓴다.
+
+### Mathf.Min, Mathf.Max {\bMathf\.(Min|Max)\b}
+두 값 중 작은 값, 큰 값을 고른다.
+
+### Mathf.Clamp01 {\bMathf\.Clamp01\b}
+값을 0부터 1 사이로 맞춘다.
+
+### Mathf.MoveTowards {\bMathf\.MoveTowards\b}
+현재 값에서 목표 값으로 정한 만큼 다가간다. 일정한 빠르기로 바뀐다.
+
+### Mathf.Lerp {\bMathf\.Lerp\b}
+두 값 사이의 값을 비율로 구한다. 0은 앞의 값, 1은 뒤의 값이다.
+
+### Mathf.Approximately {\bMathf\.Approximately\b}
+소수 두 개가 거의 같은지 확인한다. 소수는 `==`로 비교하면 틀릴 수 있다.
+
+### Mathf.Sin, Mathf.Cos {\bMathf\.(Sin|Cos)\b}
+각도에 따라 -1과 1 사이를 부드럽게 오가는 값. 흔들림이나 원 모양에 쓴다.
+
+### Mathf.PI {\bMathf\.PI\b}
+원주율. 한 바퀴는 `Mathf.PI * 2f`다.
+
+### Vector3.Distance {\bVector3\.Distance\b}
+두 위치 사이의 거리.
+
+### sqrMagnitude {\.sqrMagnitude\b}
+길이의 제곱. 거리를 비교만 할 때 쓴다.
+
+### Vector2.ClampMagnitude {\bVector2\.ClampMagnitude\b}
+방향은 그대로 두고 길이가 정한 값을 넘지 않게 한다.
+
+### Random.insideUnitCircle {\bRandom\.insideUnitCircle\b}
+반지름 1인 원 안의 무작위 위치.
+
+### Vector3.one {\bVector3\.one\b}
+`(1, 1, 1)`. 크기를 원래대로 되돌릴 때 쓴다.
+
+### z {\.z\b}
+`Vector3`의 깊이 값.

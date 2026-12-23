@@ -43,4 +43,13 @@
 | [태그](collision.html) | 물체를 구분하는 이름표 |
 | [프리팹](prefab.html) | 물체를 파일로 저장한 것 |
 | [UI](ui-text.html) | 점수, 버튼처럼 화면에 표시되는 정보 |
+| [프로퍼티](property.html) | 읽기와 쓰기 권한을 따로 정하는 값 |
+| [이벤트](event.html) | 일이 생겼다고 알리는 신호 |
+| [싱글턴](sound.html) | 게임 전체에 하나만 두고 어디서나 쓰는 구조 |
+| [오브젝트 풀](object-pool.html) | 물체를 끄고 켜며 다시 쓰는 방법 |
+| [데이터 에셋](scriptable-object.html) | 설정값을 파일로 만든 것 |
+| [Anchor](ui-layout.html) | UI의 위치를 잡는 기준점 |
+| [커스텀 UI](ui-custom.html) | 필요한 동작을 직접 만든 UI 부품 |
+| [Gizmos](editor-inspector.html) | Scene 창에만 보이는 보조선 |
+| [Layer](jump.html) | 충돌과 감지 대상을 나누는 구분 |
 | [Canvas](ui-text.html) | UI를 담는 게임오브젝트 |

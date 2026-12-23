@@ -134,3 +134,43 @@ public class PointerClickWord : MonoBehaviour, IPointerClickHandler
 ## 닿아 있는 동안과 떨어졌을 때
 
 계속 닿아 있는 동안은 `Enter` 대신 `Stay`, 떨어진 순간은 `Exit`를 쓴다. 예: `OnTriggerExit2D`
+
+## 켜지고 꺼질 때
+
+### Awake {\bAwake\(}
+물체가 처음 켜질 때 한 번 실행된다. `Start`보다 먼저다.
+
+### OnEnable {\bOnEnable\(}
+켜질 때마다 실행된다. 이벤트를 등록하는 곳이다.
+
+### OnDisable {\bOnDisable\(}
+꺼질 때마다 실행된다. 이벤트 등록을 취소하는 곳이다.
+
+### OnDestroy {\bOnDestroy\(}
+없어질 때 한 번 실행된다.
+
+### LateUpdate {\bLateUpdate\(}
+모든 `Update`가 끝난 뒤 실행된다. 카메라 이동에 쓴다.
+
+### OnValidate {\bOnValidate\(}
+편집기에서 Inspector 값을 바꾸면 실행된다.
+
+## UI를 누르고 끌 때
+
+### OnPointerDown {\bOnPointerDown\b}
+UI를 누른 순간 실행된다. `IPointerDownHandler`가 필요하다.
+
+### OnPointerUp {\bOnPointerUp\b}
+UI에서 뗀 순간 실행된다. `IPointerUpHandler`가 필요하다.
+
+### OnBeginDrag {\bOnBeginDrag\b}
+끌기 시작할 때 한 번 실행된다.
+
+### OnDrag {\bOnDrag\b}
+끄는 동안 움직일 때마다 실행된다.
+
+### OnEndDrag {\bOnEndDrag\b}
+끌기가 끝났을 때 한 번 실행된다.
+
+### OnDrop {\bOnDrop\b}
+끌던 것을 이 UI 위에 놓았을 때 실행된다.

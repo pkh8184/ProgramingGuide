@@ -13,7 +13,7 @@ if (Keyboard.current.spaceKey.isPressed)
 }
 ```
 
-### 키 이름 (dKey 등) {\.(space|leftArrow|rightArrow|upArrow|downArrow|[a-z])Key\b}
+### 키 이름 (dKey 등) {\.(space|escape|leftArrow|rightArrow|upArrow|downArrow|[a-z])Key\b}
 확인할 키. 알파벳은 `aKey`, `dKey`처럼 쓰고, 스페이스는 `spaceKey`, 방향키는 `leftArrowKey`처럼 쓴다.
 
 ```csharp
@@ -53,20 +53,6 @@ scoreText.text = "Score 10";
 ```
 
 ## 버튼과 이미지
-
-### onClick.AddListener {\.onClick\.AddListener\(}
-버튼을 누르면 실행할 함수를 정한다.
-
-- **넣는 값**: 함수 이름. `( )`를 붙이지 않는다. 붙이면 바로 실행된다.
-
-```csharp given UnityEngine.UI.Button:startButton
-startButton.onClick.AddListener(Play);
-
-void Play()
-{
-    Debug.Log("시작");
-}
-```
 
 ### fillAmount {\.fillAmount\b}
 Image를 얼마나 채워 보일지 정한다. `0`은 비어 있고 `1`은 가득 찬 상태다.
@@ -255,3 +241,83 @@ Debug.Log(score + 5);   // 15
 ```csharp given System.IO.StreamWriter:writer
 writer.WriteLine("10");
 ```
+
+## 마우스와 InputAction
+
+### Mouse.current {\bMouse\.current\b}
+현재 연결된 마우스.
+
+### leftButton {\.leftButton\b}
+마우스 왼쪽 버튼.
+
+### ReadValue {\.ReadValue\(}
+마우스 위치처럼 지금 입력된 값을 읽는다.
+
+### InputAction {\bInputAction\b}
+Inspector에서 키를 정할 수 있는 입력 동작.
+
+### Enable, Disable {\.(Enable|Disable)\(}
+입력 동작을 켜고 끈다. 켜지 않으면 반응하지 않는다.
+
+### WasPressedThisFrame {\.WasPressedThisFrame\(}
+InputAction을 누른 순간에만 참이다.
+
+## 저장
+
+### PlayerPrefs.SetInt, GetInt {\bPlayerPrefs\.(Set|Get)Int\b}
+정수를 저장하고 읽는다. 읽을 때 두 번째 값은 저장된 것이 없을 때 쓸 값이다.
+
+### PlayerPrefs.SetFloat, GetFloat {\bPlayerPrefs\.(Set|Get)Float\b}
+소수를 저장하고 읽는다.
+
+### PlayerPrefs.SetString {\bPlayerPrefs\.SetString\b}
+글자를 저장한다. 읽을 때는 `GetString`을 쓴다.
+
+### PlayerPrefs.Save {\bPlayerPrefs\.Save\b}
+저장한 값을 바로 파일에 쓴다.
+
+### JsonUtility.ToJson {\bJsonUtility\.ToJson\b}
+데이터를 JSON 글자로 바꾼다.
+
+### JsonUtility.FromJson {\bJsonUtility\.FromJson\b}
+JSON 글자를 데이터로 되돌린다.
+
+## 장면 불러오기와 종료
+
+### SceneManager.LoadSceneAsync {\bSceneManager\.LoadSceneAsync\b}
+게임을 멈추지 않고 장면을 불러온다.
+
+### isDone {\.isDone\b}
+불러오기가 끝났는지 알려 준다.
+
+### progress {\.progress\b}
+불러온 정도. 장면은 0.9까지 오른 뒤 열린다.
+
+### Application.Quit {\bApplication\.Quit\b}
+게임을 끝낸다. Unity 편집기 안에서는 동작하지 않는다.
+
+## 묶음 더 다루기
+
+### RemoveAt {\.RemoveAt\(}
+리스트에서 정한 번호의 것을 뺀다.
+
+### TryGetValue {\.TryGetValue\(}
+Dictionary에 키가 있으면 참을 돌려주고 값을 `out` 변수에 담는다.
+
+### Enqueue, Dequeue {\.(Enqueue|Dequeue)\(}
+Queue의 뒤에 넣고, 앞에서 꺼낸다.
+
+### Push, Pop {\.(Push|Pop)\(}
+Stack의 위에 넣고, 위에서 꺼낸다.
+
+### Clear {(?<=helper)\.Clear\(}
+들어 있던 내용을 모두 비운다.
+
+### string.IsNullOrWhiteSpace {\bstring\.IsNullOrWhiteSpace\b}
+글자가 비어 있거나 빈칸뿐인지 확인한다.
+
+### Trim {\.Trim\(}
+글자 앞뒤의 빈칸을 없앤다.
+
+### Message {\.Message\b}
+오류의 내용을 설명하는 글자.

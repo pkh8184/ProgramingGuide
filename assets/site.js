@@ -14,6 +14,10 @@
   let done = load('guide-done', []);
   const showDone = () => {
     for (const a of document.querySelectorAll('[data-page]')) a.classList.toggle('is-done', done.includes(a.dataset.page));
+    for (const c of document.querySelectorAll('[data-count]')) {
+      const list = c.dataset.count.split(' ');
+      c.textContent = `${list.filter((s) => done.includes(s)).length} / ${list.length}`;
+    }
     const button = $('done');
     if (button) {
       const on = done.includes(slug);
@@ -69,12 +73,13 @@
     const words = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     $('toc').hidden = words.length > 0;
     $('results').hidden = words.length === 0;
+    document.querySelector('.task-link').hidden = words.length > 0;
     if (!words.length) return;
     const score = (p) => {
       const title = p.title.toLowerCase();
       const all = `${title} ${p.summary} ${p.text}`.toLowerCase();
       if (!words.every((w) => all.includes(w))) return 0;
-      return words.reduce((n, w) => n + (title === w ? 100 : p.names.some(([n]) => n === w) ? 80 : title.includes(w) || (p.slug === 'errors' && /^cs\d/.test(w)) ? 50 : 0) + Math.min(all.split(w).length - 1, 20), 1);
+      return words.reduce((n, w) => n + (title === w ? 100 : p.names.some(([n]) => n === w) ? 80 : title.includes(w) && !p.slug.startsWith('dict-') || (p.slug === 'errors' && /^cs\d/.test(w)) ? 50 : 0) + Math.min(all.split(w).length - 1, 20), 1);
     };
     const found = pages.map((p) => [score(p), p]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 12);
     $('results').replaceChildren(...found.map(([, p]) => {
@@ -92,6 +97,92 @@
       $('results').append(p);
     }
   });
+
+  // 검색: / 로 이동, 방향키로 고르기
+  addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      if (getComputedStyle($('menu')).display !== 'none') setMenu(true);
+      $('q').focus();
+      $('q').select();
+    }
+  });
+  $('side').addEventListener('keydown', (e) => {
+    const links = [...$('results').querySelectorAll('a')];
+    if ($('results').hidden || !links.length) return;
+    const at = links.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(at + 1, links.length - 1)].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (at > 0 ? links[at - 1] : $('q')).focus(); }
+    if (e.key === 'Enter' && document.activeElement === $('q') && !e.isComposing) location.href = links[0].href;
+  });
+
+  // 코드 속 이름의 뜻 보여 주기
+  const tip = $('tip');
+  let pinned = null;
+  let closing = 0;
+  const hideTip = () => { tip.hidden = true; pinned?.classList.remove('on'); pinned = null; };
+  const showTip = (el) => {
+    clearTimeout(closing);
+    const [name, short, href] = window.TERMS[el.dataset.t];
+    const title = document.createElement('strong');
+    const text = document.createElement('p');
+    const link = document.createElement('a');
+    title.textContent = name;
+    text.textContent = short.replace(/[`*]/g, '');
+    link.href = href;
+    link.textContent = '자세히 보기';
+    tip.replaceChildren(title, text, link);
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - tip.offsetWidth - 12));
+    const below = r.bottom + 6 + tip.offsetHeight < innerHeight;
+    tip.style.left = `${left + scrollX}px`;
+    tip.style.top = `${(below ? r.bottom + 6 : r.top - tip.offsetHeight - 6) + scrollY}px`;
+  };
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || pinned) return;
+    const el = e.target.closest('.t');
+    if (el) showTip(el);
+    else {
+      clearTimeout(closing);   // 창으로 마우스를 옮길 시간을 준다
+      if (!e.target.closest('#tip')) closing = setTimeout(() => { if (!pinned) hideTip(); }, 250);
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('.t');
+    if (el && getSelection().isCollapsed) {
+      const same = el === pinned;
+      hideTip();
+      if (!same) { showTip(el); pinned = el; el.classList.add('on'); }
+    } else if (!e.target.closest('#tip')) hideTip();
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+
+  // "이 코드에 나온 것"을 접으면 다른 예제와 페이지에서도 접힌 상태를 유지한다.
+  const explains = [...document.querySelectorAll('.explain.full')];
+  if (load('guide-explain-closed', false)) for (const d of explains) d.open = false;
+  for (const d of explains) {
+    d.querySelector('summary').addEventListener('click', (e) => {
+      e.preventDefault();
+      const open = !d.open;
+      const before = d.getBoundingClientRect().top;
+      for (const other of explains) other.open = open;
+      scrollBy(0, d.getBoundingClientRect().top - before);
+      save('guide-explain-closed', !open);
+    });
+  }
+
+  // 지금 읽는 부분 표시
+  const marks = [...document.querySelectorAll('.here a')];
+  const heads = marks.map((a) => document.getElementById(a.hash.slice(1)));
+  const mark = () => {
+    let now = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) now = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = heads.length - 1;
+    marks.forEach((a, i) => a.classList.toggle('now', i === now));
+  };
+  if (marks.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
 
   document.querySelector('#side [aria-current]')?.scrollIntoView({ block: 'center' });
 }

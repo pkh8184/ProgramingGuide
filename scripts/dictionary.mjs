@@ -2,7 +2,10 @@
 import fs from 'node:fs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const strip = (code) => code.replace(/\/\/.*/g, '').replace(/"[^"\n]*"/g, '""');
+// 주석과 글자를 같은 길이의 빈칸으로 바꾼다. $"" 안의 { }는 코드이므로 남긴다.
+const blank = (s) => ' '.repeat(s.length);
+export const strip = (code) => code.replace(/\/\/.*|(\$?)"[^"\n]*"/g, (m, dollar) =>
+  (dollar ? m.replace(/[^{}]+(?=\{|"?$)|[{}"]/g, blank) : blank(m)));
 
 export function dictHeading(text) {
   const [, name, pattern] = text.match(/^(.+?)(?: \{(.+)\})?$/);
@@ -20,33 +23,54 @@ export function loadDictionary(slugs) {
   });
 }
 
+// 사전 항목마다 그 이름이 쓰인 페이지를 붙인다.
+export function withUsage(slug, source, dictionary, snippets, titles) {
+  return source.split(/^(?=##+ )/m).map((part) => {
+    const heading = part.match(/^### (.+)/)?.[1];
+    const entry = heading && dictionary.find((d) => d.slug === slug && d.id === dictHeading(heading.trim()).id);
+    if (!entry) return part;
+    const pages = [...new Set(snippets.filter((s) => !s.slug.startsWith('dict-') && strip(s.code).match(entry.pattern)).map((s) => s.slug))];
+    if (!pages.length) return part;
+    const links = pages.slice(0, 4).map((p) => `[${titles.get(p)}](${p}.html)`).join(', ');
+    return `${part.trimEnd()}\n\n**쓰인 페이지**: ${links}${pages.length > 4 ? ` 외 ${pages.length - 4}곳` : ''}\n\n`;
+  }).join('');
+}
+
 // 예제에서 직접 만든 클래스와 함수
 function declared(code) {
-  const classes = [...code.matchAll(/\bclass (\w+)/g)].map((m) => m[1]);
-  const functions = [...code.matchAll(/\b(?:private|public) (?:static )?[\w<>[\]]+ (\w+)\(/g)].map((m) => m[1]);
-  functions.push(...[...code.matchAll(/^void (\w+)\(/gm)].map((m) => m[1]));
-  return { classes, functions };
+  const classes = [...code.matchAll(/\b(?:class|enum|interface) (\w+)/g)].map((m) => m[1]);
+  const members = [
+    ...[...code.matchAll(/\benum \w+\s*\{([^}]*)\}/g)].flatMap((m) => m[1].match(/\w+/g) ?? []),
+    ...[...code.matchAll(/\bpublic (?:static )?[\w<>[\]]+ (\w+)\s*(?:\{|=>)/g)].map((m) => m[1]).filter((n) => !classes.includes(n)),
+    ...[...code.matchAll(/\bevent [\w<>, ]+ (\w+);/g)].map((m) => m[1]),
+  ];
+  classes.push(...classes.filter((n) => n.endsWith('Attribute')).map((n) => n.slice(0, -9)));
+  const functions = [...code.matchAll(/\b(?:private|public|protected) (?:(?:static|override|virtual) )*[\w<>[\]]+ (\w+)\(/g)].map((m) => m[1]);
+  functions.push(...[...code.matchAll(/^\s*void (\w+)\(/gm)].map((m) => m[1]));
+  return { classes, functions, members };
 }
 
 export function explain(source, dictionary, current, isFile) {
   const code = strip(source);
-  const found = dictionary.filter((d) => code.match(d.pattern));
+  const fields = new Set([...code.matchAll(/^\s+public [\w<>[\]]+ (\w+)(?: = [^;]+)?;/gm)].map((m) => m[1]));
+  const found = dictionary.filter((d) => code.match(d.pattern) && !fields.has(d.name));
   if (current.startsWith('dict-') || !found.length || (!isFile && found.length === 1 && found[0].name === 'Debug.Log')) return '';
   const words = found.filter((d) => d.slug === 'dict-word');
   const used = found.filter((d) => d.slug !== 'dict-word');
-  const { classes, functions } = declared(code);
+  const { classes, functions, members } = declared(code);
   const names = new Set(found.map((d) => d.name));
   const variables = [...code.matchAll(/\b([\w<>[\]]+) (\w+)(?=\s*(?:=(?!=)|;|,|\)| in ))/g)]
     .filter(([, type, n]) => !['return', 'using', 'namespace', 'new', 'class', 'case', 'in'].includes(type) && !names.has(n)).map((m) => m[2]);
   const own = [
     ...classes.map((n) => [n, '클래스']),
     ...[...new Set(functions)].filter((n) => !used.some((d) => d.name === n)).map((n) => [`${n}()`, '함수']),
-    ...[...new Set(variables)].map((n) => [n, '변수']),
+    ...members.map((n) => [n, '값']),
+    ...[...new Set(variables)].filter((n) => !members.includes(n)).map((n) => [n, '변수']),
   ];
   const inline = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   const table = (title, items) => (items.length ? `<p>${title}</p>
 <div class="table"><table><tbody>${items.map((d) => `<tr><td><a href="${d.slug}.html#${d.id}">${esc(d.name)}</a></td><td>${inline(d.short)}</td></tr>`).join('')}</tbody></table></div>\n` : '');
-  return `<details class="explain"${isFile ? ' open' : ''}><summary>이 코드에 나온 것</summary>
+  return `<details class="explain${isFile ? ' full" open' : '"'}><summary>이 코드에 나온 것</summary>
 ${table('함수, 클래스, 설정. 철자를 그대로 쓴다.', used)}${table('C# 단어. 철자를 그대로 쓴다.', words)}${own.length ? `<p>직접 만든 이름. 바꿔도 된다: ${own.map(([n, kind]) => `<code>${n}</code> ${kind}`).join(', ')}</p>` : ''}
 </details>\n`;
 }
@@ -75,10 +99,35 @@ export function undocumented(snippets, dictionary) {
 }
 
 // 설명이나 예제가 빠진 사전 항목을 찾는다.
-export function incomplete(slugs) {
+export function incomplete(slugs, dictionary, snippets) {
+  const guide = snippets.filter((s) => !s.slug.startsWith('dict-')).map((s) => strip(s.code)).join('\n');
+  const isUsed = (slug, part) => {
+    const { id } = dictHeading(part.split(/\r?\n/)[0].slice(4));
+    return guide.match(dictionary.find((d) => d.slug === slug && d.id === id).pattern);
+  };
   return slugs.filter((s) => s.startsWith('dict-')).flatMap((slug) => {
     const entries = fs.readFileSync(`content/${slug}.md`, 'utf8').split(/^(?=##+ )/m).filter((p) => p.startsWith('### '));
-    return entries.filter((p) => !p.includes('```csharp') || !/^### .+\r?\n(?!```)[^\s#-]/.test(p))
+    return entries.filter((p) => (!p.includes('```csharp') && !isUsed(slug, p)) || !/^### .+\r?\n(?!```)[^\s#-]/.test(p))
       .map((p) => `${slug}: 설명이나 예제가 없는 항목 ${p.split('\n')[0]}`);
+  });
+}
+
+// 색을 입힌 코드의 이름에 사전 번호를 붙인다. 화면에서 누르면 뜻이 뜬다.
+export function linkTerms(source, highlighted, dictionary) {
+  const code = strip(source);
+  const owner = new Array(source.length).fill(-1);
+  dictionary.forEach((d, i) => {
+    for (const m of code.matchAll(d.pattern)) {
+      for (const word of m[0].matchAll(/\w+/g)) {
+        for (let k = 0; k < word[0].length; k++) owner[m.index + word.index + k] = i;
+      }
+    }
+  });
+  let at = 0;
+  return highlighted.replace(/<[^>]+>|&\w+;|&#x?\w+;|\w+|[\s\S]/g, (part) => {
+    if (part.length > 1 && part[0] === '<') return part;
+    const term = owner[at];
+    at += part[0] === '&' && part.length > 1 ? 1 : part.length;
+    return term >= 0 && /^\w/.test(part) ? `<span class="t" data-t="${term}">${part}</span>` : part;
   });
 }

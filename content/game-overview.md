@@ -50,3 +50,4 @@ Enemy         → Player         위치를 보고 따라간다
 6. [적](game-enemy.html)
 7. [적 생성](game-spawner.html)
 8. [마무리와 확장](game-finish.html)
+9. [일시 정지와 확장](game-upgrade.html)

@@ -17,8 +17,7 @@ const data = path.join(editor, 'Editor/Data');
 const engine = path.join(data, 'Managed/UnityEngine');
 const refs = [
   path.join(data, 'NetStandard/ref/2.1.0/netstandard.dll'),
-  ...fs.readdirSync(engine).filter((f) => /^UnityEngine.*\.dll$/.test(f)).map((f) => path.join(engine, f)),
-  path.join(engine, 'UnityEditor.CoreModule.dll'),
+  ...fs.readdirSync(engine).filter((f) => /^Unity(Engine|Editor).*\.dll$/.test(f)).map((f) => path.join(engine, f)),
   ...['Unity.InputSystem', 'Unity.TextMeshPro', 'UnityEngine.UI'].map((n) => path.join(packages, `${n}.dll`)),
 ];
 
@@ -42,7 +41,7 @@ for (const file of fs.readdirSync('content').filter((f) => f.endsWith('.md'))) {
 
 function compile(files) {
   const args = [
-    path.join(data, 'DotNetSdkRoslyn/csc.dll'), '-nologo', '-noconfig', '-nostdlib', '-target:library',
+    path.join(data, 'DotNetSdkRoslyn/csc.dll'), '-nologo', '-preferreduilang:en', '-noconfig', '-nostdlib', '-target:library',
     '-langversion:9.0', '-nowarn:0414,0649,0219,0169', `-out:${path.join(work, 'out.dll')}`,
     ...refs.map((r) => `-r:${r}`), ...files,
   ];

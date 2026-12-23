@@ -80,6 +80,14 @@ public class ColonExample : MonoBehaviour
 string message = "첫째 줄\n둘째 줄";
 ```
 
+### 글자에 변수 넣기 $" "
+글자 안의 `{ }`에 변수를 바로 넣는다.
+
+```csharp
+int hp = 70;
+Debug.Log($"HP {hp}");   // HP 70
+```
+
 ### 두 빗금 //
 그 줄의 뒤쪽을 메모로 만든다. 실행되지 않는다.
 
@@ -170,4 +178,48 @@ Debug.Log(isLeft || isRight);   // True
 ```csharp
 bool isDead = false;
 Debug.Log(!isDead);   // True
+```
+
+## 짧게 쓰는 기호
+
+### 둘 중 하나 고르기 ? :
+조건이 참이면 앞의 값, 거짓이면 뒤의 값이 된다.
+
+```csharp
+int hp = 0;
+string state = hp > 0 ? "생존" : "쓰러짐";
+```
+
+### 비어 있지 않으면 실행 ?.
+왼쪽이 비어 있지 않을 때만 뒤를 실행한다. Unity의 물체와 컴포넌트에는 쓰지 않는다.
+
+```csharp given System.Action:onOpen
+onOpen?.Invoke();
+```
+
+### 비어 있으면 대신 쓰기 ??
+왼쪽이 비어 있으면 오른쪽 값을 쓴다.
+
+```csharp given string:savedName
+string playerName = savedName ?? "이름 없음";
+```
+
+### 짧은 함수 =>
+중괄호와 `return`을 생략하고 결과를 바로 적는다.
+
+```csharp file
+public class ArrowExample
+{
+    private int hp = 10;
+
+    public bool IsDead => hp <= 0;
+}
+```
+
+### 자료형 바꾸기 (자료형)
+값 앞에 괄호로 자료형을 적어 다른 자료형으로 바꾼다. 소수를 정수로 바꾸면 소수점 아래가 사라진다.
+
+```csharp
+float exact = 3.7f;
+int cut = (int)exact;   // 3
 ```

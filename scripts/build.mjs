@@ -4,7 +4,7 @@ import path from 'node:path';
 import { Marked } from 'marked';
 import hljs from 'highlight.js/lib/core';
 import csharp from 'highlight.js/lib/languages/csharp';
-import { dictHeading, explain, incomplete, loadDictionary, undocumented } from './dictionary.mjs';
+import { dictHeading, explain, incomplete, linkTerms, loadDictionary, undocumented, withUsage } from './dictionary.mjs';
 import { extractSnippets, parseInfo, scriptName } from './snippets.mjs';
 
 hljs.registerLanguage('csharp', csharp);
@@ -28,7 +28,7 @@ const marked = new Marked({
       if (info.lang !== 'csharp') return `<pre class="form"><code>${esc(text)}</code></pre>\n`;
       const name = info.isFile ? `${scriptName(text)}.cs` : info.error ? `오류가 나는 코드 (${info.error})` : '예제';
       const copy = info.error ? '' : '<button type="button" class="copy">복사</button>';
-      return `<figure class="code${info.error ? ' bad' : ''}"><figcaption><span>${name}</span>${copy}</figcaption><pre><code>${hljs.highlight(text, { language: 'csharp' }).value}</code></pre></figure>\n${info.error ? '' : explain(text, dictionary, current, info.isFile)}`;
+      return `<figure class="code${info.error ? ' bad' : ''}"><figcaption><span>${name}</span>${copy}</figcaption><pre><code>${linkTerms(text, hljs.highlight(text, { language: 'csharp' }).value, dictionary)}</code></pre></figure>\n${info.error ? '' : explain(text, dictionary, current, info.isFile)}`;
     },
     heading({ tokens, depth, text }) {
       if (depth === 3 && current.startsWith('dict-')) {
@@ -40,6 +40,10 @@ const marked = new Marked({
       const id = `s${headings.length + 1}`;
       headings.push({ id, html });
       return `<h2 id="${id}">${html}</h2>\n`;
+    },
+    codespan({ text }) {
+      // 긴 이름은 점이나 괄호 뒤에서만 줄이 바뀐다
+      return `<code>${esc(text).replace(/([.(])(?=\w)/g, '$1<wbr>')}</code>`;
     },
     table(token) {
       const row = (cells, tag) => `<tr>${cells.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`;
@@ -53,10 +57,14 @@ const marked = new Marked({
   },
 });
 
+const snippets = slugs.flatMap((slug) => extractSnippets(fs.readFileSync(`content/${slug}.md`, 'utf8')).map((s) => ({ ...s, slug })));
+const titles = new Map(slugs.map((s) => [s, fs.readFileSync(`content/${s}.md`, 'utf8').match(/^# (.+)/)[1].trim()]));
+
 const pages = new Map();
 for (const slug of slugs) {
   const source = fs.readFileSync(`content/${slug}.md`, 'utf8');
-  const [, title, summary, body] = source.match(/^# (.+)\r?\n> (.+)\r?\n([\s\S]*)$/);
+  const [, title, summary, original] = source.match(/^# (.+)\r?\n> (.+)\r?\n([\s\S]*)$/);
+  const body = slug.startsWith('dict-') ? withUsage(slug, original, dictionary, snippets, titles) : original;
   current = slug;
   headings = [];
   checks = 0;
@@ -66,8 +74,8 @@ for (const slug of slugs) {
 }
 
 function sidebar(current) {
-  return sections.map((s) => `<section><h2>${s.title}</h2><ul>${s.pages.map((p) =>
-    `<li><a href="${p}.html" data-page="${p}"${p === current ? ' aria-current="page"' : ''}>${esc(pages.get(p).title)}</a></li>`).join('')}</ul></section>`).join('');
+  return sections.map((s) => `<details${s.pages.includes(current) || (!current && s === sections[0]) ? ' open' : ''}><summary>${s.title}<small data-count="${s.pages.join(' ')}"></small></summary><ul>${s.pages.map((p) =>
+    `<li><a href="${p}.html" data-page="${p}"${p === current ? ' aria-current="page"' : ''}>${esc(pages.get(p).title)}</a></li>`).join('')}</ul></details>`).join('');
 }
 
 function layout({ title, description, slug = '', main, game }) {
@@ -89,11 +97,13 @@ function layout({ title, description, slug = '', main, game }) {
 <a class="brand" href="index.html">Unity C# 가이드</a>
 </header>
 <nav id="side" aria-label="목차">
-<div class="search"><label for="q">검색</label><input id="q" type="search" placeholder="변수, 충돌, CS0103" autocomplete="off"></div>
+<div class="search"><label for="q">검색 <kbd>/</kbd></label><input id="q" type="search" placeholder="점프, private, CS0103" autocomplete="off"></div>
+<a class="task-link" href="how-to.html">하고 싶은 것으로 찾기</a>
 <div id="results" hidden></div>
 <div id="toc">${sidebar(slug)}</div>
 </nav>
 <main id="main">${main}</main>
+<div id="tip" role="tooltip" hidden></div>
 <script src="search-index.js"></script>
 <script src="site.js"></script>
 ${game ? '<script src="game.js"></script>' : ''}
@@ -105,18 +115,18 @@ function article(page, i) {
   const section = sections.find((s) => s.pages.includes(page.slug));
   const prev = pages.get(slugs[i - 1]);
   const next = pages.get(slugs[i + 1]);
-  return `<article>
-<p class="where">${section.title}</p>
+  const here = page.headings.length > 2 ? `<nav class="here" aria-label="이 페이지의 내용"><p>이 페이지의 내용</p><ul>${page.headings.map((h) => `<li><a href="#${h.id}">${h.html.replace(/<\/?a[^>]*>/g, '')}</a></li>`).join('')}</ul></nav>` : '';
+  return `<div class="page">${here}<article>
+<p class="where"><a href="index.html#${section.pages[0]}">${section.title}</a> ${section.pages.indexOf(page.slug) + 1} / ${section.pages.length}</p>
 <h1>${esc(page.title)}</h1>
 <p class="summary">${esc(page.summary)}</p>
-${page.headings.length > 2 ? `<ul class="here">${page.headings.map((h) => `<li><a href="#${h.id}">${h.html}</a></li>`).join('')}</ul>` : ''}
 ${page.html}
 <div class="done"><button type="button" id="done" aria-pressed="false">이 페이지 완료</button></div>
 <div class="turn">
 ${prev ? `<a href="${prev.slug}.html"><small>이전</small>${esc(prev.title)}</a>` : '<span></span>'}
 ${next ? `<a class="next" href="${next.slug}.html"><small>다음</small>${esc(next.title)}</a>` : '<span></span>'}
 </div>
-</article>`;
+</article></div>`;
 }
 
 const home = `<div class="hero">
@@ -128,7 +138,13 @@ const home = `<div class="hero">
 </div>
 ${PREVIEW}
 </div>
-<div class="map">${sections.map((s) => `<section><div><h2>${s.title}</h2><p>${s.desc}</p></div><ul>${s.pages.map((p) =>
+<div class="ask"><h2>무엇이 필요한가요?</h2><ul>
+<li><a href="how-to.html"><strong>기능을 만들고 싶다</strong><span>점프, 체력바, 저장처럼 하고 싶은 것으로 찾기</span></a></li>
+<li><a href="rule-start.html"><strong>작업 기준이 필요하다</strong><span>작업 순서, 이름, 폴더, 문제 해결 규칙</span></a></li>
+<li><a href="compare-unity.html"><strong>무엇이 나은지 모르겠다</strong><span>이동, 저장, 찾기 방법의 장단점 비교</span></a></li>
+<li><a href="errors.html"><strong>오류가 났다</strong><span>오류 번호로 원인과 해결 방법 찾기</span></a></li>
+</ul></div>
+<div class="map">${sections.map((s) => `<section id="${s.pages[0]}"><div><h2>${s.title}</h2><p>${s.desc}</p></div><ul>${s.pages.map((p) =>
   `<li><a href="${p}.html" data-page="${p}">${esc(pages.get(p).title)}</a></li>`).join('')}</ul></section>`).join('')}</div>`;
 
 fs.rmSync('dist', { recursive: true, force: true });
@@ -138,11 +154,10 @@ slugs.forEach((slug, i) => {
   const p = pages.get(slug);
   fs.writeFileSync(`dist/${slug}.html`, layout({ title: `${p.title} - Unity C# 가이드`, description: p.summary, slug, main: article(p, i), game: p.hasGame }));
 });
-fs.writeFileSync('dist/search-index.js', `window.PAGES = ${JSON.stringify([...pages.values()].map(({ slug, title, summary, text }) => ({ slug, title, summary, text, names: dictionary.filter((d) => d.slug === slug).flatMap((d) => [d.name, ...d.name.split('.')].map((n) => [n.toLowerCase(), d.id])) })))};\n`);
+fs.writeFileSync('dist/search-index.js', `window.TERMS = ${JSON.stringify(dictionary.map(({ slug, id, name, short }) => [name, short, `${slug}.html#${id}`]))};\nwindow.PAGES = ${JSON.stringify([...pages.values()].map(({ slug, title, summary, text }) => ({ slug, title, summary, text, names: dictionary.filter((d) => d.slug === slug).flatMap((d) => [d.name, ...d.name.split('.')].map((n) => [n.toLowerCase(), d.id])) })))};\n`);
 
 const broken = [];
-const snippets = slugs.flatMap((slug) => extractSnippets(fs.readFileSync(`content/${slug}.md`, 'utf8')).map((s) => ({ ...s, slug })));
-broken.push(...undocumented(snippets, dictionary), ...incomplete(slugs));
+broken.push(...undocumented(snippets, dictionary), ...incomplete(slugs, dictionary, snippets));
 for (const file of fs.readdirSync('dist').filter((f) => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join('dist', file), 'utf8');
   for (const [, href, id] of html.matchAll(/href="([^"#:]+)(?:#([^"]+))?"/g)) {

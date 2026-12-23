@@ -107,7 +107,7 @@ transform.position = new Vector3(0f, 0f, 0f);
 transform.position = new Vector3(3f, 0f, 0f);
 ```
 
-### name {\b(gameObject|target)\.name\b}
+### name {\.name\b|\bname\b(?= \+)}
 Hierarchy에 표시되는 물체의 이름.
 
 ```csharp
@@ -175,3 +175,115 @@ Vector3Int cell = ground.WorldToCell(transform.position);
 ```csharp given UnityEngine.Tilemaps.Tilemap:ground
 ground.SetTile(new Vector3Int(1, 0, 0), null);
 ```
+
+## 켜고 끄기
+
+### SetActive {\.SetActive\(}
+물체를 켜거나 끈다. `true`는 켜기, `false`는 끄기다.
+
+### activeSelf {\.activeSelf\b}
+물체가 켜져 있는지 알려 준다.
+
+### DontDestroyOnLoad {\bDontDestroyOnLoad\(}
+장면이 바뀌어도 물체를 없애지 않는다.
+
+## 더 찾기
+
+### TryGetComponent {\.TryGetComponent\(}
+컴포넌트가 있으면 참을 돌려주고 `out` 변수에 담는다. 있는지 모를 때 쓴다.
+
+### GetComponentInParent {\bGetComponentInParent<}
+자신과 부모에서 컴포넌트를 찾는다.
+
+### FindObjectsByType {\b(Object\.)?FindObjectsByType<}
+장면에서 정한 종류를 모두 찾는다. 느리므로 `Update`에서 쓰지 않는다.
+
+### FindObjectsInactive.Include {\bFindObjectsInactive\.Include\b}
+꺼진 물체도 함께 찾는다.
+
+### FindObjectsSortMode.None {\bFindObjectsSortMode\.None\b}
+찾은 결과를 정렬하지 않는다. 더 빠르다.
+
+### tag {\.tag\b}
+물체의 태그 이름.
+
+## 물리
+
+### linearVelocity {\.linearVelocity\b}
+Rigidbody2D가 1초 동안 움직일 방향과 거리. Unity 6 이전에는 `velocity`였다.
+
+### Physics2D.OverlapCircle {\bPhysics2D\.OverlapCircle\b}
+정한 위치의 원 안에 Collider가 있는지 찾는다. 위치, 반지름, Layer를 넣는다.
+
+### Physics2D.OverlapPoint {\bPhysics2D\.OverlapPoint\b}
+정한 위치에 있는 Collider를 찾는다. 없으면 비어 있다.
+
+### LayerMask {\bLayerMask\b}
+확인할 Layer를 고르는 자료형.
+
+## 모양과 위치
+
+### localPosition {\.localPosition\b}
+부모를 기준으로 한 위치.
+
+### localScale {\.localScale\b}
+부모를 기준으로 한 크기. 1이 원래 크기다.
+
+### transform.right {\btransform\.right\b}
+물체가 회전한 상태에서의 오른쪽 방향. 값을 넣으면 그쪽을 향해 돈다.
+
+### sprite {\.sprite\b}
+SpriteRenderer에 표시되는 그림.
+
+### flipX {\.flipX\b}
+그림을 좌우로 뒤집는다.
+
+### Color.white, Color.yellow {\bColor\.(white|yellow)\b}
+흰색, 노란색. SpriteRenderer에서 흰색은 그림의 원래 색이다.
+
+## 카메라
+
+### Camera.main {\bCamera\.main\b}
+`MainCamera` 태그가 붙은 카메라. `Awake`에서 한 번 가져와 저장한다.
+
+### ScreenToWorldPoint {\.ScreenToWorldPoint\(}
+화면 위치(픽셀)를 게임 안의 위치로 바꾼다.
+
+### WorldToScreenPoint {\.WorldToScreenPoint\(}
+게임 안의 위치를 화면 위치(픽셀)로 바꾼다.
+
+### Vector3.SmoothDamp {\bVector3\.SmoothDamp\b}
+목표 위치로 부드럽게 다가가는 위치를 계산한다.
+
+## 애니메이션
+
+### Animator.StringToHash {\bAnimator\.StringToHash\b}
+Animator의 항목 이름을 숫자로 바꾼다. 한 번 바꿔 두고 다시 쓴다.
+
+### SetBool {\.SetBool\(}
+Animator의 참/거짓 항목을 바꾼다. 달리는 중 같은 상태에 쓴다.
+
+### SetTrigger {\.SetTrigger\(}
+Animator에 한 번 일어난 일을 알린다. 공격, 점프에 쓴다.
+
+## 소리와 효과
+
+### Play {(?<=\b(sound|music|effect))\.Play\(}
+소리나 효과를 재생한다.
+
+### PlayOneShot {\.PlayOneShot\(}
+앞의 소리를 끊지 않고 효과음을 겹쳐 재생한다.
+
+### volume {\.volume\b}
+소리 크기. 0부터 1까지다.
+
+### AudioListener.volume {\bAudioListener\.volume\b}
+게임 전체의 소리 크기.
+
+## 출력
+
+### Debug.LogWarning {\bDebug\.LogWarning\b}
+Console에 노란 경고를 출력한다. 두 번째 값으로 물체를 넣으면 눌렀을 때 그 물체를 표시한다.
+
+### Debug.LogError {\bDebug\.LogError\b}
+Console에 빨간 오류를 출력한다.

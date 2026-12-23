@@ -21,7 +21,7 @@ public class MonoWord : MonoBehaviour
 }
 ```
 
-### SerializeField {\[SerializeField\]}
+### SerializeField {\[SerializeField\b}
 변수를 Inspector 창에 표시한다. 변수 앞에 `[SerializeField]`로 적는다. [Inspector 연결](inspector.html)
 
 - **쓰는 곳**: 조절할 값이나 연결할 물체를 담는 변수 앞
@@ -180,29 +180,6 @@ if (keyboard.dKey.isPressed)
 ```
 
 ## 화면 UI와 맵
-
-### Button {\bButton\b}
-누를 수 있는 UI 버튼. `using UnityEngine.UI;`가 필요하다.
-
-```csharp file
-using UnityEngine;
-using UnityEngine.UI;
-
-public class ButtonWord : MonoBehaviour
-{
-    [SerializeField] private Button startButton;
-
-    private void Start()
-    {
-        startButton.onClick.AddListener(Play);   // 누르면 Play 실행
-    }
-
-    private void Play()
-    {
-        Debug.Log("게임 시작");
-    }
-}
-```
 
 ### Image {\bImage\b}
 UI에 그림을 표시한다. 체력바처럼 일부만 채워 보일 수도 있다. `using UnityEngine.UI;`가 필요하다.
@@ -406,3 +383,41 @@ public class MenuWord
     }
 }
 ```
+
+## Unity의 다른 자료형
+
+### Camera {\bCamera\b(?!\.)}
+화면을 비추는 카메라 컴포넌트.
+
+### Animator {\bAnimator\b(?!\.)}
+애니메이션을 재생하고 바꾸는 컴포넌트.
+
+### AudioSource {\bAudioSource\b}
+소리를 재생하는 컴포넌트.
+
+### AudioClip {\bAudioClip\b}
+소리 파일을 담는 자료형.
+
+### ParticleSystem {\bParticleSystem\b}
+불꽃, 먼지 같은 효과를 만드는 컴포넌트.
+
+### Sprite {\bSprite\b}
+2D 그림을 담는 자료형.
+
+### ScriptableObject {\bScriptableObject\b}
+물체에 붙이지 않고 파일로 저장하는 데이터의 기본 클래스.
+
+### AsyncOperation {\bAsyncOperation\b}
+장면 불러오기처럼 시간이 걸리는 일의 진행 상태.
+
+### Action {\bAction\b}
+함수를 담는 자료형. `Action<string>`은 글자 하나를 받는 함수를 담는다. `using System;`이 필요하다.
+
+### Exception {\bException\b}
+실행 중에 생긴 오류의 정보. `using System;`이 필요하다.
+
+### Queue {\bQueue<}
+먼저 넣은 것을 먼저 꺼내는 묶음.
+
+### Stack {\bStack<}
+나중에 넣은 것을 먼저 꺼내는 묶음.
