@@ -1,0 +1,25 @@
+// 본문의 C# 예제를 읽는 공통 코드.
+// ```csharp                    메서드 안에 넣는 짧은 예제
+// ```csharp file [묶음] [이름]  파일 하나의 전체 내용. 같은 묶음끼리는 함께 컴파일
+// ```csharp error:CS0029       해당 오류가 나야 하는 예제
+export function parseInfo(info = '') {
+  const [lang, mode = '', group = ''] = info.trim().split(/\s+/);
+  return {
+    lang,
+    isFile: mode === 'file',
+    group,
+    error: mode.startsWith('error:') ? mode.slice(6) : '',
+  };
+}
+
+export function scriptName(code) {
+  return code.match(/class (\w+) : MonoBehaviour/)?.[1] ?? '';
+}
+
+export function extractSnippets(markdown) {
+  return [...markdown.matchAll(/^```(csharp[^\n]*)\n([\s\S]*?)^```/gm)].map((m) => ({
+    ...parseInfo(m[1]),
+    code: m[2],
+    line: markdown.slice(0, m.index).split('\n').length + 1,
+  }));
+}

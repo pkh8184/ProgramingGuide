@@ -1,0 +1,28 @@
+# Unity C# 가이드
+
+코딩을 처음 하는 사람을 위한 Unity C# 가이드 사이트.
+
+## 보기
+
+```bash
+npm install
+npm run build
+```
+
+`dist/index.html`을 더블클릭해서 연다. 서버는 필요 없다.
+
+## 내용 고치기
+
+- 본문은 `content/*.md`에 있다. 첫 줄은 `# 제목`, 둘째 줄은 `> 요약`이다.
+- 새 페이지는 `content/toc.json`에도 추가한다.
+- 고친 뒤 `npm run build`를 다시 실행한다. 끊어진 링크가 있으면 빌드가 실패한다.
+
+## 예제 코드 검사
+
+모든 C# 예제를 Unity에 포함된 컴파일러(C# 9)로 검사한다. 한 번 이상 열어 본 Unity 프로젝트의 경로가 필요하다.
+
+```bash
+npm run check:code -- "<Unity 프로젝트>/Library/ScriptAssemblies"
+```
+
+Unity 설치 위치가 다르면 환경 변수 `UNITY_EDITOR`로 지정한다. 예제 표시 방법은 `scripts/snippets.mjs` 위쪽에 있다.

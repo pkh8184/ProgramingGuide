@@ -1,0 +1,41 @@
+# 용어 정리
+> 가이드에 나오는 용어를 짧게 정리한다.
+
+## C# 용어
+
+| 용어 | 뜻 |
+|---|---|
+| [변수](variable.html) | 데이터를 넣을 수 있는 항목 |
+| [자료형](data-type.html) | 변수에 넣을 데이터의 종류 |
+| [연산자](operator.html) | 값을 계산하거나 비교하는 기호 |
+| [조건문](condition.html) | 조건이 맞을 때만 실행하는 문법 |
+| [반복문](loop.html) | 같은 코드를 여러 번 실행하는 문법 |
+| [배열](list.html) | 개수가 정해진 데이터 묶음 |
+| [리스트](list.html) | 개수를 바꿀 수 있는 데이터 묶음 |
+| [인덱스](list.html) | 묶음에서 몇 번째인지 나타내는 숫자. 0부터 시작한다 |
+| [메서드](method.html) | 코드를 묶어 이름을 붙인 것. 함수 |
+| [매개변수](method.html) | 메서드가 받는 데이터 |
+| [호출](method.html) | 메서드를 실행하는 것 |
+| [클래스](class.html) | 변수와 메서드를 묶은 설계도 |
+| [객체](class.html) | 클래스로 만든 실제 데이터 |
+| [상속](class.html) | 다른 클래스의 기능을 물려받는 것 |
+| [접근 제한자](access.html) | 다른 클래스가 쓸 수 있는지 정하는 것 |
+| [네임스페이스](namespace.html) | 클래스를 묶어 구분하는 이름 |
+| [주석](study-guide.html) | 실행되지 않는 메모. `//` 뒤에 적는다 |
+
+## Unity 용어
+
+| 용어 | 뜻 |
+|---|---|
+| 장면 (Scene) | 게임의 화면 하나. 물체를 배치하는 단위 |
+| [게임오브젝트](gameobject.html) | 장면에 있는 물체 |
+| [컴포넌트](gameobject.html) | 물체에 붙이는 기능 |
+| [스크립트](setup.html) | C# 코드를 적은 파일 |
+| [프레임](lifecycle.html) | 화면 한 장 |
+| [Inspector](inspector.html) | 선택한 물체의 설정값을 보여 주는 창 |
+| [Collider](collision.html) | 충돌을 감지하는 범위 |
+| [트리거](collision.html) | 막지 않고 닿은 것만 알려 주는 충돌 |
+| [태그](collision.html) | 물체를 구분하는 이름표 |
+| [프리팹](prefab.html) | 물체를 파일로 저장한 것 |
+| [UI](ui-text.html) | 점수, 버튼처럼 화면에 표시되는 정보 |
+| [Canvas](ui-text.html) | UI를 담는 게임오브젝트 |

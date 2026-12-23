@@ -1,0 +1,14 @@
+{
+  "name": "programing-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:code": "node scripts/check-code.mjs"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.4"
+  }
+}

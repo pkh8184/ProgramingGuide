@@ -1,0 +1,8 @@
+[
+  {"title": "준비", "desc": "Unity에서 첫 코드를 실행합니다.", "pages": ["setup", "study-guide"]},
+  {"title": "C# 기초", "desc": "코드를 이루는 요소를 하나씩 익힙니다.", "pages": ["variable", "data-type", "operator", "condition", "loop", "list", "method", "class", "access", "namespace"]},
+  {"title": "Unity 기초", "desc": "코드로 화면 속 물체를 움직입니다.", "pages": ["gameobject", "lifecycle", "inspector", "input", "movement", "collision", "prefab", "ui-text"]},
+  {"title": "조합하기", "desc": "배운 요소를 합쳐 기능을 만듭니다.", "pages": ["combo-hp", "combo-timer", "combo-connect", "idea-to-code"]},
+  {"title": "예시 게임 만들기", "desc": "코인 러시를 처음부터 끝까지 만듭니다.", "pages": ["game-overview", "game-project", "game-player", "game-manager", "game-coin", "game-health", "game-enemy", "game-spawner", "game-finish"]},
+  {"title": "찾아보기", "desc": "막혔을 때 확인합니다.", "pages": ["errors", "glossary"]}
+]
