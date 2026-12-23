@@ -5,7 +5,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 // 주석과 글자를 같은 길이의 빈칸으로 바꾼다. $"" 안의 { }는 코드이므로 남긴다.
 const blank = (s) => ' '.repeat(s.length);
 export const strip = (code) => code.replace(/\/\/.*|(\$?)"[^"\n]*"/g, (m, dollar) =>
-  (dollar ? m.replace(/[^{}]+(?=\{|"?$)|[{}"]/g, blank) : blank(m)));
+  (dollar ? m.replace(/:[A-Z]\d*(?=\})/g, blank).replace(/[^{}]+(?=\{|"?$)|[{}"]/g, blank) : blank(m)));
 
 export function dictHeading(text) {
   const [, name, pattern] = text.match(/^(.+?)(?: \{(.+)\})?$/);
@@ -38,7 +38,7 @@ export function withUsage(slug, source, dictionary, snippets, titles) {
 
 // 예제에서 직접 만든 클래스와 함수
 function declared(code) {
-  const classes = [...code.matchAll(/\b(?:class|enum|interface) (\w+)/g)].map((m) => m[1]);
+  const classes = [...code.matchAll(/\b(?:class|struct|enum|interface) (\w+)/g)].map((m) => m[1]);
   const members = [
     ...[...code.matchAll(/\benum \w+\s*\{([^}]*)\}/g)].flatMap((m) => m[1].match(/\w+/g) ?? []),
     ...[...code.matchAll(/\bpublic (?:static )?[\w<>[\]]+ (\w+)\s*(?:\{|=>)/g)].map((m) => m[1]).filter((n) => !classes.includes(n)),
@@ -87,6 +87,7 @@ export function undocumented(snippets, dictionary) {
       ...Object.values(declared(scope)).flat(),
       ...[...scope.matchAll(/\bnamespace (\w+)/g)].map((m) => m[1]),
       ...[...scope.matchAll(/\b[\w<>[\]]+ (\w+)\s*(?==|;|,|\)| in )/g)].map((m) => m[1]),
+      ...[...scope.matchAll(/\(?(\w+)(?:, (\w+)\))? =>/g)].flatMap((m) => [m[1], m[2]]),
       ...s.given.map((g) => g.split(' ')[1]),
     ]);
     for (const m of code.matchAll(/(?<![\w.])\d[\w.]*|[A-Za-z_]\w*/g)) {

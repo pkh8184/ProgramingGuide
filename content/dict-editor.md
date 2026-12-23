@@ -6,7 +6,7 @@
 ### Header {\[Header\(}
 Inspector의 항목 위에 제목을 단다.
 
-### Range (설정) {\bRange\((?=[^)]*\)\])}
+### Range (설정) {(?<!\.)\bRange\((?=[^)]*\)\])}
 Inspector에서 정한 범위의 막대로 값을 조절하게 한다.
 
 ### Min (설정) {(?<!\.)\bMin\(}
@@ -177,3 +177,8 @@ Inspector에 표시되는 변수 이름.
 
 ### Gizmos.DrawWireSphere {\bGizmos\.DrawWireSphere\b}
 위치와 반지름을 넣어 둥근 보조선을 그린다.
+
+## 이름 바꾸기
+
+### FormerlySerializedAs {\bFormerlySerializedAs\b}
+변수의 이전 이름을 적어 Inspector에 넣은 값을 유지한다.

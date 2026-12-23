@@ -8,7 +8,7 @@
 ### UnityEngine {using UnityEngine;|UnityEngine\.(?=MonoBehaviour|Debug|Random|Mathf)}
 Unity의 기본 기능이 들어 있다. 모든 Unity 스크립트에 적는다.
 
-- **들어 있는 것**: `MonoBehaviour`, `Debug`, `GameObject`, `Transform`, `Vector2`, `Vector3`, `Rigidbody2D`, `Collider2D`, `SpriteRenderer`, `AudioSource`, `Time`, `Random`, `Mathf`, `Color`
+- **들어 있는 것**: `MonoBehaviour`, `Debug`, `GameObject`, `Transform`, `Vector3`, `Rigidbody2D`, `Time`, `Random`, `Mathf` 등
 - **빠뜨리면**: `MonoBehaviour`에서 `CS0246`이 난다.
 
 ```csharp file
@@ -311,3 +311,49 @@ public class EditorNamespace
     }
 }
 ```
+
+## 앱과 성능에 쓰는 것
+
+### System.Text {using System\.Text;}
+글자를 이어 붙이는 `StringBuilder`를 쓸 때.
+
+```csharp file
+using System.Text;
+using UnityEngine;
+
+public class TextUsing : MonoBehaviour
+{
+    private void Start()
+    {
+        StringBuilder text = new StringBuilder("시작");
+        Debug.Log(text);
+    }
+}
+```
+
+### UnityEngine.Serialization {using UnityEngine\.Serialization;}
+변수 이름을 바꿔도 Inspector의 값을 지키는 `FormerlySerializedAs`를 쓸 때.
+
+### UnityEngine.Android {using UnityEngine\.Android;}
+안드로이드 권한을 요청할 때.
+
+### UnityEngine.InputSystem.EnhancedTouch {using UnityEngine\.InputSystem\.EnhancedTouch;|UnityEngine\.InputSystem\.EnhancedTouch(?=\.Touch)}
+여러 손가락의 터치를 하나씩 다룰 때.
+
+### Unity.Collections {using Unity\.Collections;}
+Job에서 쓰는 배열 `NativeArray`를 쓸 때.
+
+### Unity.Jobs {using Unity\.Jobs;}
+계산을 여러 코어에 나누는 Job을 쓸 때.
+
+### Unity.Burst {using Unity\.Burst;}
+Job을 빠른 기계어로 바꾸는 `[BurstCompile]`을 쓸 때.
+
+### UnityEngine.Profiling {using UnityEngine\.Profiling;}
+Profiler에 직접 이름을 붙여 측정할 때.
+
+### UnityEngine.U2D {using UnityEngine\.U2D;}
+스프라이트 아틀라스에서 그림을 꺼낼 때.
+
+### UnityEngine.Rendering {using UnityEngine\.Rendering;}
+화면을 그리는 횟수 같은 그래픽 설정을 다룰 때.

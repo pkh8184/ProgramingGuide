@@ -65,7 +65,7 @@ public class StartCoroutineWord : MonoBehaviour
 }
 ```
 
-### WaitForSeconds {\bWaitForSeconds\(}
+### WaitForSeconds {\bWaitForSeconds\b}
 코루틴에서 정한 시간(초)만큼 기다린다.
 
 - `Time.timeScale`이 0이면 시간이 흐르지 않아 계속 기다린다.
@@ -126,7 +126,7 @@ Vector2 direction = new Vector2(1f, 0f);
 Debug.Log(direction.x);   // 1
 ```
 
-### Vector2.zero {\bVector2\.zero\b}
+### Vector2.zero {\bVector[23]\.zero\b}
 `(0, 0)`. 방향이 없음, 즉 멈춘 상태를 나타낼 때 쓴다.
 
 ```csharp
@@ -199,7 +199,7 @@ transform.rotation = Quaternion.identity;   // 회전을 없앰
 ### Mathf.PI {\bMathf\.PI\b}
 원주율. 한 바퀴는 `Mathf.PI * 2f`다.
 
-### Vector3.Distance {\bVector3\.Distance\b}
+### Vector3.Distance {\bVector[23]\.Distance\b}
 두 위치 사이의 거리.
 
 ### sqrMagnitude {\.sqrMagnitude\b}
@@ -216,3 +216,321 @@ transform.rotation = Quaternion.identity;   // 회전을 없앰
 
 ### z {\.z\b}
 `Vector3`의 깊이 값.
+
+## 반복 예약
+
+### InvokeRepeating {\bInvokeRepeating\(}
+함수를 정한 간격으로 계속 실행한다.
+
+- **넣는 값**: 함수 이름, 처음 기다릴 시간, 간격
+- **비교**: 간단하지만 이름을 글자로 적어 실수하기 쉽다. 조건이 필요하면 코루틴이 낫다.
+
+```csharp file
+using UnityEngine;
+
+public class RepeatWord : MonoBehaviour
+{
+    private void Start()
+    {
+        InvokeRepeating(nameof(Spawn), 1f, 3f);   // 1초 뒤부터 3초마다
+    }
+
+    private void Spawn()
+    {
+        Debug.Log("생성");
+    }
+}
+```
+
+### CancelInvoke {\bCancelInvoke\(}
+`InvokeRepeating`으로 예약한 실행을 취소한다.
+
+```csharp
+CancelInvoke();
+```
+
+### StopCoroutine {\bStopCoroutine\(}
+실행 중인 코루틴 하나를 멈춘다. `StartCoroutine`의 결과를 저장해 두고 넣는다.
+
+```csharp file
+using System.Collections;
+using UnityEngine;
+
+public class StopWord : MonoBehaviour
+{
+    private Coroutine blinking;
+
+    public void Begin()
+    {
+        blinking = StartCoroutine(Blink());
+    }
+
+    public void End()
+    {
+        if (blinking != null)
+        {
+            StopCoroutine(blinking);
+        }
+    }
+
+    private IEnumerator Blink()
+    {
+        while (true)
+        {
+            Debug.Log("깜빡");
+            yield return new WaitForSeconds(0.5f);
+        }
+    }
+}
+```
+
+### Coroutine {\bCoroutine\b}
+실행 중인 코루틴을 가리키는 자료형. 나중에 멈추려고 저장한다.
+
+```csharp given Coroutine:running
+StopCoroutine(running);
+```
+
+### WaitUntil {\bWaitUntil\(}
+코루틴에서 조건이 참이 될 때까지 기다린다.
+
+```csharp file
+using System.Collections;
+using UnityEngine;
+
+public class UntilWord : MonoBehaviour
+{
+    private bool isReady;
+
+    private IEnumerator Start()
+    {
+        yield return new WaitUntil(() => isReady);
+        Debug.Log("준비 끝");
+    }
+}
+```
+
+### WaitForSecondsRealtime {\bWaitForSecondsRealtime\(}
+게임이 멈춰 있어도(`timeScale`이 0) 실제 시간만큼 기다린다.
+
+```csharp file
+using System.Collections;
+using UnityEngine;
+
+public class RealtimeWord : MonoBehaviour
+{
+    private IEnumerator Start()
+    {
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(3f);
+        Time.timeScale = 1f;
+    }
+}
+```
+
+### WaitForEndOfFrame {\bWaitForEndOfFrame\(}
+이번 프레임의 화면을 다 그릴 때까지 기다린다.
+
+- **비교**: 다음 프레임까지만 기다리려면 `yield return null;`을 쓴다.
+
+```csharp file
+using System.Collections;
+using UnityEngine;
+
+public class EndFrameWord : MonoBehaviour
+{
+    private IEnumerator Start()
+    {
+        yield return new WaitForEndOfFrame();
+        Debug.Log("화면을 다 그림");
+    }
+}
+```
+
+## 소수를 정수로
+
+### Mathf.RoundToInt {\bMathf\.RoundToInt\b}
+가장 가까운 정수로 바꾼다. 딱 절반이면 짝수 쪽으로 간다.
+
+| 함수 | 2.3 | 2.7 | 쓰는 곳 |
+|---|---|---|---|
+| `RoundToInt` | 2 | 3 | 점수, 칸 위치 |
+| `FloorToInt` | 2 | 2 | 지난 초 |
+| `CeilToInt` | 3 | 3 | 남은 시간, 쪽수 |
+
+```csharp
+int score = Mathf.RoundToInt(2.7f);   // 3
+```
+
+### Mathf.FloorToInt {\bMathf\.FloorToInt\b}
+소수점 아래를 내려 정수로 만든다.
+
+```csharp given float:time
+int minute = Mathf.FloorToInt(time / 60f);
+```
+
+### Mathf.CeilToInt {\bMathf\.CeilToInt\b}
+소수점 아래를 올려 정수로 만든다.
+
+```csharp given float:timeLeft
+int showing = Mathf.CeilToInt(timeLeft);   // 0.1초 남아도 1로 표시
+```
+
+### Mathf.Round, Floor, Ceil {\bMathf\.(Round|Floor|Ceil)\b}
+반올림, 내림, 올림을 하되 결과는 `float`다.
+
+```csharp
+float half = Mathf.Round(3.7f);   // 4
+```
+
+## 거듭제곱과 반복 값
+
+### Mathf.Pow {\bMathf\.Pow\b}
+거듭제곱을 구한다. `Pow(1.15f, 3f)`는 1.15를 세 번 곱한 값이다.
+
+- **쓰는 곳**: 레벨마다 비싸지는 가격
+
+```csharp given int:level
+int price = Mathf.RoundToInt(10f * Mathf.Pow(1.15f, level));
+```
+
+### Mathf.Sqrt {\bMathf\.Sqrt\b}
+제곱근을 구한다. 9를 넣으면 3이다.
+
+```csharp
+float side = Mathf.Sqrt(9f);   // 3
+```
+
+### Mathf.PingPong {\bMathf\.PingPong\b}
+0과 최댓값 사이를 왔다 갔다 하는 값을 만든다.
+
+- **쓰는 곳**: 왕복하는 발판
+
+```csharp
+float x = Mathf.PingPong(Time.time * 2f, 4f);   // 0 → 4 → 0
+```
+
+### Mathf.Repeat {\bMathf\.Repeat\b}
+최댓값에 닿으면 0부터 다시 시작한다.
+
+- **쓰는 곳**: 끝없이 이어지는 배경
+
+```csharp
+float offset = Mathf.Repeat(Time.time, 10f);   // 0 → 10, 다시 0
+```
+
+### Mathf.SmoothStep {\bMathf\.SmoothStep\b}
+천천히 출발해 천천히 멈추는 중간값을 구한다.
+
+- **비교**: `Lerp`는 일정한 빠르기다.
+
+```csharp given float:progress
+float x = Mathf.SmoothStep(0f, 5f, progress);
+```
+
+## 각도와 방향
+
+### Mathf.Atan2 {\bMathf\.Atan2\b}
+방향을 각도로 바꾼다. **y를 먼저** 넣는다. 결과에 `Rad2Deg`를 곱하면 도(°)가 된다.
+
+```csharp given Vector3:target
+Vector3 way = target - transform.position;
+float angle = Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg;
+transform.rotation = Quaternion.Euler(0f, 0f, angle);
+```
+
+### Mathf.Rad2Deg, Deg2Rad {\bMathf\.(Rad2Deg|Deg2Rad)\b}
+각도의 단위를 바꾸는 값. `Rad2Deg`는 도(°)로, `Deg2Rad`는 라디안으로 바꿀 때 곱한다.
+
+```csharp
+float x = Mathf.Cos(60f * Mathf.Deg2Rad);   // 0.5
+```
+
+### Quaternion.Euler {\bQuaternion\.Euler\b}
+x, y, z 각도로 회전값을 만든다. 2D는 z만 쓴다.
+
+```csharp
+transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+```
+
+### Quaternion.AngleAxis {\bQuaternion\.AngleAxis\b}
+한 축을 기준으로 정한 각도만큼 돌린 회전값을 만든다.
+
+```csharp
+transform.rotation = Quaternion.AngleAxis(45f, Vector3.forward);
+```
+
+### Quaternion.LookRotation {\bQuaternion\.LookRotation\b}
+앞쪽(z)이 그 방향을 보는 회전값을 만든다. **3D용**이다.
+
+```csharp given Vector3:way
+transform.rotation = Quaternion.LookRotation(way);
+```
+
+### Quaternion.Slerp, RotateTowards {\bQuaternion\.(Slerp|RotateTowards)\b}
+두 회전 사이를 부드럽게 돌린다. `RotateTowards`는 한 번에 돌 각도를 정한다.
+
+```csharp given Quaternion:goal
+transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, 180f * Time.deltaTime);
+```
+
+### Vector2.Angle, SignedAngle {\bVector[23]\.(Angle|SignedAngle)\b}
+두 방향 사이의 각도. `SignedAngle`은 왼쪽이면 양수, 오른쪽이면 음수다.
+
+- **쓰는 곳**: 적의 시야 안에 있는지 확인
+
+```csharp given Vector2:toPlayer
+bool canSee = Vector2.Angle(Vector2.right, toPlayer) < 45f;
+```
+
+### Vector2.Dot {\bVector[23]\.Dot\b}
+두 방향이 얼마나 같은지 구한다. 길이가 1일 때 같으면 1, 직각이면 0, 반대면 -1이다.
+
+```csharp given Vector2:toPlayer
+bool isInFront = Vector2.Dot(Vector2.right, toPlayer) > 0f;
+```
+
+### Vector3.Cross {\bVector3\.Cross\b}
+두 방향에 모두 직각인 방향을 구한다. 주로 3D에서 쓴다.
+
+```csharp
+Vector3 side = Vector3.Cross(Vector3.up, Vector3.forward);   // 오른쪽
+```
+
+### Vector2.Reflect {\bVector[23]\.Reflect\b}
+벽에 부딪힌 뒤 튕겨 나갈 방향을 구한다.
+
+- **넣는 값**: 들어온 방향, 벽이 바라보는 방향
+
+```csharp given Vector2:move
+Vector2 bounced = Vector2.Reflect(move, Vector2.up);
+```
+
+### magnitude {\.magnitude\b}
+방향 값의 길이. 속도에 쓰면 빠르기가 된다.
+
+```csharp given Rigidbody2D:body
+float speed = body.linearVelocity.magnitude;
+```
+
+### Vector2.up, Vector3.forward {\bVector2\.(up|down|left|right|one)\b|\bVector3\.forward\b}
+자주 쓰는 방향. `Vector2.up`은 (0, 1), `Vector3.forward`는 (0, 0, 1)이다.
+
+```csharp
+Vector2 jump = Vector2.up * 5f;
+```
+
+### Random.value {\bRandom\.value\b}
+0과 1 사이의 무작위 소수.
+
+```csharp
+if (Random.value < 0.2f)   // 20% 확률
+{
+    Debug.Log("치명타");
+}
+```
+
+### Math.Floor, Pow, Min, Max {\bMath\.(Floor|Pow|Min|Max)\b}
+`Mathf`와 같은 계산을 `double`로 한다. `using System;`이 필요하다.
+
+- **비교**: 보통은 `Mathf`를 쓰고, 아주 큰 수를 다룰 때만 `Math`를 쓴다.

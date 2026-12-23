@@ -26,7 +26,7 @@ const marked = new Marked({
     code({ text, lang }) {
       const info = parseInfo(lang);
       if (info.lang !== 'csharp') return `<pre class="form"><code>${esc(text)}</code></pre>\n`;
-      const name = info.isFile ? `${scriptName(text)}.cs` : info.error ? `오류가 나는 코드 (${info.error})` : '예제';
+      const name = info.error ? `오류가 나는 코드 (${info.error})` : info.isFile ? `${scriptName(text)}.cs` : '예제';
       const copy = info.error ? '' : '<button type="button" class="copy">복사</button>';
       return `<figure class="code${info.error ? ' bad' : ''}"><figcaption><span>${name}</span>${copy}</figcaption><pre><code>${linkTerms(text, hljs.highlight(text, { language: 'csharp' }).value, dictionary)}</code></pre></figure>\n${info.error ? '' : explain(text, dictionary, current, info.isFile)}`;
     },
@@ -132,17 +132,19 @@ ${next ? `<a class="next" href="${next.slug}.html"><small>다음</small>${esc(ne
 const home = `<div class="hero">
 <div>
 <h1>Unity C# 가이드</h1>
-<p class="summary">변수부터 시작해 2D 게임 ‘코인 러시’를 직접 만드는 데까지 갑니다. 코딩을 처음 하는 사람을 기준으로 썼습니다.</p>
+<p class="summary">작성 문법부터 시작해 2D 게임을 만들고 안드로이드 앱으로 내는 데까지 갑니다. 코딩을 처음 하는 사람을 기준으로 썼습니다.</p>
 <p class="go"><a class="primary" id="resume" href="${slugs[0]}.html">처음부터 시작</a><a href="game-overview.html">예시 게임 만들기</a></p>
 <p id="progress" class="muted"></p>
 </div>
 ${PREVIEW}
 </div>
 <div class="ask"><h2>무엇이 필요한가요?</h2><ul>
+<li><a href="syntax-sheet.html"><strong>적는 형식을 모르겠다</strong><span>변수, 조건, 반복, 함수의 형식을 한 페이지에서 복사</span></a></li>
 <li><a href="how-to.html"><strong>기능을 만들고 싶다</strong><span>점프, 체력바, 저장처럼 하고 싶은 것으로 찾기</span></a></li>
 <li><a href="rule-start.html"><strong>작업 기준이 필요하다</strong><span>작업 순서, 이름, 폴더, 문제 해결 규칙</span></a></li>
 <li><a href="compare-unity.html"><strong>무엇이 나은지 모르겠다</strong><span>이동, 저장, 찾기 방법의 장단점 비교</span></a></li>
 <li><a href="errors.html"><strong>오류가 났다</strong><span>오류 번호로 원인과 해결 방법 찾기</span></a></li>
+<li><a href="app-build.html"><strong>휴대폰 앱으로 만들고 싶다</strong><span>빌드, 터치, 저장, 광고, 출시 준비</span></a></li>
 </ul></div>
 <div class="map">${sections.map((s) => `<section id="${s.pages[0]}"><div><h2>${s.title}</h2><p>${s.desc}</p></div><ul>${s.pages.map((p) =>
   `<li><a href="${p}.html" data-page="${p}">${esc(pages.get(p).title)}</a></li>`).join('')}</ul></section>`).join('')}</div>`;

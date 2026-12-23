@@ -421,3 +421,74 @@ public class MenuWord
 
 ### Stack {\bStack<}
 나중에 넣은 것을 먼저 꺼내는 묶음.
+
+## 3D와 회전
+
+### Quaternion {\bQuaternion\b(?!\.)}
+회전값을 담는 자료형. 값을 직접 고치지 않고 `Quaternion.Euler`로 만든다.
+
+```csharp
+Quaternion turned = Quaternion.Euler(0f, 0f, 45f);
+```
+
+### Rigidbody {\bRigidbody\b}
+3D 물리를 적용하는 컴포넌트. 2D는 `Rigidbody2D`다. 둘을 섞으면 충돌하지 않는다.
+
+```csharp given Rigidbody:body
+body.AddForce(Vector3.up * 5f, ForceMode.Impulse);
+```
+
+### ForceMode {\bForceMode\.(Impulse|Force)\b}
+3D에서 힘을 주는 방식. 2D의 `ForceMode2D`와 같다.
+
+```csharp given Rigidbody:body
+body.AddForce(Vector3.forward, ForceMode.Force);
+```
+
+### Collider, Collision {\b(Collider|Collision)\b}
+3D의 충돌 범위와 충돌 정보. 2D는 `Collider2D`, `Collision2D`다.
+
+```csharp
+Collider range = GetComponent<Collider>();
+```
+
+### RaycastHit {\bRaycastHit\b}
+3D `Raycast`의 결과를 담는다.
+
+```csharp
+RaycastHit hit;
+Physics.Raycast(transform.position, transform.forward, out hit);
+```
+
+## 묶음과 글자
+
+### HashSet {\bHashSet<}
+중복 없이 담고, 들어 있는지 아주 빨리 확인하는 묶음. 순서는 없다.
+
+- **비교**: 개수가 많고 `Contains`를 자주 쓰면 `List`보다 낫다.
+
+```csharp
+HashSet<string> found = new HashSet<string>();
+found.Add("열쇠");
+Debug.Log(found.Contains("열쇠"));   // True
+```
+
+### StringBuilder {\bStringBuilder\b}
+글자를 많이 이어 붙일 때 쓰는 자료형. `using System.Text;`가 필요하다.
+
+- **비교**: 두세 번 붙일 때는 `+`나 `$""`가 읽기 쉽다.
+
+```csharp file
+using System.Text;
+using UnityEngine;
+
+public class BuilderWord : MonoBehaviour
+{
+    private void Start()
+    {
+        StringBuilder text = new StringBuilder();
+        text.Append("점수 ").Append(100);
+        Debug.Log(text.ToString());
+    }
+}
+```

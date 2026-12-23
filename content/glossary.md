@@ -53,3 +53,20 @@
 | [Gizmos](editor-inspector.html) | Scene 창에만 보이는 보조선 |
 | [Layer](jump.html) | 충돌과 감지 대상을 나누는 구분 |
 | [Canvas](ui-text.html) | UI를 담는 게임오브젝트 |
+
+## 앱과 성능 용어
+
+| 용어 | 뜻 |
+|---|---|
+| [APK, AAB](app-build.html) | 안드로이드 앱 파일. 직접 설치용은 APK, 스토어 등록용은 AAB |
+| [서명 키](app-build.html) | 앱이 내 것임을 증명하는 파일 |
+| [API Level](app-build.html) | 안드로이드 버전을 나타내는 숫자 |
+| [권한](app-device.html) | 카메라, 알림처럼 사용자의 허락이 필요한 기능 |
+| [SDK](app-release.html) | 광고, 결제 같은 기능을 넣으려고 설치하는 묶음 |
+| [프레임](perf-frame.html) | 화면 한 장. 60프레임은 1초에 60장을 그린다 |
+| [Profiler](perf-measure.html) | 무엇이 오래 걸리는지 보여 주는 창 |
+| [가비지](perf-memory.html) | 다 쓰고 버려진 메모리 |
+| [드로우 콜](perf-draw.html) | 그리라는 명령 한 번 |
+| [아틀라스](perf-draw.html) | 여러 그림을 합친 한 장 |
+| [코어](perf-job.html) | CPU에서 계산을 맡는 부분. 여러 개가 동시에 일한다 |
+| [스레드](app-java.html) | 코드가 실행되는 흐름. Unity 물체는 기본 스레드에서만 다룬다 |

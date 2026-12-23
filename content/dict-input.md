@@ -164,7 +164,7 @@ public class SumWord : MonoBehaviour
 }
 ```
 
-### Max {\.Max\(}
+### Max {(?<!Mathf?)\.Max\(}
 묶음에서 가장 큰 숫자를 찾는다. 비어 있으면 오류가 난다.
 
 ```csharp file
@@ -321,3 +321,305 @@ Stack의 위에 넣고, 위에서 꺼낸다.
 
 ### Message {\.Message\b}
 오류의 내용을 설명하는 글자.
+
+## 리스트 정리와 검색
+
+### Sort {\.Sort\(}
+작은 것부터 순서대로 정렬한다. 원래 리스트가 바뀐다.
+
+```csharp
+List<int> scores = new List<int> { 30, 10, 20 };
+scores.Sort();                            // 10, 20, 30
+scores.Sort((a, b) => b.CompareTo(a));    // 30, 20, 10
+```
+
+### CompareTo {\.CompareTo\(}
+두 값의 순서를 비교한다. 앞이면 음수, 같으면 0, 뒤면 양수다.
+
+```csharp
+int order = 3.CompareTo(5);   // 음수
+```
+
+### Insert {\.Insert\(}
+원하는 자리에 넣는다. 뒤의 것은 한 칸씩 밀린다.
+
+- **비교**: 맨 뒤에 넣는 `Add`가 더 빠르다.
+
+```csharp given List<string>:items
+items.Insert(0, "열쇠");   // 맨 앞에 넣기
+```
+
+### AddRange {\.AddRange\(}
+다른 묶음의 내용을 모두 뒤에 붙인다.
+
+```csharp given List<int>:all List<int>:more
+all.AddRange(more);
+```
+
+### IndexOf {\.IndexOf\(}
+몇 번째에 있는지 찾는다. 없으면 `-1`이다.
+
+```csharp given List<string>:items
+int index = items.IndexOf("열쇠");
+```
+
+### FindIndex, Find (리스트) {(?<!GameObject)\.(FindIndex|Find)\(}
+조건에 맞는 첫 번째를 찾는다. `FindIndex`는 위치, `Find`는 내용을 돌려준다.
+
+```csharp given List<int>:scores
+int index = scores.FindIndex(score => score > 50);
+```
+
+### Reverse {\.Reverse\(}
+순서를 거꾸로 바꾼다.
+
+```csharp given List<int>:scores
+scores.Reverse();
+```
+
+### ContainsKey {\.ContainsKey\(}
+Dictionary에 그 열쇠가 있는지 확인한다.
+
+- **비교**: 값도 필요하면 `TryGetValue`가 한 번에 끝난다.
+
+```csharp given Dictionary<string,int>:prices
+if (!prices.ContainsKey("물약"))
+{
+    prices.Add("물약", 50);
+}
+```
+
+### Keys, Values {\.(Keys|Values)\b}
+Dictionary의 열쇠만, 또는 값만 모은 것.
+
+```csharp given Dictionary<string,int>:prices
+foreach (string item in prices.Keys)
+{
+    Debug.Log(item);
+}
+```
+
+## LINQ로 고르기
+
+`using System.Linq;`가 필요하다. 읽기 쉽지만 메모리를 쓰므로 `Update`에서는 피한다. [비교: 성능 개선](compare-speed.html)
+
+### Where {\.Where\(}
+조건에 맞는 것만 고른다.
+
+```csharp file
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class WhereWord : MonoBehaviour
+{
+    private void Start()
+    {
+        List<int> scores = new List<int> { 30, 80, 60 };
+        List<int> high = scores.Where(score => score >= 50).ToList();
+        Debug.Log(high.Count);   // 2
+    }
+}
+```
+
+### Select {\.Select\(}
+하나하나를 다른 값으로 바꾼다.
+
+```csharp file
+using System.Linq;
+using UnityEngine;
+
+public class SelectWord : MonoBehaviour
+{
+    private void Start()
+    {
+        int[] prices = { 10, 20 };
+        int[] doubled = prices.Select(price => price * 2).ToArray();
+        Debug.Log(doubled[1]);   // 40
+    }
+}
+```
+
+### OrderBy, OrderByDescending {\.OrderBy(Descending)?\(}
+정한 기준으로 정렬한 결과를 만든다. `Descending`은 큰 것부터다.
+
+- **비교**: `Sort`와 달리 원래 리스트는 그대로다.
+
+```csharp file
+using System.Linq;
+using UnityEngine;
+
+public class OrderWord : MonoBehaviour
+{
+    private void Start()
+    {
+        int[] scores = { 30, 80, 60 };
+        int best = scores.OrderByDescending(score => score).First();
+        Debug.Log(best);   // 80
+    }
+}
+```
+
+### First, FirstOrDefault {\.First(OrDefault)?\(}
+첫 번째를 가져온다. 없으면 `First`는 오류, `FirstOrDefault`는 0이나 `null`이다.
+
+```csharp file
+using System.Linq;
+using UnityEngine;
+
+public class FirstWord : MonoBehaviour
+{
+    private void Start()
+    {
+        int[] scores = { 30, 80 };
+        Debug.Log(scores.FirstOrDefault(score => score > 90));   // 0
+    }
+}
+```
+
+### Any, All {\.(Any|All)\(}
+`Any`는 하나라도 맞는지, `All`은 모두 맞는지 확인한다.
+
+```csharp file
+using System.Linq;
+using UnityEngine;
+
+public class AnyWord : MonoBehaviour
+{
+    private void Start()
+    {
+        int[] hps = { 0, 0, 30 };
+        Debug.Log(hps.Any(hp => hp > 0));   // True
+        Debug.Log(hps.All(hp => hp > 0));   // False
+    }
+}
+```
+
+### ToList, ToArray {\.To(List|Array)\(}
+고른 결과를 리스트나 배열로 만든다.
+
+```csharp file
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class ToListWord : MonoBehaviour
+{
+    private void Start()
+    {
+        int[] numbers = { 1, 2, 3 };
+        List<int> list = numbers.ToList();
+        Debug.Log(list.Count);
+    }
+}
+```
+
+## 글자 다루기
+
+### Split {\.Split\(}
+글자를 기준 기호로 잘라 배열로 만든다.
+
+```csharp
+string[] parts = "검,방패,물약".Split(',');
+Debug.Log(parts[1]);   // 방패
+```
+
+### Replace {\.Replace\(}
+글자의 일부를 다른 것으로 바꾼다. 결과를 다시 넣어야 한다.
+
+```csharp
+string line = "안녕 {이름}";
+line = line.Replace("{이름}", "용사");
+```
+
+### Substring {\.Substring\(}
+글자의 일부만 잘라 낸다. 넣는 값은 시작 위치와 길이다.
+
+```csharp
+string code = "KR-1234".Substring(0, 2);   // KR
+```
+
+### ToUpper, ToLower {\.To(Upper|Lower)\(}
+영어를 모두 대문자나 소문자로 바꾼다.
+
+```csharp
+string upper = "start".ToUpper();   // START
+```
+
+### ToString {\.ToString\(}
+값을 글자로 바꾼다. 소괄호에 형식을 넣을 수 있다.
+
+| 형식 | 1234.5의 결과 |
+|---|---|
+| `"N0"` | 1,234 또는 1,235 (쉼표) |
+| `"F2"` | 1234.50 (소수 두 자리) |
+
+```csharp
+int gold = 12345;
+string label = gold.ToString("N0");   // 12,345
+```
+
+### int.TryParse {\b(int|float)\.TryParse\b}
+글자를 숫자로 바꾼다. 실패하면 오류 대신 `false`를 돌려준다.
+
+- **비교**: 직접 입력받은 글자는 `Parse`보다 안전하다.
+
+```csharp given string:typed
+if (int.TryParse(typed, out int amount))
+{
+    Debug.Log(amount);
+}
+```
+
+### Append {\.Append\(}
+`StringBuilder` 뒤에 글자를 붙인다.
+
+```csharp file
+using System.Text;
+using UnityEngine;
+
+public class AppendWord : MonoBehaviour
+{
+    private void Start()
+    {
+        StringBuilder log = new StringBuilder();
+        for (int i = 0; i < 100; i++)
+        {
+            log.Append(i).Append(", ");
+        }
+        Debug.Log(log.ToString());
+    }
+}
+```
+
+## 저장 더 다루기
+
+### PlayerPrefs.GetString {\bPlayerPrefs\.GetString\b}
+저장한 글자를 읽는다. 두 번째 값은 저장한 것이 없을 때 쓴다.
+
+```csharp
+string player = PlayerPrefs.GetString("Name", "이름 없음");
+```
+
+### PlayerPrefs.HasKey {\bPlayerPrefs\.HasKey\b}
+그 이름으로 저장한 값이 있는지 확인한다.
+
+```csharp
+bool isFirstPlay = !PlayerPrefs.HasKey("Played");
+```
+
+### PlayerPrefs.DeleteKey, DeleteAll {\bPlayerPrefs\.Delete(Key|All)\b}
+저장한 값을 지운다. `DeleteAll`은 전부 지우므로 조심한다.
+
+```csharp
+PlayerPrefs.DeleteKey("BestScore");
+```
+
+### Resources.Load {\bResources\.Load\b}
+`Assets/Resources` 폴더의 파일을 이름으로 불러온다.
+
+- **주의**: 이 폴더의 파일은 쓰지 않아도 모두 앱에 들어간다. 직접 연결하는 것이 낫다.
+
+```csharp
+Sprite icon = Resources.Load<Sprite>("Icons/Potion");
+```

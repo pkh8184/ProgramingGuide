@@ -18,7 +18,7 @@ const engine = path.join(data, 'Managed/UnityEngine');
 const refs = [
   path.join(data, 'NetStandard/ref/2.1.0/netstandard.dll'),
   ...fs.readdirSync(engine).filter((f) => /^Unity(Engine|Editor).*\.dll$/.test(f)).map((f) => path.join(engine, f)),
-  ...['Unity.InputSystem', 'Unity.TextMeshPro', 'UnityEngine.UI'].map((n) => path.join(packages, `${n}.dll`)),
+  ...['Unity.InputSystem', 'Unity.TextMeshPro', 'UnityEngine.UI', 'Unity.Burst'].map((n) => path.join(packages, `${n}.dll`)),
 ];
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-code-'));
@@ -41,12 +41,15 @@ for (const file of fs.readdirSync('content').filter((f) => f.endsWith('.md'))) {
 
 function compile(files) {
   const args = [
-    path.join(data, 'DotNetSdkRoslyn/csc.dll'), '-nologo', '-preferreduilang:en', '-noconfig', '-nostdlib', '-target:library',
-    '-langversion:9.0', '-nowarn:0414,0649,0219,0169', `-out:${path.join(work, 'out.dll')}`,
+    '-nologo', '-preferreduilang:en', '-nostdlib', '-target:library',
+    '-langversion:9.0', '-define:UNITY_ANDROID', '-nowarn:0414,0649,0219,0169', `-out:${path.join(work, 'out.dll')}`,
     ...refs.map((r) => `-r:${r}`), ...files,
   ];
+  // 명령줄 길이 제한을 피하려고 옵션을 파일로 넘긴다
+  const options = path.join(work, 'options.rsp');
+  fs.writeFileSync(options, args.map((a) => `"${a}"`).join('\n'));
   try {
-    return execFileSync(path.join(data, 'NetCoreRuntime/dotnet.exe'), args, { encoding: 'utf8' });
+    return execFileSync(path.join(data, 'NetCoreRuntime/dotnet.exe'), [path.join(data, 'DotNetSdkRoslyn/csc.dll'), '-noconfig', `@${options}`], { encoding: 'utf8' });
   } catch (e) {
     if (typeof e.stdout !== 'string') throw e;
     return e.stdout || `error: ${e.stderr}`;

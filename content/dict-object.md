@@ -287,3 +287,323 @@ Console에 노란 경고를 출력한다. 두 번째 값으로 물체를 넣으�
 
 ### Debug.LogError {\bDebug\.LogError\b}
 Console에 빨간 오류를 출력한다.
+
+## 여러 개 찾기와 붙이기
+
+### GetComponents {\bGetComponents<}
+이 물체에 붙은 같은 종류의 컴포넌트를 모두 찾는다. 결과는 배열이다.
+
+```csharp
+Collider2D[] colliders = GetComponents<Collider2D>();
+Debug.Log(colliders.Length);
+```
+
+### GetComponentInChildren {\bGetComponentInChildren<}
+이 물체와 자식 물체에서 컴포넌트 하나를 찾는다.
+
+- **비교**: 부모 쪽에서 찾을 때는 `GetComponentInParent`를 쓴다.
+- 꺼진 자식까지 찾으려면 소괄호에 `true`를 넣는다.
+
+```csharp
+SpriteRenderer picture = GetComponentInChildren<SpriteRenderer>();
+```
+
+### GetComponentsInChildren {\bGetComponentsInChildren<}
+이 물체와 자식 물체에 있는 컴포넌트를 모두 찾는다.
+
+```csharp
+foreach (SpriteRenderer picture in GetComponentsInChildren<SpriteRenderer>())
+{
+    picture.color = Color.red;
+}
+```
+
+### AddComponent {\.AddComponent<}
+실행 중에 컴포넌트를 붙인다.
+
+- **비교**: 항상 필요하면 Inspector에서 미리 붙이는 것이 낫다.
+
+```csharp
+Rigidbody2D body = gameObject.AddComponent<Rigidbody2D>();
+```
+
+### GameObject.Find {\bGameObject\.Find\(}
+이름으로 물체를 찾는다. 꺼진 물체는 찾지 못한다.
+
+- **비교**: 느리고 이름을 바꾸면 깨진다. `[SerializeField]`로 연결하는 것이 가장 좋다.
+
+```csharp
+GameObject door = GameObject.Find("Door");
+```
+
+### FindFirstObjectByType {\b(Object\.)?FindFirstObjectByType<}
+장면에서 그 스크립트가 붙은 물체를 하나 찾는다.
+
+- **비교**: 예전 예제의 `FindObjectOfType` 대신 쓴다. `Start`에서 한 번만 실행한다.
+
+```csharp
+Camera view = FindFirstObjectByType<Camera>();
+```
+
+### enabled {\.enabled\b|(?<![.\w])enabled\b(?= =)}
+컴포넌트 하나를 켜거나 끈다.
+
+- **비교**: 물체 전체는 `SetActive`로 끈다.
+
+```csharp
+GetComponent<Collider2D>().enabled = false;   // 충돌만 끄기
+```
+
+## 부모와 자식
+
+### SetParent {\.SetParent\(}
+이 물체를 다른 물체의 자식으로 만든다. `null`을 넣으면 밖으로 꺼낸다.
+
+- **넣는 값**: 부모, 현재 위치를 유지할지. UI는 두 번째 값을 `false`로 한다.
+
+```csharp given Transform:hand
+transform.SetParent(hand);
+transform.localPosition = Vector3.zero;   // 부모의 위치에 맞추기
+```
+
+### GetChild {\.GetChild\(}
+몇 번째 자식인지로 찾는다. 첫 번째가 0이다.
+
+```csharp
+Transform first = transform.GetChild(0);
+```
+
+### childCount {\.childCount\b}
+자식의 개수.
+
+```csharp
+for (int i = 0; i < transform.childCount; i++)
+{
+    Debug.Log(transform.GetChild(i).name);
+}
+```
+
+## 회전과 이동
+
+### Rotate {\.Rotate\(}
+지금 각도에서 더 돌린다.
+
+- **넣는 값**: x, y, z 각도. 2D는 z만 쓴다. 양수는 반시계 방향이다.
+
+```csharp
+transform.Rotate(0f, 0f, 90f * Time.deltaTime);   // Update에서 쓰면 1초에 90도
+```
+
+### Translate {\.Translate\(}
+지금 위치에서 더 움직인다. 물체가 돌아가 있으면 그 방향을 기준으로 간다.
+
+- **비교**: `position +=`는 항상 화면 기준으로 움직인다.
+
+```csharp
+transform.Translate(Vector3.right * 2f * Time.deltaTime);
+```
+
+### LookAt {\.LookAt\(}
+앞쪽(z)이 목표를 향하게 돌린다. **3D용**이다.
+
+- **비교**: 2D는 `Mathf.Atan2`로 각도를 구한다.
+
+```csharp given Transform:target
+transform.LookAt(target);
+```
+
+### eulerAngles {\.eulerAngles\b}
+물체의 각도(0~360).
+
+```csharp
+float angle = transform.eulerAngles.z;
+```
+
+## 힘과 물리 설정
+
+### AddForce {\.AddForce\(}
+물체를 민다. 무거울수록 덜 움직인다.
+
+- **넣는 값**: 방향과 세기, 미는 방식(`ForceMode2D`)
+- **비교**: 속도를 정확히 정하려면 `linearVelocity`에 값을 넣는다.
+
+```csharp given Rigidbody2D:body
+body.AddForce(Vector2.up * 5f, ForceMode2D.Impulse);
+```
+
+### ForceMode2D.Impulse {\bForceMode2D\.(Impulse|Force)\b}
+힘을 주는 방식. `Impulse`는 한 번에 강하게, `Force`는 계속 조금씩 민다.
+
+- **쓰는 곳**: 점프와 폭발은 `Impulse`, 바람은 `FixedUpdate`에서 `Force`
+
+```csharp given Rigidbody2D:body
+body.AddForce(Vector2.right * 3f, ForceMode2D.Force);
+```
+
+### gravityScale {\.gravityScale\b}
+중력의 세기. `0f`면 떨어지지 않고, `2f`면 두 배로 빨리 떨어진다.
+
+```csharp given Rigidbody2D:body
+body.gravityScale = 0f;
+```
+
+### bodyType {\.bodyType\b}
+물리가 물체를 다루는 방식을 바꾼다.
+
+| 값 | 뜻 |
+|---|---|
+| `Dynamic` | 중력과 충돌의 영향을 받는다 |
+| `Kinematic` | 코드로만 움직인다 |
+| `Static` | 움직이지 않는다 |
+
+```csharp given Rigidbody2D:body
+body.bodyType = RigidbodyType2D.Kinematic;
+```
+
+### RigidbodyType2D {\bRigidbodyType2D\.(Dynamic|Kinematic|Static)\b}
+`bodyType`에 넣는 값의 목록.
+
+```csharp given Rigidbody2D:body
+body.bodyType = RigidbodyType2D.Dynamic;
+```
+
+### Physics2D.Raycast {\bPhysics2D\.Raycast\b}
+보이지 않는 선을 쏘아 처음 닿은 물체를 알려 준다.
+
+- **넣는 값**: 시작 위치, 방향, 길이, 찾을 Layer
+- **쓰는 곳**: 바닥 확인, 적의 시야
+
+```csharp given LayerMask:groundLayer
+RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 1f, groundLayer);
+if (hit.collider != null)
+{
+    Debug.Log("바닥까지 " + hit.distance);
+}
+```
+
+### RaycastHit2D {\bRaycastHit2D\b}
+`Raycast`의 결과. 닿은 물체(`collider`), 거리(`distance`), 위치(`point`)가 들어 있다.
+
+닿은 것이 없으면 `collider`가 `null`이다.
+
+```csharp
+RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right);
+```
+
+### collider, distance {\.(collider|distance)\b}
+닿은 충돌 범위와 그곳까지의 거리.
+
+```csharp given RaycastHit2D:hit
+Debug.Log(hit.distance);
+```
+
+### Physics2D.OverlapCircleAll {\bPhysics2D\.OverlapCircleAll\b}
+원 안에 있는 충돌 범위를 모두 찾는다. 결과는 배열이다.
+
+- **쓰는 곳**: 폭발, 범위 공격
+- **비교**: 하나만 필요하면 `OverlapCircle`을 쓴다.
+
+```csharp given LayerMask:enemyLayer
+foreach (Collider2D enemy in Physics2D.OverlapCircleAll(transform.position, 2f, enemyLayer))
+{
+    Destroy(enemy.gameObject);
+}
+```
+
+### Physics2D.BoxCast {\bPhysics2D\.BoxCast\b}
+상자를 밀어 처음 닿은 물체를 찾는다.
+
+- **넣는 값**: 시작 위치, 상자 크기, 각도, 방향, 거리, 찾을 Layer
+- **비교**: 선보다 넓어서 바닥 모서리에 서 있어도 잘 찾는다.
+
+```csharp given LayerMask:groundLayer
+RaycastHit2D hit = Physics2D.BoxCast(transform.position, new Vector2(0.9f, 0.1f), 0f, Vector2.down, 0.6f, groundLayer);
+```
+
+### Physics2D.IgnoreCollision {\bPhysics2D\.IgnoreCollision\b}
+두 충돌 범위가 서로 통과하게 한다.
+
+- **비교**: 종류 전체를 통과시킬 때는 Project Settings > Physics 2D의 충돌 표를 쓴다.
+
+```csharp given Collider2D:player Collider2D:bullet
+Physics2D.IgnoreCollision(player, bullet);
+```
+
+### Physics.Raycast {\bPhysics\.Raycast\b}
+3D에서 선을 쏜다. 닿으면 `true`를 돌려주고, 정보는 `out` 변수에 넣는다.
+
+```csharp
+if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, 10f))
+{
+    Debug.Log(hit.collider.name);
+}
+```
+
+### transform.forward, up {\.(forward|up)\b(?<!Vector[23]\.\w+)}
+물체가 바라보는 앞쪽(z)과 위쪽(y) 방향.
+
+```csharp
+Vector3 top = transform.position + transform.up;
+```
+
+## 애니메이션과 소리 더 다루기
+
+### SetInteger, SetFloat {(?<!PlayerPrefs)\.Set(Integer|Float)\(}
+Animator의 숫자 값을 바꾼다.
+
+```csharp given Animator:animator float:speed
+animator.SetInteger("Weapon", 2);
+animator.SetFloat("Speed", speed);
+```
+
+### CrossFade {\.CrossFade\(}
+정한 동작으로 부드럽게 바꾼다.
+
+- **넣는 값**: 동작 이름, 섞는 시간(0~1, 동작 길이 기준)
+
+```csharp given Animator:animator
+animator.CrossFade("Attack", 0.1f);
+```
+
+### GetCurrentAnimatorStateInfo {\.GetCurrentAnimatorStateInfo\(}
+지금 재생 중인 동작의 정보를 가져온다. 넣는 값은 층 번호이고 보통 0이다.
+
+```csharp given Animator:animator
+bool isAttacking = animator.GetCurrentAnimatorStateInfo(0).IsName("Attack");
+```
+
+### IsName {\.IsName\(}
+지금 동작의 이름이 맞는지 확인한다.
+
+```csharp given Animator:animator
+Debug.Log(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"));
+```
+
+### Stop, Pause {\.(Stop|Pause|UnPause)\(}
+소리나 효과를 멈춘다. `Stop`은 처음으로, `Pause`는 멈춘 자리에서 다시 시작한다.
+
+```csharp given AudioSource:music
+music.Pause();
+music.UnPause();
+music.Stop();
+```
+
+### isPlaying {\.isPlaying\b}
+소리나 효과가 재생 중인지 여부.
+
+```csharp given AudioSource:music
+if (!music.isPlaying)
+{
+    music.Play();
+}
+```
+
+### pitch {\.pitch\b}
+소리의 높이와 빠르기. `1f`가 원래 소리다.
+
+- **쓰는 곳**: 같은 효과음을 조금씩 다르게 들리게 하기
+
+```csharp given AudioSource:sound
+sound.pitch = Random.Range(0.9f, 1.1f);
+sound.Play();
+```

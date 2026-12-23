@@ -1,15 +1,19 @@
 [
   {"title": "준비", "desc": "Unity에서 첫 코드를 실행합니다.", "pages": ["setup", "study-guide", "code-structure"]},
+  {"title": "작성 문법", "desc": "코드를 적는 형식과 순서를 익힙니다.", "pages": ["syntax-rules", "syntax-line", "syntax-name", "syntax-place", "syntax-sheet", "syntax-fix"]},
   {"title": "C# 기초", "desc": "코드를 이루는 요소를 하나씩 익힙니다.", "pages": ["variable", "data-type", "operator", "condition", "loop", "list", "method", "class", "access", "namespace", "using"]},
   {"title": "Unity 기초", "desc": "코드로 화면 속 물체를 움직입니다.", "pages": ["gameobject", "monobehaviour", "lifecycle", "inspector", "input", "movement", "collision", "prefab", "ui-text"]},
   {"title": "조합하기", "desc": "배운 요소를 합쳐 기능을 만듭니다.", "pages": ["combo-hp", "combo-timer", "combo-connect", "idea-to-code"]},
   {"title": "예시 게임 만들기", "desc": "코인 러시를 처음부터 끝까지 만듭니다.", "pages": ["game-overview", "game-project", "game-player", "game-manager", "game-coin", "game-health", "game-enemy", "game-spawner", "game-finish", "game-upgrade"]},
+  {"title": "게임 예제 더 만들기", "desc": "종류가 다른 게임 네 개를 만듭니다.", "pages": ["make-plan", "make-cards", "make-breakout", "make-runner", "make-idle"]},
   {"title": "규칙", "desc": "작업할 때마다 지키는 기준입니다.", "pages": ["rule-start", "rule-code", "rule-unity", "rule-debug"]},
   {"title": "비교하고 고르기", "desc": "여러 방법 중 무엇이 나은지 비교합니다.", "pages": ["compare-code", "compare-unity", "compare-speed"]},
   {"title": "C# 더 알아보기", "desc": "예시 게임을 만든 뒤에 봅니다.", "pages": ["enum", "property", "inheritance", "event", "dictionary-null", "coroutine"]},
   {"title": "Unity 기능", "desc": "필요한 기능을 골라서 봅니다.", "pages": ["active", "jump", "mouse", "camera", "animation", "sound", "scene", "save-data", "scriptable-object", "object-pool"]},
   {"title": "게임 UI 만들기", "desc": "버튼부터 직접 만드는 UI까지 다룹니다.", "pages": ["ui-layout", "ui-button", "ui-bar", "ui-popup", "ui-list", "ui-effect", "ui-custom", "ui-toolkit"]},
   {"title": "편집기 꾸미기", "desc": "Inspector와 도구 창을 직접 만듭니다.", "pages": ["editor-attribute", "editor-inspector", "editor-window"]},
-  {"title": "함수 사전", "desc": "예제에 나온 이름을 모두 설명합니다.", "pages": ["dict-using", "dict-object", "dict-event", "dict-calc", "dict-input", "dict-type", "dict-ui", "dict-editor", "dict-word", "dict-symbol"]},
-  {"title": "찾아보기", "desc": "막혔을 때 확인합니다.", "pages": ["how-to", "errors", "glossary"]}
+  {"title": "앱으로 만들기", "desc": "안드로이드 앱으로 만들어 출시합니다.", "pages": ["app-build", "app-touch", "app-state", "app-device", "app-java", "app-release"]},
+  {"title": "성능", "desc": "휴대폰에서 측정하고 빠르게 만듭니다.", "pages": ["perf-measure", "perf-frame", "perf-memory", "perf-draw", "perf-job"]},
+  {"title": "함수 사전", "desc": "예제에 나온 이름을 모두 설명합니다.", "pages": ["dict-using", "dict-object", "dict-event", "dict-calc", "dict-input", "dict-type", "dict-ui", "dict-editor", "dict-app", "dict-word", "dict-symbol"]},
+  {"title": "찾아보기", "desc": "막혔을 때 확인합니다.", "pages": ["how-to", "api-docs", "errors", "glossary"]}
 ]

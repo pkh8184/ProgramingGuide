@@ -46,9 +46,9 @@ public class CoinDebug : MonoBehaviour
 | Gizmos | 범위를 화면에 그린다 | 감지 범위, 공격 범위 |
 | Profiler | 무엇이 느린지 보여 준다 | 게임이 끊길 때 |
 
-**중단점**: Visual Studio에서 줄 번호 왼쪽을 누르고 **Attach to Unity**를 누른 뒤 Unity에서 실행한다.
-**Debug 모드**: Inspector 오른쪽 위의 점 세 개를 누르고 **Debug**를 고른다.
-**Profiler**: 메뉴에서 **Window > Analysis > Profiler**를 연다.
+- **중단점**: Visual Studio에서 줄 번호 왼쪽을 누르고 **Attach to Unity**를 누른 뒤 Unity에서 실행한다.
+- **Debug 모드**: Inspector 오른쪽 위의 점 세 개를 누르고 **Debug**를 고른다.
+- **Profiler**: 메뉴에서 **Window > Analysis > Profiler**를 연다.
 
 ## 질문하는 방법
 
