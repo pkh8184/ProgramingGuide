@@ -95,6 +95,26 @@
 | Inspector에 버튼 넣기, 범위 그리기 | [커스텀 Inspector](editor-inspector.html) |
 | 이름, 배치를 한꺼번에 바꾸기 | [커스텀 도구 창](editor-window.html) |
 
+## 게임 기능
+
+| 하고 싶은 것 | 볼 페이지 |
+|---|---|
+| 빠르게 피하기, 두 번 점프하기 | [대시](gm-dash.html), [이단 점프와 조작 보정](gm-jump.html) |
+| 칼로 때리고 밀어내기 | [근접 공격](gm-melee.html), [밀려나기와 잠깐 멈춤](gm-knockback.html) |
+| 여러 방법으로 쏘기 | [유도탄](gm-homing.html), [탄막 패턴](gm-pattern.html), [모아 쏘기](gm-charge.html) |
+| 보스 만들기 | [보스와 페이즈](gm-boss.html) |
+| 연속 성공에 보너스 주기 | [콤보](gm-combo.html) |
+| 레벨을 올리고 강화 고르기 | [경험치와 레벨업](gm-level.html), [셋 중 하나 고르기](gm-choice.html) |
+| 아이템과 상점 만들기 | [아이템 떨어뜨리기](gm-drop.html), [아이템 끌어당기기](gm-magnet.html), [강화 상점](gm-shop.html) |
+| 적을 순서대로 내보내기 | [웨이브 데이터](gm-wave.html) |
+| 들키지 않고 지나가게 하기 | [순찰과 시야](gm-patrol.html) |
+| 스테이지와 다시 시작 위치 만들기 | [스테이지 선택과 잠금](gm-stage.html), [체크포인트](gm-checkpoint.html) |
+| 맵과 퍼즐 만들기 | [무작위 맵 만들기](gm-map.html), [격자 이동](gm-grid.html), [3개 맞추기 규칙](gm-match.html) |
+| 배경과 지도 꾸미기 | [깊이가 느껴지는 배경](gm-parallax.html), [미니맵](gm-minimap.html) |
+| 대화와 설명 넣기 | [대화창](gm-dialogue.html), [튜토리얼](gm-tutorial.html) |
+| 매일 오게 하기 | [출석 보상](gm-daily.html), [업적](gm-achievement.html) |
+| 더 재미있게 다듬기 | [손맛 살리기](gm-juice.html), [난이도와 수치 정하기](gm-balance.html), [시험하기와 버그 찾기](gm-test.html) |
+
 ## 판단이 필요할 때
 
 | 고민 | 볼 페이지 |

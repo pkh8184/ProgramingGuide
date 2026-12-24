@@ -15,6 +15,12 @@
 ### TMP_InputField {\bTMP_InputField\b}
 글자를 입력받는 칸.
 
+### onClick.RemoveListener, RemoveAllListeners {\.onClick\.Remove(All)?Listeners?\(}
+버튼에 연결한 함수를 뺀다. `RemoveAllListeners`는 코드로 연결한 것을 모두 뺀다.
+
+### maxVisibleCharacters {\.maxVisibleCharacters\b}
+화면에 보일 글자 수. 글자가 한 자씩 나오는 연출에 쓴다.
+
 ### onClick.AddListener {\.onClick\.AddListener\(}
 버튼을 누르면 실행할 함수를 정한다. 함수 이름만 넣고 `( )`는 붙이지 않는다.
 

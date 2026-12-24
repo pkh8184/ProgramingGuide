@@ -156,7 +156,7 @@ ${PREVIEW}
 </div>
 <div class="ask"><h2>무엇이 필요한가요?</h2><ul>
 <li><a href="syntax-sheet.html"><strong>적는 형식을 모르겠다</strong><span>변수, 조건, 반복, 함수의 형식을 한 페이지에서 복사</span></a></li>
-<li><a href="how-to.html"><strong>기능을 만들고 싶다</strong><span>점프, 체력바, 저장처럼 하고 싶은 것으로 찾기</span></a></li>
+<li><a href="how-to.html"><strong>기능을 만들고 싶다</strong><span>대시, 보스, 상점, 저장처럼 하고 싶은 것으로 찾기</span></a></li>
 <li><a href="fn-01.html"><strong>매일 연습하고 싶다</strong><span>함수 응용 30일을 하루 한 페이지씩</span></a></li>
 <li><a href="task-01.html"><strong>스스로 만들어 보고 싶다</strong><span>조건, 힌트, 정답 순서로 푸는 과제 30개</span></a></li>
 <li><a href="rule-start.html"><strong>작업 기준이 필요하다</strong><span>작업 순서, 이름, 폴더, 문제 해결 규칙</span></a></li>

@@ -127,6 +127,12 @@ Screen.orientation = ScreenOrientation.LandscapeLeft;
 ### UtcNow {\.UtcNow\b}
 세계 공통 기준의 지금 시각. 나라나 시간대가 바뀌어도 어긋나지 않는다.
 
+### now.Date {\.Date\b}
+시각을 버리고 날짜만 남긴다. 같은 날인지 비교할 때 쓴다.
+
+### Days {\.Days\b}
+두 날짜의 차이를 며칠인지로 구한다. 소수점 아래는 버린다.
+
 ### DateTimeKind.Utc {\bDateTimeKind\.Utc\b}
 이 시각이 세계 공통 시각이라고 표시한다.
 

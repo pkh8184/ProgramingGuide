@@ -15,7 +15,7 @@ Inspector에서 넣을 수 있는 최솟값을 정한다.
 ### Tooltip {\[Tooltip\(}
 Inspector에서 마우스를 올리면 설명을 보여 준다.
 
-### TextArea {\bTextArea\(}
+### TextArea {\bTextArea\b}
 여러 줄을 입력할 수 있는 칸으로 바꾼다. 숫자는 최소, 최대 줄 수다.
 
 ### Space {\[Space\(}

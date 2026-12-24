@@ -78,6 +78,8 @@ public class Bullet : MonoBehaviour
 }
 ```
 
+위 예제도 `IDamageable.cs`, `WoodBox.cs`, `Bullet.cs`로 나눈다.
+
 총알은 닿은 것이 상자인지 적인지 몰라도 된다. **데미지를 받을 수 있는지만** 확인한다. 나중에 문이나 보스를 추가해도 `Bullet`은 고치지 않는다.
 
 `TryGetComponent`는 컴포넌트가 있으면 `target`에 넣고 참을 돌려준다. `out`은 결과를 이 변수에 담아 달라는 뜻이다.

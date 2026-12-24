@@ -13,7 +13,7 @@ if (Keyboard.current.spaceKey.isPressed)
 }
 ```
 
-### 키 이름 (dKey 등) {\.(space|escape|leftArrow|rightArrow|upArrow|downArrow|[a-z])Key\b}
+### 키 이름 (dKey 등) {\.(space|escape|leftArrow|rightArrow|upArrow|downArrow|leftShift|[a-z])Key\b}
 확인할 키. 알파벳은 `aKey`, `dKey`처럼 쓰고, 스페이스는 `spaceKey`, 방향키는 `leftArrowKey`처럼 쓴다.
 
 ```csharp
@@ -165,7 +165,10 @@ items.Remove("포션");   // 열쇠만 남음
 ### RemoveAt {\.RemoveAt\(}
 리스트에서 정한 번호의 것을 뺀다.
 
-### Clear {(?<=helper)\.Clear\(}
+### GetLength {\.GetLength\(}
+`int[,]`처럼 줄과 칸이 있는 배열의 크기. 0은 줄의 수, 1은 칸의 수다.
+
+### Clear {(?<!StageProgress)\.Clear\(}
 들어 있던 내용을 모두 비운다.
 
 ### Contains {\.Contains\(}

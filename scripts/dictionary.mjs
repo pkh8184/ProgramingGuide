@@ -45,7 +45,7 @@ function declared(code) {
     ...[...code.matchAll(/\bevent [\w<>, ]+ (\w+);/g)].map((m) => m[1]),
   ];
   classes.push(...classes.filter((n) => n.endsWith('Attribute')).map((n) => n.slice(0, -9)));
-  const functions = [...code.matchAll(/\b(?:private|public|protected) (?:(?:static|override|virtual) )*(?:\([^)]*\)|[\w<>[\]]+) (\w+)(?:<\w+>)?\(/g)].map((m) => m[1]);
+  const functions = [...code.matchAll(/\b(?:private|public|protected) (?:(?:static|override|virtual) )*(?:\([^)]*\)|[\w<>[\]]+(?:\[,\])?) (\w+)(?:<\w+>)?\(/g)].map((m) => m[1]);
   functions.push(...[...code.matchAll(/^\s*void (\w+)\(/gm)].map((m) => m[1]));
   return { classes, functions, members };
 }

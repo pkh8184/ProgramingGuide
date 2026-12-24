@@ -120,6 +120,9 @@ public class TilemapWord : MonoBehaviour
 }
 ```
 
+### TileBase {\bTileBase\b}
+타일맵에 놓는 타일 하나. Project 창의 타일 파일을 연결한다.
+
 ### Component {\bComponent\b}
 모든 컴포넌트의 바탕이 되는 클래스. `where T : Component`처럼 컴포넌트만 받게 할 때 쓴다.
 

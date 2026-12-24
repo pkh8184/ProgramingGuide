@@ -15,7 +15,7 @@ export function parseInfo(info = '') {
 }
 
 export function scriptName(code) {
-  return code.match(/class (\w+) : MonoBehaviour/)?.[1] ?? code.match(/\b(?:class|struct) (\w+)/)?.[1] ?? '';
+  return code.match(/class (\w+) : (?:MonoBehaviour|ScriptableObject)/)?.[1] ?? code.match(/\b(?:class|struct) (\w+)/)?.[1] ?? '';
 }
 
 export function extractSnippets(markdown) {
