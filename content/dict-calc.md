@@ -362,6 +362,13 @@ float x = Mathf.PingPong(Time.time * 2f, 4f);   // 0 → 4 → 0
 float offset = Mathf.Repeat(Time.time, 10f);   // 0 → 10, 다시 0
 ```
 
+### Mathf.InverseLerp {\bMathf\.InverseLerp\b}
+값이 두 수 사이의 어디쯤인지 0~1로 구한다. 범위를 벗어나면 0이나 1이 된다. `Lerp`의 반대다.
+
+```csharp
+float ratio = Mathf.InverseLerp(20f, 60f, 30f);   // 0.25
+```
+
 ## Mathf: 거듭제곱과 각도
 
 ### Mathf.Pow {\bMathf\.Pow\b}
@@ -402,12 +409,67 @@ transform.rotation = Quaternion.Euler(0f, 0f, angle);
 float x = Mathf.Cos(60f * Mathf.Deg2Rad);   // 0.5
 ```
 
+### Mathf.Tan {\bMathf\.Tan\b}
+탄젠트를 구한다. 직각삼각형에서 `세로 ÷ 가로`이며, 넣는 각도는 라디안이다.
+
+```csharp
+float height = 10f * Mathf.Tan(45f * Mathf.Deg2Rad);   // 가로 10, 45도 → 높이 10
+```
+
+### Mathf.DeltaAngle {\bMathf\.DeltaAngle\b}
+두 각도(도)의 가장 짧은 차이를 -180보다 크고 180 이하인 값으로 구한다. 양수면 시계 반대 방향이다.
+
+```csharp
+Debug.Log(Mathf.DeltaAngle(350f, 10f));   // 20
+```
+
+### Mathf.MoveTowardsAngle {\bMathf\.MoveTowardsAngle\b}
+현재 각도에서 목표 각도로, 가까운 쪽으로 정한 만큼만 돈다. 각도는 도 단위다.
+
+- **비교**: `MoveTowards`는 350에서 10으로 갈 때 거꾸로 340도를 돈다.
+
+```csharp given float:angle float:goal
+float next = Mathf.MoveTowardsAngle(angle, goal, 120f * Time.deltaTime);   // 1초에 120도
+```
+
+### Mathf.Exp {\bMathf\.Exp\b}
+자연상수 `e`(약 2.718)의 거듭제곱을 구한다. 프레임과 상관없는 감속에 쓴다.
+
+```csharp
+float rate = 1f - Mathf.Exp(-5f * Time.deltaTime);   // 이번 프레임에 다가갈 비율
+```
+
+### Mathf.Log, Log10 {\bMathf\.Log(10)?\b}
+몇 번 곱해야 그 수가 되는지 구한다. `Log(8f, 2f)`는 3이다. 거듭제곱의 반대다.
+
+- **넣는 값**: 구할 수, 밑. 밑을 빼면 약 2.718을 밑으로 쓴다. `Log10(1000f)`는 밑이 10이라 3이다.
+- 0이나 음수를 넣으면 쓸 수 있는 수가 나오지 않는다.
+
+```csharp given int:amount
+int digits = Mathf.FloorToInt(Mathf.Log10(amount)) + 1;   // 1 이상인 수의 자릿수
+```
+
 ## Math: 아주 큰 수
 
 ### Math.Floor, Pow, Min, Max {\bMath\.(Floor|Pow|Min|Max)\b}
 `Mathf`와 같은 계산을 `double`로 한다. `using System;`이 필요하다.
 
 - **비교**: 보통은 `Mathf`를 쓰고, 아주 큰 수를 다룰 때만 `Math`를 쓴다.
+
+### int.MaxValue, MinValue {\b(int|long)\.(MaxValue|MinValue)\b}
+그 자료형에 담을 수 있는 가장 큰 수와 가장 작은 수.
+
+```csharp
+Debug.Log(int.MaxValue);
+Debug.Log(int.MinValue);
+```
+
+### Math.Abs {\bMath\.Abs\b}
+음수의 빼기 기호를 없앤다. `long`과 `double`도 넣을 수 있다.
+
+```csharp
+long gap = System.Math.Abs(-5000000000L);   // 5000000000
+```
 
 ## Vector: 방향과 거리
 

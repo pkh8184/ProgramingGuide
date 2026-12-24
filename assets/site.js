@@ -3,7 +3,22 @@
   const slug = document.body.dataset.slug;
   const titles = window.TITLES ?? {};
   const slugs = Object.keys(titles);
-  const days = window.DAYS ?? [];
+  const courses = window.COURSES ?? {};
+
+  // 접힌 목차를 제목 자료로 채운다
+  document.querySelectorAll('#toc details').forEach((d, i) => {
+    const list = d.querySelector('ul');
+    if (list.children.length) return;
+    list.append(...(window.SECTIONS?.[i] ?? []).map((s) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `${s}.html`;
+      a.dataset.page = s;
+      a.textContent = titles[s];
+      li.append(a);
+      return li;
+    }));
+  });
 
   // 저장이 막힌 브라우저에서도 페이지는 정상 동작해야 한다.
   const load = (key, fallback) => {
@@ -26,19 +41,29 @@
       button.setAttribute('aria-pressed', on);
       button.textContent = on ? '완료함 (누르면 취소)' : '이 페이지 완료';
     }
-    const at = days.findIndex((d) => !done.includes(d));
-    const count = days.filter((d) => done.includes(d)).length;
-    if ($('year-day')) $('year-day').textContent = at < 0 ? ' 완료' : count ? ` ${at + 1}일째` : '';
+    const state = {};
+    for (const [name, days] of Object.entries(courses)) {
+      state[name] = { days, at: days.findIndex((d) => !done.includes(d)), count: days.filter((d) => done.includes(d)).length };
+    }
+    for (const a of document.querySelectorAll('[data-course]')) {
+      const { at, count } = state[a.dataset.course];
+      a.querySelector('span').textContent = at < 0 ? ' 완료' : count ? ` ${at + 1}일째` : '';
+    }
     if ($('tomorrow')) $('tomorrow').hidden = !done.includes(slug);
-    if ($('progress') && count) {
-      $('progress').textContent = `365일 중 ${count}일 완료`;
-      if (at >= 0) {
-        $('resume').textContent = `${at + 1}일째: ${titles[days[at]]}`;
-        $('resume').href = `${days[at]}.html`;
+
+    // 홈: 마지막으로 완료한 페이지가 속한 과정을 이어서 한다
+    const lastDone = done.findLast((s) => Object.values(courses).some((days) => days.includes(s)));
+    const last = Object.values(state).find((c) => c.days.includes(lastDone));
+    if ($('progress') && last) {
+      $('progress').textContent = `게임 과정 ${state.year.count}일, 수학·코테 ${state['year-code'].count}일 완료`;
+      if (last.at >= 0) {
+        $('resume').textContent = `${last.at + 1}일째: ${titles[last.days[last.at]]}`;
+        $('resume').href = `${last.days[last.at]}.html`;
       }
     }
     const today = $('today');
     if (today) {
+      const { days, at, count } = state[slug];
       today.textContent = at < 0 ? '모두 완료' : `${at + 1}일째 ${at ? '이어서 하기' : '시작'}`;
       today.href = `${days[Math.max(at, 0)]}.html`;
       $('year-count').textContent = `365일 중 ${count}일 완료`;
@@ -309,7 +334,7 @@
         const top = location.hash ? target(location)?.getBoundingClientRect().top : undefined;
         limit = top >= line - 8 && top < innerHeight ? top + 1 : innerHeight;
       }
-      const passed = (x) => x.head.getBoundingClientRect().top <= limit;
+      const passed = (x) => !x.head.closest('details:not([open])') && x.head.getBoundingClientRect().top <= limit;
       const nowGroup = groups.findLast(passed) ?? groups[0];
       if (nowGroup !== group) {
         group = nowGroup;
@@ -333,9 +358,16 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape') setFull(false); });
     addEventListener('scroll', mark, { passive: true });
     addEventListener('resize', mark);
-    addEventListener('hashchange', mark);
+    // 접힌 풀이 안의 제목으로 이동하면 풀이를 연다
+    const reveal = () => {
+      const head = location.hash && target(location);
+      if (!head) return;
+      for (let d = head.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+      head.scrollIntoView();
+    };
+    addEventListener('hashchange', () => { reveal(); mark(); });
     mark();
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    reveal();
   }
 
   document.querySelector('#side [aria-current]')?.scrollIntoView({ block: 'center' });

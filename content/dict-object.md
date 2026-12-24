@@ -318,6 +318,22 @@ for (int i = 0; i < transform.childCount; i++)
 }
 ```
 
+### TransformPoint {\.TransformPoint\(}
+이 게임오브젝트를 기준으로 한 위치를 월드 위치로 바꾼다. 회전과 크기도 반영한다.
+
+```csharp
+// 오른쪽으로 1만큼 떨어진 총구의 월드 위치
+Vector3 muzzle = transform.TransformPoint(new Vector3(1f, 0f, 0f));
+```
+
+### InverseTransformPoint {\.InverseTransformPoint\(}
+월드 위치를 이 게임오브젝트를 기준으로 한 위치로 바꾼다. `TransformPoint`의 반대다.
+
+```csharp
+// 결과의 x가 0보다 크면 이 게임오브젝트의 오른쪽에 있다
+Vector3 local = transform.InverseTransformPoint(new Vector3(3f, 2f, 0f));
+```
+
 ## 그림과 색
 
 ### sprite {\.sprite\b}
@@ -409,6 +425,20 @@ body.bodyType = RigidbodyType2D.Kinematic;
 body.bodyType = RigidbodyType2D.Dynamic;
 ```
 
+### GetContact(0).normal {\.GetContact\(\d+\)\.normal\b}
+충돌한 첫 점에서 상대 표면이 바깥을 향하는 길이 1의 방향(법선)이다. 튕기는 방향을 구할 때 쓴다.
+
+```csharp given Collision2D:collision
+Vector2 normal = collision.GetContact(0).normal;   // 평평한 바닥이면 (0, 1)
+```
+
+### Physics2D.gravity {\bPhysics2D\.gravity\b}
+2D 물리 전체에 적용되는 중력이다. 기본값은 `(0, -9.81)`이라 `y`가 음수다.
+
+```csharp given Rigidbody2D:body
+float fall = Physics2D.gravity.y * body.gravityScale;   // 이 게임오브젝트가 실제로 받는 가속도
+```
+
 ## Physics2D: 주변 확인
 
 ### Physics2D.Raycast {\bPhysics2D\.Raycast\b}
@@ -497,6 +527,13 @@ if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, 1
 
 ### SetLayerMask {\bSetLayerMask\b}
 `ContactFilter2D`가 정한 레이어의 콜라이더만 찾게 한다.
+
+### hit.normal {\bhit\.normal\b}
+`Raycast`가 맞힌 표면이 바깥을 향하는 길이 1의 방향(법선)이다. 벽을 따라 움직이거나 튕길 때 쓴다.
+
+```csharp given RaycastHit2D:hit
+Vector2 wallNormal = hit.normal;   // 왼쪽을 보는 벽이면 (-1, 0)
+```
 
 ## Tilemap: 타일맵
 

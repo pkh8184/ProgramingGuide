@@ -219,6 +219,15 @@ bool hasKey = true;
 bool isFinished = false;
 ```
 
+### char
+글자 **하나**를 넣는 자료형. 작은따옴표로 감싼다.
+
+```csharp
+char grade = 'S';
+```
+
+`string`에서 `word[0]`처럼 하나를 꺼내면 `char`가 된다.
+
 ## 조건
 
 ### if

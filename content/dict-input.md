@@ -253,6 +253,24 @@ int index = scores.FindIndex(score => score > 50);
 ### Array.IndexOf {\bArray\.IndexOf\(}
 배열에서 값이 있는 칸의 번호를 돌려준다. 없으면 -1이다. `using System;`이 필요하다.
 
+### Array.Sort {\bArray\.Sort\b}
+배열을 작은 값부터 정렬한다. 원래 배열이 바뀐다.
+
+```csharp file
+using System;
+using UnityEngine;
+
+public class ArraySortExample : MonoBehaviour
+{
+    private void Start()
+    {
+        int[] scores = { 30, 10, 20 };
+        Array.Sort(scores);
+        Debug.Log(string.Join(" ", scores));
+    }
+}
+```
+
 ## Dictionary, Queue, Stack
 
 ### ContainsKey {\.ContainsKey\(}
@@ -542,6 +560,20 @@ public class AppendWord : MonoBehaviour
 ### string.CompareOrdinal {\bstring\.CompareOrdinal\b}
 두 글의 순서를 글자 번호로 비교한다. 앞이면 음수, 같으면 0, 뒤면 양수다.
 
+### char.IsDigit, IsLetter, IsUpper, IsLower {\bchar\.Is\w+}
+글자 하나가 숫자인지, 문자인지, 대문자인지, 소문자인지 확인한다.
+
+```csharp
+Debug.Log(char.IsDigit('7'));   // True
+```
+
+### ToCharArray {\.ToCharArray\(}
+글자를 `char` 배열로 바꾼다. `string`은 한 글자만 바꿀 수 없어서 배열로 옮겨 고친다.
+
+```csharp
+char[] letters = "검".ToCharArray();
+```
+
 ## PlayerPrefs: 간단한 저장
 
 ### PlayerPrefs.SetInt, GetInt {\bPlayerPrefs\.(Set|Get)Int\b}
@@ -646,3 +678,33 @@ Sprite icon = Resources.Load<Sprite>("Icons/Potion");
 
 ### File.Copy {\bFile\.Copy\b}
 파일을 복사한다. 셋째 값이 `true`면 이미 있는 파일을 덮어쓴다.
+
+## Console: Unity 밖에서 입력과 출력
+
+### Console {\bConsole\b}
+Unity가 아닌 일반 C# 프로그램의 검은 창. 온라인 시험에서 입력을 읽고 답을 적을 때 쓴다. `using System;`이 필요하다.
+
+```csharp
+System.Console.WriteLine("답");
+```
+
+### Console.ReadLine {\.ReadLine\(}
+입력 한 줄을 글자로 읽는다. 더 읽을 줄이 없으면 `null`이다.
+
+```csharp
+string line = System.Console.ReadLine();
+```
+
+### Console.Write {(?<=Console)\.Write\(}
+줄을 바꾸지 않고 적는다. `WriteLine`은 적은 뒤 줄을 바꾼다.
+
+```csharp
+System.Console.Write("10 ");
+```
+
+### StringSplitOptions.RemoveEmptyEntries {\bStringSplitOptions\.RemoveEmptyEntries\b}
+글자를 자를 때 빈 조각을 버린다. 빈칸이 두 개 이어진 입력에서 쓴다.
+
+```csharp
+string[] parts = "3  5".Split(' ', System.StringSplitOptions.RemoveEmptyEntries);   // 2개
+```

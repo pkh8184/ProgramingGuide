@@ -438,6 +438,17 @@ Debug.Log(found.Contains("열쇠"));   // True
 ### Stack {\bStack<}
 나중에 넣은 것을 먼저 꺼내는 묶음.
 
+### LinkedList {\bLinkedList(Node)?<|\.(AddFirst|AddLast|RemoveFirst|RemoveLast)\(|\.(First|Last)\.Value\b}
+앞뒤로 이어진 목록. 칸 하나(`LinkedListNode`)를 알고 있으면 가운데서도 바로 빼고 끝에 붙인다.
+
+```csharp
+LinkedList<int> recent = new LinkedList<int>();
+LinkedListNode<int> node = recent.AddLast(7);
+recent.AddLast(3);
+recent.Remove(node);
+Debug.Log(recent.First.Value);   // 3
+```
+
 ## C#이 제공하는 것
 
 ### StringBuilder {\bStringBuilder\b}

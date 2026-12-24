@@ -165,7 +165,7 @@ public class WaitExample : MonoBehaviour
 
 ## 필요할 때 쓰는 것
 
-### System {using System;|\bSystem\.(?=IO)}
+### System {using System;|\bSystem\.(?=IO|Math\b|Console\b|StringSplitOptions\b)}
 C#의 기본 기능이 들어 있다.
 
 - **들어 있는 것**: `DateTime`(날짜와 시각), `Serializable`(Inspector에 표시할 데이터 묶음), `Action`(함수를 담는 자료형), `Math`

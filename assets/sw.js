@@ -1,6 +1,6 @@
 // 인터넷이 되면 항상 새 내용을 받고, 끊기면 전에 연 페이지를 보여 준다.
 const CACHE = 'guide';
-const START = ['./', 'index.html', 'year.html', '404.html', 'style.css', 'site.js', 'data.js'];
+const START = ['./', 'index.html', 'year.html', 'year-code.html', '404.html', 'style.css', 'site.js', 'data.js'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();

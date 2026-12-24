@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // 주석과 글자를 같은 길이의 빈칸으로 바꾼다. $"" 안의 { }는 코드이므로 남긴다.
 const blank = (s) => ' '.repeat(s.length);
-export const strip = (code) => code.replace(/\/\/.*|(\$?)"[^"\n]*"/g, (m, dollar) =>
+export const strip = (code) => code.replace(/\/\/.*|(\$?)"[^"\n]*"|'(?:\\.|[^'\\\n])'/g, (m, dollar) =>
   (dollar ? m.replace(/:[A-Z]\d*(?=\})/g, blank).replace(/[^{}]+(?=\{|"?$)|[{}"]/g, blank) : blank(m)));
 
 export function dictHeading(text) {

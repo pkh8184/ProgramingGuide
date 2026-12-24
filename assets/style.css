@@ -22,10 +22,10 @@ header { position: fixed; inset: 0 0 auto; height: 60px; z-index: 3; display: fl
 #menu { display: none; min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--line); border-radius: 8px; }
 
 #side { position: fixed; top: 60px; bottom: 0; left: 0; width: var(--side); overflow-y: auto; padding: 20px 16px 48px; border-right: 1px solid var(--line); background: var(--bg); z-index: 2; }
-#side summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; }
+#side summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 8px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 15px; line-height: 1.4; list-style: none; }
 #side summary::-webkit-details-marker { display: none; }
 #side summary:hover { background: var(--panel); }
-#side summary small { color: var(--muted); font-weight: 400; font-size: 13px; font-variant-numeric: tabular-nums; }
+#side summary small { flex: none; margin-left: 10px; color: var(--muted); font-weight: 400; font-size: 13px; font-variant-numeric: tabular-nums; }
 #side details[open] { padding-bottom: 10px; }
 #side details ul { padding-left: 8px; border-left: 1px solid var(--line); margin-left: 10px; }
 .task-link { display: block; margin: 4px 0 14px; padding: 10px 12px; border-radius: 8px; background: var(--panel); text-decoration: none; font-size: 15px; font-weight: 600; }
@@ -186,8 +186,10 @@ th { color: var(--muted); font-weight: 600; font-size: 15px; }
 /* 목차 묶음, 위쪽 링크 */
 .group { margin: 22px 8px 4px; color: var(--muted); font-size: 14px; }
 #toc > .group:first-child { margin-top: 6px; }
-.to-year { margin-left: auto; padding: 8px 0; color: var(--soft); font-size: 15px; text-decoration: none; }
-.to-year:hover { color: var(--green); }
+.to-year { margin-left: auto; display: flex; gap: 20px; font-size: 15px; white-space: nowrap; }
+.to-year a { padding: 8px 0; color: var(--soft); text-decoration: none; }
+.to-year a:hover { color: var(--green); }
+@media (max-width: 600px) { .brand { display: none; } .to-year { gap: 14px; } }
 .done { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .index button, .backup button { min-height: 44px; padding: 0 16px; background: none; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
 .index button:hover, .backup button:hover { border-color: var(--green); }
@@ -197,3 +199,11 @@ th { color: var(--muted); font-weight: 600; font-size: 15px; }
 .backup label { color: var(--soft); font-size: 15px; }
 .backup textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: 14px/1.5 var(--mono); color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; resize: vertical; word-break: break-all; }
 #save-note:empty { display: none; }
+
+/* 수학 그림 */
+.figure { display: block; width: 100%; max-width: 460px; height: auto; margin: 20px 0; padding: 12px; background: var(--panel); border-radius: 10px; }
+.figure text { fill: var(--ink); font: 14px var(--sans); }
+.figure .axis { stroke: #55555f; stroke-width: 1.5; fill: none; }
+.figure .a, .figure .b, .figure .c { stroke-width: 3; fill: none; }
+.figure .a { stroke: var(--player); } .figure .b { stroke: var(--green); } .figure .c { stroke: var(--coin); }
+.figure .dot { fill: var(--ink); }
