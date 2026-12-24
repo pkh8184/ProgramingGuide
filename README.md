@@ -11,6 +11,10 @@ npm run build
 
 `dist/index.html`을 더블클릭해서 연다. 서버는 필요 없다.
 
+## 배포
+
+`main`에 푸시하면 GitHub Actions(`.github/workflows/pages.yml`)가 사이트를 만들어 https://pkh8184.github.io/ProgramingGuide/ 에 올린다.
+
 ## 내용 고치기
 
 - 본문은 `content/*.md`에 있다. 첫 줄은 `# 제목`, 둘째 줄은 `> 요약`이다.
