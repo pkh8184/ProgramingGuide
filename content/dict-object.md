@@ -335,8 +335,8 @@ Color dangerColor = Color.red;
 spriteRenderer.color = dangerColor;
 ```
 
-### Color.white, Color.yellow {\bColor\.(white|yellow)\b}
-흰색, 노란색. SpriteRenderer에서 흰색은 그림의 원래 색이다.
+### Color.white, yellow, green 등 {\bColor\.(white|yellow|green|blue|gray|black)\b}
+정해진 색. `white`, `yellow`, `green`, `blue`, `gray`, `black`이 있다. SpriteRenderer에서 흰색은 그림의 원래 색이다.
 
 ## Rigidbody2D: 물리로 움직이기
 

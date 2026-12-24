@@ -32,4 +32,6 @@ npm run check:code -- "<Unity 프로젝트>/Library/ScriptAssemblies"
 
 Unity 설치 위치가 다르면 환경 변수 `UNITY_EDITOR`로 지정한다. 예제 표시 방법은 `scripts/snippets.mjs` 위쪽에 있다.
 
+과제(`task-*.md`)는 시작 코드의 `// 목표:`와 정답의 `// 출력:`을 같게 적는다.
+
 예제 끝의 `// 출력: a, b`는 Console에 나와야 하는 글자를 순서대로 적은 것이다. 이 저장소의 검사는 컴파일만 확인하므로, 예제를 고치면 출력도 직접 확인한다.
