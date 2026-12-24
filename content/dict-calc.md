@@ -257,6 +257,12 @@ if (Random.value < 0.2f)   // 20% 확률
 ### Random.insideUnitCircle {\bRandom\.insideUnitCircle\b}
 반지름 1인 원 안의 무작위 위치.
 
+### System.Random {\bSystem\.Random\b}
+시드를 정할 수 있는 C#의 무작위. 같은 시드로 만들면 항상 같은 순서로 값이 나온다. 한 번 만들고 계속 쓴다.
+
+### Next, NextDouble {\.Next(Double)?\(}
+`System.Random`에서 다음 숫자를 뽑는다. `Next(1, 7)`은 1~6이고 끝값은 나오지 않는다. `NextDouble()`은 0 이상 1 미만이다.
+
 ## Mathf: 범위와 비교
 
 ### Mathf.Clamp {\bMathf\.Clamp\b|(?<!\.)\bClamp\(}
@@ -498,6 +504,9 @@ Vector3 side = Vector3.Cross(Vector3.up, Vector3.forward);   // 오른쪽
 ```csharp given Vector2:move
 Vector2 bounced = Vector2.Reflect(move, Vector2.up);
 ```
+
+### Vector2.MoveTowards {\bVector2\.MoveTowards\b}
+목표 쪽으로 정한 거리만큼 다가간 2D 위치를 돌려준다. 목표를 지나치지 않는다.
 
 ## Quaternion: 회전
 

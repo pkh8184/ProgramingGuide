@@ -13,6 +13,10 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const sections = JSON.parse(fs.readFileSync('content/toc.json', 'utf8'));
 const slugs = sections.flatMap((s) => s.pages);
 
+// 1년 과정: 날짜별 페이지 순서
+const months = JSON.parse(fs.readFileSync('content/year.json', 'utf8'));
+const days = months.flatMap((m) => m.pages);
+
 const PREVIEW = `<div class="game">
 <canvas id="game" width="960" height="540" tabindex="0" role="img" aria-label="코인 러시 미리 해보기. WASD나 방향키로 움직인다."></canvas>
 </div>`;
@@ -67,6 +71,11 @@ const marked = new Marked({
 const snippets = slugs.flatMap((slug) => extractSnippets(fs.readFileSync(`content/${slug}.md`, 'utf8')).map((s) => ({ ...s, slug })));
 const titles = new Map(slugs.map((s) => [s, fs.readFileSync(`content/${s}.md`, 'utf8').match(/^# (.+)/)[1].trim()]));
 
+// {{year}} 자리에 달마다 날짜 목록을 넣는다
+let day = 0;
+const yearList = months.map((m) => `## ${m.title}\n\n**목표**: ${m.goal}\n\n<p class="muted">완료 <span data-count="${m.pages.join(' ')}"></span></p>\n<ol class="days" start="${day + 1}">${m.pages.map((p) =>
+  `<li value="${++day}"><a href="${p}.html" data-page="${p}">${esc(titles.get(p))}</a></li>`).join('')}</ol>\n`).join('\n');
+
 const pages = new Map();
 for (const slug of slugs) {
   const source = fs.readFileSync(`content/${slug}.md`, 'utf8');
@@ -75,7 +84,8 @@ for (const slug of slugs) {
   current = slug;
   headings = [];
   checks = 0;
-  const html = marked.parse(body).replace('<p>{{preview}}</p>', PREVIEW);
+  const html = marked.parse(body.replace('{{year}}', yearList)).replace('<p>{{preview}}</p>', PREVIEW)
+    .replace('<p>{{today}}</p>', `<p class="go"><a class="primary" id="today" href="${days[0]}.html">1일째 시작</a><span id="year-count" class="muted">365일 중 0일 완료</span></p>`);
   const text = body.replace(/^(### .+?) \{.+\}$/gm, '$1').replace(/\]\([^)]*\)/g, ']').replace(/[#>*`|[\]{}]/g, ' ').replace(/\s+/g, ' ');
   pages.set(slug, { slug, title, summary, html, headings, text, hasGame: html.includes('id="game"') });
 }
@@ -131,6 +141,8 @@ function article(page, i) {
   const section = sections.find((s) => s.pages.includes(page.slug));
   const prev = pages.get(slugs[i - 1]);
   const next = pages.get(slugs[i + 1]);
+  const today = days.indexOf(page.slug) + 1;
+  const tomorrow = pages.get(days[today]);
   return `<article>
 <p class="where"><a href="index.html#${section.pages[0]}">${section.title}</a> ${section.pages.indexOf(page.slug) + 1} / ${section.pages.length}</p>
 <h1>${esc(page.title)}</h1>
@@ -138,6 +150,7 @@ function article(page, i) {
 ${pageIndex(page.headings)}
 ${page.html}
 <div class="done"><button type="button" id="done" aria-pressed="false">이 페이지 완료</button></div>
+${today ? `<p class="day"><a href="year.html">1년 과정 ${today}일째</a>${tomorrow ? `<a href="${tomorrow.slug}.html">${today + 1}일째: ${esc(tomorrow.title)}</a>` : ''}</p>` : ''}
 <div class="turn">
 ${prev ? `<a href="${prev.slug}.html"><small>이전</small>${esc(prev.title)}</a>` : '<span></span>'}
 ${next ? `<a class="next" href="${next.slug}.html"><small>다음</small>${esc(next.title)}</a>` : '<span></span>'}
@@ -149,7 +162,7 @@ const home = `<div class="hero">
 <div>
 <h1>Unity C# 가이드</h1>
 <p class="summary">작성 문법부터 시작해 2D 게임을 만들고 안드로이드 앱으로 내는 데까지 갑니다. 코딩을 처음 하는 사람을 기준으로 썼습니다.</p>
-<p class="go"><a class="primary" id="resume" href="${slugs[0]}.html">처음부터 시작</a><a href="game-overview.html">예시 게임 만들기</a></p>
+<p class="go"><a class="primary" id="resume" href="${days[0]}.html">처음부터 시작</a><a href="year.html">1년 과정 보기</a><a href="game-overview.html">예시 게임 만들기</a></p>
 <p id="progress" class="muted"></p>
 </div>
 ${PREVIEW}
@@ -157,8 +170,8 @@ ${PREVIEW}
 <div class="ask"><h2>무엇이 필요한가요?</h2><ul>
 <li><a href="syntax-sheet.html"><strong>적는 형식을 모르겠다</strong><span>변수, 조건, 반복, 함수의 형식을 한 페이지에서 복사</span></a></li>
 <li><a href="how-to.html"><strong>기능을 만들고 싶다</strong><span>대시, 보스, 상점, 저장처럼 하고 싶은 것으로 찾기</span></a></li>
-<li><a href="fn-01.html"><strong>매일 연습하고 싶다</strong><span>함수 응용 30일을 하루 한 페이지씩</span></a></li>
-<li><a href="task-01.html"><strong>스스로 만들어 보고 싶다</strong><span>조건, 힌트, 정답 순서로 푸는 과제 30개</span></a></li>
+<li><a href="year.html"><strong>매일 공부하고 싶다</strong><span>첫 코드부터 내 게임까지 365일 순서</span></a></li>
+<li><a href="task-01.html"><strong>스스로 만들어 보고 싶다</strong><span>조건, 힌트, 정답 순서로 푸는 과제 55개</span></a></li>
 <li><a href="rule-start.html"><strong>작업 기준이 필요하다</strong><span>작업 순서, 이름, 폴더, 문제 해결 규칙</span></a></li>
 <li><a href="compare-unity.html"><strong>무엇이 나은지 모르겠다</strong><span>이동, 저장, 찾기 방법의 장단점 비교</span></a></li>
 <li><a href="errors.html"><strong>오류가 났다</strong><span>오류 번호로 원인과 해결 방법 찾기</span></a></li>
@@ -174,10 +187,16 @@ slugs.forEach((slug, i) => {
   const p = pages.get(slug);
   fs.writeFileSync(`dist/${slug}.html`, layout({ title: `${p.title} - Unity C# 가이드`, description: p.summary, slug, main: article(p, i), game: p.hasGame }));
 });
-fs.writeFileSync('dist/search-index.js', `window.TERMS = ${JSON.stringify(dictionary.map(({ slug, id, name, short }) => [name, short, `${slug}.html#${id}`]))};\nwindow.PAGES = ${JSON.stringify([...pages.values()].map(({ slug, title, summary, text }) => ({ slug, title, summary, text, names: dictionary.filter((d) => d.slug === slug).flatMap((d) => [d.name, ...d.name.split('.')].map((n) => [n.toLowerCase(), d.id])) })))};\n`);
+fs.writeFileSync('dist/search-index.js', `window.TERMS = ${JSON.stringify(dictionary.map(({ slug, id, name, short }) => [name, short, `${slug}.html#${id}`]))};\nwindow.DAYS = ${JSON.stringify(days)};\nwindow.PAGES = ${JSON.stringify([...pages.values()].map(({ slug, title, summary, text }) => ({ slug, title, summary, text, names: dictionary.filter((d) => d.slug === slug).flatMap((d) => [d.name, ...d.name.split('.')].map((n) => [n.toLowerCase(), d.id])) })))};\n`);
 
 const broken = [];
 broken.push(...undocumented(snippets, dictionary), ...incomplete(slugs, dictionary, snippets));
+if (days.length !== 365) broken.push(`year.json이 365일이 아님: ${days.length}일`);
+for (const p of slugs) {
+  const count = days.filter((d) => d === p).length;
+  const lookup = p === 'year' || p.startsWith('dict-') || sections.at(-1).pages.includes(p);
+  if (count !== (lookup ? 0 : 1)) broken.push(`year.json에 ${count}번 나오는 페이지: ${p}`);
+}
 for (const file of fs.readdirSync('dist').filter((f) => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join('dist', file), 'utf8');
   for (const [, href, id] of html.matchAll(/href="([^"#:]+)(?:#([^"]+))?"/g)) {

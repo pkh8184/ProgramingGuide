@@ -15,6 +15,7 @@ npm run build
 
 - 본문은 `content/*.md`에 있다. 첫 줄은 `# 제목`, 둘째 줄은 `> 요약`이다.
 - 새 페이지는 `content/toc.json`에도 추가한다.
+- 1년 과정의 날짜 순서는 `content/year.json`에 있다. 사전과 찾아보기를 뺀 모든 페이지가 한 번씩, 모두 365개여야 한다.
 - 설명 문단은 PC 화면에서 되도록 2줄을 넘기지 않는다. 길어지면 표나 목록으로 나눈다.
 - 고친 뒤 `npm run build`를 다시 실행한다. 끊어진 링크가 있으면 빌드가 실패한다.
 
@@ -31,6 +32,8 @@ npm run check:code -- "<Unity 프로젝트>/Library/ScriptAssemblies"
 ```
 
 Unity 설치 위치가 다르면 환경 변수 `UNITY_EDITOR`로 지정한다. 예제 표시 방법은 `scripts/snippets.mjs` 위쪽에 있다.
+
+페이지 이름 앞부분을 뒤에 붙이면 그 페이지만 검사한다. 예: `npm run check:code -- "<경로>" sv-`
 
 과제(`task-*.md`)는 시작 코드의 `// 목표:`와 정답의 `// 출력:`을 같게 적는다.
 

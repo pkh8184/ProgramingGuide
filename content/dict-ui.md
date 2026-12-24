@@ -39,6 +39,9 @@
 ### interactable {\.interactable\b}
 누를 수 있는지 정한다. `false`면 흐려지고 눌리지 않는다.
 
+### SetIsOnWithoutNotify {\bSetIsOnWithoutNotify\b}
+`Toggle`의 켜짐을 바꾸되 `onValueChanged`는 실행하지 않는다. 저장된 설정을 처음 보여 줄 때 쓴다.
+
 ## 배치
 
 ### Canvas {\bCanvas\b}
@@ -128,6 +131,9 @@ Canvas가 화면에 맞춰 커지거나 작아진 배율.
 
 ### ScreenPointToLocalPointInRectangle {\bRectTransformUtility\.ScreenPointToLocalPointInRectangle\(}
 화면 위치를 UI 안쪽 위치로 바꾼다. 성공하면 참을 돌려주고 결과를 `out` 변수에 담는다.
+
+### pointerId {\bpointerId\b}
+누른 손가락의 번호. 여러 손가락을 구분할 때 쓴다.
 
 ## 직접 그리기
 

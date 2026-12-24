@@ -88,6 +88,9 @@ bar.fillAmount = 0.5f;   // 절반
 onOpen.Invoke();
 ```
 
+### SetText {\bSetText\b}
+TMP 글자를 바꾼다. `SetText("{0}", 5)`처럼 숫자를 넣으면 새 글자를 만들지 않는다.
+
 ## SceneManager: 장면
 
 ### SceneManager.LoadScene {\bSceneManager\.LoadScene\b}
@@ -115,6 +118,9 @@ SceneManager.LoadScene(sceneName);   // 다시 시작
 
 ### progress {\.progress\b}
 불러온 정도. 장면은 0.9까지 오른 뒤 열린다.
+
+### allowSceneActivation {\ballowSceneActivation\b}
+다 불러온 장면을 바로 열지 정한다. `false`면 진행률이 0.9에서 기다리고, `true`로 바꾸면 열린다.
 
 ## Application: 앱
 
@@ -244,6 +250,9 @@ int index = items.IndexOf("열쇠");
 int index = scores.FindIndex(score => score > 50);
 ```
 
+### Array.IndexOf {\bArray\.IndexOf\(}
+배열에서 값이 있는 칸의 번호를 돌려준다. 없으면 -1이다. `using System;`이 필요하다.
+
 ## Dictionary, Queue, Stack
 
 ### ContainsKey {\.ContainsKey\(}
@@ -276,6 +285,15 @@ Queue의 뒤에 넣고, 앞에서 꺼낸다.
 
 ### Push, Pop {\.(Push|Pop)\(}
 Stack의 위에 넣고, 위에서 꺼낸다.
+
+### Peek {\.Peek\(}
+Queue나 Stack에서 다음에 나올 것을 꺼내지 않고 보기만 한다. 비어 있으면 오류가 난다.
+
+### UnionWith, ExceptWith, IntersectWith {\.(UnionWith|ExceptWith|IntersectWith)\(}
+HashSet에 다른 묶음을 합치거나, 상대에게 있는 것을 빼거나, 양쪽에 있는 것만 남긴다. 원본이 바뀐다.
+
+### SetEquals {\.SetEquals\(}
+HashSet의 내용이 다른 묶음과 같은지 순서와 상관없이 비교한다.
 
 ## LINQ: 고르기와 계산
 
@@ -518,6 +536,12 @@ public class AppendWord : MonoBehaviour
 }
 ```
 
+### string.Join {\bstring\.Join\b}
+여러 값을 사이에 넣을 글자로 이어 글 하나로 만든다. `string.Join(" ", values)`처럼 쓴다.
+
+### string.CompareOrdinal {\bstring\.CompareOrdinal\b}
+두 글의 순서를 글자 번호로 비교한다. 앞이면 음수, 같으면 0, 뒤면 양수다.
+
 ## PlayerPrefs: 간단한 저장
 
 ### PlayerPrefs.SetInt, GetInt {\bPlayerPrefs\.(Set|Get)Int\b}
@@ -616,3 +640,9 @@ writer.WriteLine("10");
 ```csharp
 Sprite icon = Resources.Load<Sprite>("Icons/Potion");
 ```
+
+### File.Delete {\bFile\.Delete\b}
+파일을 지운다. 되돌릴 수 없다. 파일이 없으면 아무 일도 하지 않는다.
+
+### File.Copy {\bFile\.Copy\b}
+파일을 복사한다. 셋째 값이 `true`면 이미 있는 파일을 덮어쓴다.

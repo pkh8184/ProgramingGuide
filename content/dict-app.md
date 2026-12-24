@@ -155,6 +155,15 @@ Screen.orientation = ScreenOrientation.LandscapeLeft;
 double.TryParse(saved, out double gold);
 ```
 
+### Minutes, Hours {\.(Minutes|Hours)\b}
+시각의 차이에서 분 자리, 시 자리만 읽은 값. 2시간 30분의 `Minutes`는 30이다.
+
+### Year, Month, Day {\.(Year|Month|Day)\b}
+날짜에서 연, 월, 일을 숫자로 꺼낸다.
+
+### AddMinutes, AddHours, AddDays {\.Add(Minutes|Hours|Days)\(}
+시각에 분, 시간, 날을 더한 **새 시각**을 돌려준다. 원래 시각은 그대로다.
+
 ## Java 연결
 
 ### AndroidJavaClass {\bAndroidJavaClass\b}
@@ -209,6 +218,9 @@ Unity가 지금 쓰는 메모리의 바이트 수. 정확한 용도별 값은 Me
 
 ### GetSprite {\.GetSprite\(}
 아틀라스에서 이름으로 그림을 꺼낸다.
+
+### QualitySettings.vSyncCount {\bQualitySettings\.vSyncCount\b}
+화면이 바뀌는 주기에 프레임을 맞출지 정한다. `0`이면 맞추지 않고 `targetFrameRate`를 따른다.
 
 ## 많은 계산
 

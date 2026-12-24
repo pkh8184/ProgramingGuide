@@ -357,3 +357,6 @@ Profiler에 직접 이름을 붙여 측정할 때.
 
 ### UnityEngine.Rendering {using UnityEngine\.Rendering;}
 화면을 그리는 횟수 같은 그래픽 설정을 다룰 때.
+
+### UnityEngine.Pool {using UnityEngine\.Pool;}
+`ObjectPool`을 쓸 때 적는다. [오브젝트 풀](object-pool.html)

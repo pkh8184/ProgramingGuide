@@ -47,6 +47,9 @@ Create 메뉴에 표시할 이름.
 ### CustomPropertyDrawer {\bCustomPropertyDrawer\b}
 어떤 설정이나 자료형의 항목을 그릴지 정한다.
 
+### DefaultExecutionOrder {\bDefaultExecutionOrder\b}
+이 스크립트의 `Awake`, `Update` 등을 실행할 순서를 정한다. 숫자가 작을수록 먼저다. 기본은 0이다.
+
 ## Inspector 그리기
 
 ### Editor {\bEditor\b}

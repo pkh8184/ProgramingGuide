@@ -14,12 +14,12 @@ using UnityEngine;
 public class DailyReward
 {
     public DateTime LastDate { get; private set; }
-    public int Day { get; private set; }
+    public int StreakDay { get; private set; }
 
     public DailyReward(DateTime lastDate, int day)
     {
         LastDate = lastDate;
-        Day = day;
+        StreakDay = day;
     }
 
     public bool TryClaim(DateTime now)
@@ -31,7 +31,7 @@ public class DailyReward
         }
 
         bool isNextDay = (today - LastDate).Days == 1;
-        Day = isNextDay ? Day % 7 + 1 : 1;
+        StreakDay = isNextDay ? StreakDay % 7 + 1 : 1;
         LastDate = today;
         return true;
     }
@@ -51,7 +51,7 @@ public class DailyTest : MonoBehaviour
     private void Claim(DailyReward daily, DateTime now)
     {
         bool isClaimed = daily.TryClaim(now);
-        Debug.Log($"{isClaimed} {daily.Day}");
+        Debug.Log($"{isClaimed} {daily.StreakDay}");
     }
 }
 ```

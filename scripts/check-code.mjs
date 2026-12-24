@@ -1,5 +1,5 @@
 // 본문의 모든 C# 예제를 Unity에 포함된 컴파일러로 검사한다.
-// 사용법: node scripts/check-code.mjs <Unity 프로젝트>/Library/ScriptAssemblies
+// 사용법: node scripts/check-code.mjs <Unity 프로젝트>/Library/ScriptAssemblies  [페이지 이름 앞부분]
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +8,7 @@ import { extractSnippets } from './snippets.mjs';
 
 const editor = process.env.UNITY_EDITOR ?? 'C:/Program Files/Unity/Hub/Editor/6000.2.7f2';
 const packages = process.argv[2];
+const prefix = process.argv[3] ?? ''; // 이 이름으로 시작하는 페이지만 검사
 if (!packages) {
   console.error('사용법: npm run check:code -- <Unity 프로젝트>/Library/ScriptAssemblies');
   process.exit(1);
@@ -26,7 +27,7 @@ const good = [];
 const bad = [];
 let id = 0;
 
-for (const file of fs.readdirSync('content').filter((f) => f.endsWith('.md'))) {
+for (const file of fs.readdirSync('content').filter((f) => f.endsWith('.md') && f.startsWith(prefix))) {
   for (const s of extractSnippets(fs.readFileSync(path.join('content', file), 'utf8'))) {
     const ns = s.group ? `Group_${s.group}` : `Snippet_${++id}`;
     const line = `#line ${s.line} "${file}"\n`;

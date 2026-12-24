@@ -487,6 +487,19 @@ if (player == null)
 ### typeof
 클래스 자체를 가리킨다. 설정에 어떤 클래스인지 알려 줄 때 쓴다.
 
+### object
+모든 자료형을 담을 수 있는 자료형. 꺼내 쓸 때는 원래 자료형으로 바꿔야 한다.
+
+### is
+그 자료형이나 인터페이스가 맞는지 확인한다. 뒤에 이름을 적으면 맞을 때 그 변수에 담는다.
+
+```csharp given object:target
+if (target is GameObject found)
+{
+    Debug.Log(found.name);
+}
+```
+
 ## 값을 주고받는 단어
 
 ### out

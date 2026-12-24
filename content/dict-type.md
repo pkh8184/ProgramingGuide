@@ -251,6 +251,12 @@ Color orange = new Color(1f, 0.5f, 0f);
 ### AudioClip {\bAudioClip\b}
 소리 파일을 담는 자료형.
 
+### Vector2Int {\bVector2Int(\.(up|down|left|right|zero|one))?\b}
+정수 `x`, `y`를 묶은 값. 격자의 칸 위치에 쓴다. `Vector2Int.right`는 (1, 0)이다.
+
+### TextAsset {\bTextAsset\b}
+프로젝트에 넣은 글 파일(txt, csv, json). `.text`로 내용을 읽는다.
+
 ## 입력과 UI
 
 ### Keyboard {\bKeyboard\b(?!\.)}
@@ -497,3 +503,6 @@ public class WriterWord : MonoBehaviour
 
 ### Func {\bFunc<}
 결과가 있는 함수를 담는 자료형. `< >`의 맨 뒤가 결과의 자료형이다. [18일: Func](fn-18.html)
+
+### ObjectPool {\bObjectPool\b}
+Unity가 제공하는 오브젝트 풀. 만들기, 꺼낼 때, 돌려받을 때, 없앨 때 할 일을 함수로 넘긴다.

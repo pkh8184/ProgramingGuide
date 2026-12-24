@@ -60,6 +60,12 @@ Rigidbody2D body = gameObject.AddComponent<Rigidbody2D>();
 ### DontDestroyOnLoad {\bDontDestroyOnLoad\(}
 장면이 바뀌어도 게임오브젝트를 없애지 않는다.
 
+### Get (풀) {\.Get\(\)}
+`ObjectPool`에서 하나를 꺼낸다. 쉬는 것이 없으면 새로 만든다.
+
+### Release {\.Release\(}
+다 쓴 것을 `ObjectPool`에 돌려준다. 같은 것을 두 번 돌려주면 오류가 난다.
+
 ## 컴포넌트 찾기
 
 ### GetComponent {\bGetComponent<}
@@ -280,6 +286,9 @@ transform.position = Vector3.MoveTowards(
     transform.position, target.position, 2f * Time.deltaTime);
 ```
 
+### localRotation {\blocalRotation\b}
+부모를 기준으로 한 회전.
+
 ## Transform: 부모와 자식
 
 ### SetParent {\.SetParent\(}
@@ -486,6 +495,9 @@ if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, 1
 }
 ```
 
+### SetLayerMask {\bSetLayerMask\b}
+`ContactFilter2D`가 정한 레이어의 콜라이더만 찾게 한다.
+
 ## Tilemap: 타일맵
 
 ### WorldToCell {\.WorldToCell\(}
@@ -605,3 +617,6 @@ sound.Play();
 
 ### AudioListener.volume {\bAudioListener\.volume\b}
 게임 전체의 소리 크기.
+
+### Emit {\bEmit\b}
+`ParticleSystem`의 조각을 정한 수만큼 바로 뿌린다.

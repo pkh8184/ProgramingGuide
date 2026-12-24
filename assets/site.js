@@ -2,6 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const slug = document.body.dataset.slug;
   const pages = window.PAGES ?? [];
+  const days = window.DAYS ?? [];
 
   // 저장이 막힌 브라우저에서도 페이지는 정상 동작해야 한다.
   const load = (key, fallback) => {
@@ -27,11 +28,18 @@
     const count = pages.filter((p) => done.includes(p.slug)).length;
     if ($('progress') && count) {
       $('progress').textContent = `${pages.length}개 중 ${count}개 완료`;
-      const next = pages.find((p) => !done.includes(p.slug));
+      const next = days.find((d) => !done.includes(d));
       if (next) {
         $('resume').textContent = '이어서 보기';
-        $('resume').href = `${next.slug}.html`;
+        $('resume').href = `${next}.html`;
       }
+    }
+    const today = $('today');
+    if (today) {
+      const at = days.findIndex((d) => !done.includes(d));
+      today.textContent = at < 0 ? '모두 완료' : `${at + 1}일째 ${at ? '이어서 하기' : '시작'}`;
+      today.href = `${days[Math.max(at, 0)]}.html`;
+      $('year-count').textContent = `365일 중 ${days.filter((d) => done.includes(d)).length}일 완료`;
     }
   };
   $('done')?.addEventListener('click', () => {
