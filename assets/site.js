@@ -1,7 +1,8 @@
 {
   const $ = (id) => document.getElementById(id);
   const slug = document.body.dataset.slug;
-  const pages = window.PAGES ?? [];
+  const titles = window.TITLES ?? {};
+  const slugs = Object.keys(titles);
   const days = window.DAYS ?? [];
 
   // 저장이 막힌 브라우저에서도 페이지는 정상 동작해야 한다.
@@ -25,21 +26,22 @@
       button.setAttribute('aria-pressed', on);
       button.textContent = on ? '완료함 (누르면 취소)' : '이 페이지 완료';
     }
-    const count = pages.filter((p) => done.includes(p.slug)).length;
+    const at = days.findIndex((d) => !done.includes(d));
+    const count = days.filter((d) => done.includes(d)).length;
+    if ($('year-day')) $('year-day').textContent = at < 0 ? ' 완료' : count ? ` ${at + 1}일째` : '';
+    if ($('tomorrow')) $('tomorrow').hidden = !done.includes(slug);
     if ($('progress') && count) {
-      $('progress').textContent = `${pages.length}개 중 ${count}개 완료`;
-      const next = days.find((d) => !done.includes(d));
-      if (next) {
-        $('resume').textContent = '이어서 보기';
-        $('resume').href = `${next}.html`;
+      $('progress').textContent = `365일 중 ${count}일 완료`;
+      if (at >= 0) {
+        $('resume').textContent = `${at + 1}일째: ${titles[days[at]]}`;
+        $('resume').href = `${days[at]}.html`;
       }
     }
     const today = $('today');
     if (today) {
-      const at = days.findIndex((d) => !done.includes(d));
       today.textContent = at < 0 ? '모두 완료' : `${at + 1}일째 ${at ? '이어서 하기' : '시작'}`;
       today.href = `${days[Math.max(at, 0)]}.html`;
-      $('year-count').textContent = `365일 중 ${days.filter((d) => done.includes(d)).length}일 완료`;
+      $('year-count').textContent = `365일 중 ${count}일 완료`;
     }
   };
   $('done')?.addEventListener('click', () => {
@@ -77,17 +79,36 @@
   $('menu').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-  $('q').addEventListener('input', () => {
-    const words = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  // 본문 자료는 검색 칸을 쓸 때 한 번만 읽는다
+  let pages = null;
+  let loading = false;
+  const loadPages = () => {
+    if (pages || loading) return;
+    loading = true;
+    const script = document.createElement('script');
+    script.src = window.SEARCH;
+    script.onload = () => { pages = window.PAGES; search(); };
+    script.onerror = () => { loading = false; script.remove(); search('검색 자료를 읽지 못했습니다. 인터넷 연결을 확인하고 다시 입력하세요.'); };
+    document.head.append(script);
+  };
+  const showMessage = (text) => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    $('results').replaceChildren(p);
+  };
+  const search = (problem) => {
+    const phrase = $('q').value.trim().toLowerCase();
+    const words = phrase.split(/\s+/).filter(Boolean);
     $('toc').hidden = words.length > 0;
     $('results').hidden = words.length === 0;
     document.querySelector('.task-link').hidden = words.length > 0;
     if (!words.length) return;
+    if (!pages) return showMessage(problem ?? '찾는 중입니다.');
     const score = (p) => {
       const title = p.title.toLowerCase();
       const all = `${title} ${p.summary} ${p.text}`.toLowerCase();
       if (!words.every((w) => all.includes(w))) return 0;
-      return words.reduce((n, w) => n + (title === w ? 100 : p.names.some(([n]) => n === w) ? 80 : title.includes(w) && !p.slug.startsWith('dict-') || (p.slug === 'errors' && /^cs\d/.test(w)) ? 50 : 0) + Math.min(all.split(w).length - 1, 20), 1);
+      return words.reduce((n, w) => n + (title === w ? 100 : p.names.some(([n]) => n === w) ? 80 : title.includes(w) && !p.slug.startsWith('dict-') || (p.slug === 'errors' && /^cs\d/.test(w)) ? 50 : 0) + Math.min(all.split(w).length - 1, 20), words.length > 1 && title.includes(phrase) ? 101 : title.startsWith(phrase) ? 26 : 1);
     };
     const found = pages.map((p) => [score(p), p]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 12);
     $('results').replaceChildren(...found.map(([, p]) => {
@@ -95,15 +116,17 @@
       const small = document.createElement('small');
       const id = p.names.find(([n]) => n === words[0])?.[1];
       a.href = `${p.slug}.html${id ? `#${encodeURIComponent(id)}` : ''}`;
-      small.textContent = p.summary;
+      small.textContent = `${p.section} · ${p.summary}`;
       a.append(p.title, small);
       return a;
     }));
-    if (!found.length) {
-      const p = document.createElement('p');
-      p.textContent = '결과가 없습니다. 더 짧은 단어로 검색해 보세요.';
-      $('results').append(p);
-    }
+    if (!found.length) showMessage('결과가 없습니다. 더 짧은 단어로 검색해 보세요.');
+  };
+  $('q').addEventListener('focus', loadPages);
+  $('q').addEventListener('input', () => {
+    loadPages();
+    $('side').scrollTop = 0;   // 가장 맞는 결과가 가려지지 않게 한다
+    search();
   });
 
   // 검색: / 로 이동, 방향키로 고르기
@@ -181,6 +204,46 @@
     });
   }
 
+  // 완료 표시를 코드로 바꿔 다른 기기로 옮긴다
+  if ($('save-out')) {
+    const note = (text) => { $('save-note').textContent = text; };
+    const CHECK = 'guide-check-';
+    $('save-out').addEventListener('click', async () => {
+      const checks = {};
+      for (const s of slugs) {
+        const list = load(CHECK + s, []);
+        if (list.length) checks[s] = list;
+      }
+      const code = `guide1.${btoa(JSON.stringify({ done: done.filter((s) => slugs.includes(s)), checks }))}`;
+      try {
+        await navigator.clipboard.writeText(code);
+        note(`복사했습니다. 완료한 페이지 ${done.length}개가 들어 있습니다.`);
+      } catch {
+        $('save-code').value = code;
+        $('save-code').select();
+        note('아래 칸의 코드를 직접 복사하세요.');
+      }
+    });
+    $('save-in').addEventListener('click', () => {
+      try {
+        const [, body] = $('save-code').value.replace(/\s/g, '').match(/^guide1\.([\w+/=]+)$/);
+        const data = JSON.parse(atob(body));
+        const added = data.done.filter((s) => slugs.includes(s) && !done.includes(s));
+        done = [...done, ...added];
+        save('guide-done', done);
+        for (const s of slugs) {
+          const list = data.checks[s];
+          if (Array.isArray(list)) save(CHECK + s, [...new Set([...load(CHECK + s, []), ...list.map(String)])]);
+        }
+        $('save-code').value = '';
+        showDone();
+        note(`불러왔습니다. 완료한 페이지가 ${added.length}개 늘었습니다.`);
+      } catch {
+        note('코드가 맞지 않습니다. guide1로 시작하는 글자를 처음부터 끝까지 붙여 넣으세요.');
+      }
+    });
+  }
+
   // 페이지 맨 위의 목록이 화면을 벗어나면 고정 바로 바꿔 보여 준다.
   const index = $('index');
   if (index) {
@@ -195,6 +258,16 @@
     full.querySelector('p').remove();
     full.hidden = true;
     bar.append(full);
+
+    // 목록이 화면을 거의 다 차지하면 접어 둔다
+    if (index.offsetHeight > innerHeight * 0.75 && !location.hash) {
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.textContent = '목록 모두 펼치기';
+      more.addEventListener('click', () => { index.classList.remove('short'); more.remove(); });
+      index.classList.add('short');
+      index.append(more);
+    }
 
     const linkIn = (row, a) => {
       const li = document.createElement('li');
@@ -266,4 +339,14 @@
   }
 
   document.querySelector('#side [aria-current]')?.scrollIntoView({ block: 'center' });
+
+  // 홈의 접힌 묶음을 주소로 열기
+  const openSection = () => {
+    const d = document.querySelector('.map') && location.hash && document.getElementById(location.hash.slice(1));
+    if (d) { d.open = true; d.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openSection);
+  openSection();
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

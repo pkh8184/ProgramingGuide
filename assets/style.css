@@ -129,7 +129,7 @@ th { color: var(--muted); font-weight: 600; font-size: 15px; }
 
 .done { margin: 64px 0 20px; }
 #done { min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid var(--green); background: none; color: var(--green); font-weight: 600; }
-#done[aria-pressed=true] { background: var(--green); color: #04150c; }
+#done[aria-pressed=true] { border-color: var(--line); color: var(--soft); font-weight: 400; }
 .turn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .turn a { padding: 14px 0; color: var(--ink); text-decoration: none; font-weight: 600; border-top: 1px solid var(--line); }
 .turn a:hover { border-color: var(--green); }
@@ -143,9 +143,16 @@ th { color: var(--muted); font-weight: 600; font-size: 15px; }
 .primary { padding: 11px 22px; border-radius: 10px; background: var(--green); color: #04150c; font-weight: 700; text-decoration: none; }
 .muted { color: var(--muted); font-size: 15px; }
 .map { max-width: 1160px; margin: 0 auto; }
-.map section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px 40px; padding: 26px 0; border-top: 1px solid var(--line); }
-.map h2 { margin: 0; font-size: 21px; }
-.map p { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.map > h2 { margin: 48px 0 10px; font-size: 21px; }
+.map details { border-top: 1px solid var(--line); }
+.map summary { display: grid; grid-template-columns: 250px minmax(0, 1fr) auto; gap: 2px 24px; align-items: baseline; padding: 14px 8px; cursor: pointer; list-style: none; border-radius: 6px; }
+.map summary::-webkit-details-marker { display: none; }
+.map summary:hover { background: var(--panel); }
+.map summary span, .map summary small { color: var(--muted); font-size: 15px; }
+.map summary small { font-variant-numeric: tabular-nums; }
+.map summary strong::before { content: '▸'; display: inline-block; width: 20px; color: var(--muted); font-weight: 400; }
+.map details[open] > summary strong::before { content: '▾'; }
+.map details ul { padding: 4px 8px 22px 28px; }
 .map ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 20px; }
 .map li a { display: block; padding: 6px 0; color: var(--ink); text-decoration-color: var(--line); }
 .map li a:hover { text-decoration-color: var(--green); }
@@ -159,7 +166,8 @@ th { color: var(--muted); font-weight: 600; font-size: 15px; }
   .menu-open { overflow: hidden; }
   main { margin-left: 0; padding-top: 92px; }
   .bar { left: 0; }
-  .map section { grid-template-columns: minmax(0, 1fr); }
+  .map summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .map summary span { grid-row: 2; grid-column: 1 / -1; padding-left: 20px; }
 }
 @media (max-width: 600px) { .index.deep > ul > li { grid-template-columns: minmax(0, 1fr); } body { font-size: 16px; } pre { font-size: 14px; padding: 16px; } table { font-size: 15px; } }
 .answer { margin: 16px 0 0; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; }
@@ -174,3 +182,18 @@ th { color: var(--muted); font-weight: 600; font-size: 15px; }
 .days a:hover { color: var(--green); text-decoration: underline; }
 .day { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin: 28px 0; font-size: 16px; }
 @media (max-width: 700px) { .days { columns: 1; } .day a { padding: 8px 0; } }
+
+/* 목차 묶음, 위쪽 링크 */
+.group { margin: 22px 8px 4px; color: var(--muted); font-size: 14px; }
+#toc > .group:first-child { margin-top: 6px; }
+.to-year { margin-left: auto; padding: 8px 0; color: var(--soft); font-size: 15px; text-decoration: none; }
+.to-year:hover { color: var(--green); }
+.done { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.index button, .backup button { min-height: 44px; padding: 0 16px; background: none; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
+.index button:hover, .backup button:hover { border-color: var(--green); }
+.index.short > ul { max-height: 300px; overflow: hidden; }
+.index > button { margin-top: 12px; }
+.backup p { margin: 12px 0; }
+.backup label { color: var(--soft); font-size: 15px; }
+.backup textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: 14px/1.5 var(--mono); color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; resize: vertical; word-break: break-all; }
+#save-note:empty { display: none; }
