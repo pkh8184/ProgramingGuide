@@ -72,7 +72,7 @@ public class SettingsPanel : MonoBehaviour
 
 `SetValueWithoutNotify`는 신호를 보내지 않고 값만 바꾼다. 저장된 값을 처음 표시할 때 쓴다.
 
-설정 창이 처음부터 꺼져 있으면 `Awake`도 창을 처음 열 때 실행된다. 저장된 소리 크기를 게임 시작부터 적용하려면 [SoundManager](sound.html)처럼 항상 켜져 있는 물체에서 `AudioListener.volume`을 정한다.
+설정 창이 처음부터 꺼져 있으면 `Awake`도 창을 처음 열 때 실행된다. 저장된 소리 크기를 게임 시작부터 적용하려면 [SoundManager](sound.html)처럼 항상 켜져 있는 게임오브젝트에서 `AudioListener.volume`을 정한다.
 
 ## 누를 수 없게 하기
 

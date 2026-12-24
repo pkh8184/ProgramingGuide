@@ -39,7 +39,7 @@
 모든 UI를 담는 컴포넌트.
 
 ### RectTransform {\bRectTransform\b}
-UI의 위치와 크기를 담당한다. 일반 물체의 Transform에 해당한다.
+UI의 위치와 크기를 담당한다. 일반 게임오브젝트의 Transform에 해당한다.
 
 ### anchoredPosition {\.anchoredPosition\b}
 기준 위치(Anchor)에서 떨어진 거리. UI를 옮길 때 `position` 대신 쓴다.
@@ -115,7 +115,7 @@ Canvas가 화면에 맞춰 커지거나 작아진 배율.
 이전 프레임부터 손가락이나 마우스가 움직인 거리(픽셀).
 
 ### pointerDrag {\.pointerDrag\b}
-지금 끌고 있는 물체.
+지금 끌고 있는 게임오브젝트.
 
 ### pressEventCamera {\.pressEventCamera\b}
 누른 UI를 비추는 카메라. 위치를 바꿀 때 함께 넣는다.

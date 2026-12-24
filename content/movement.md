@@ -1,5 +1,5 @@
 # 이동
-> 물체의 위치를 계속 바꾸는 것.
+> 게임오브젝트의 위치를 계속 바꾸는 것.
 
 ## 뜻
 
@@ -93,4 +93,4 @@ public class MoveToTarget : MonoBehaviour
 
 ## 직접 해보기
 
-원 물체에 Rigidbody 2D와 `SimpleMove`를 붙이고 WASD로 움직인다. 다음으로 `normalized`를 지우고 대각선 속도를 비교한다.
+원(Circle)에 Rigidbody 2D와 `SimpleMove`를 붙이고 WASD로 움직인다. 다음으로 `normalized`를 지우고 대각선 속도를 비교한다.

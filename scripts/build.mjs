@@ -33,12 +33,19 @@ const marked = new Marked({
     heading({ tokens, depth, text }) {
       if (depth === 3 && current.startsWith('dict-')) {
         const { name, id } = dictHeading(text);
+        headings.at(-1)?.items.push({ id, html: esc(name) });
         return `<h3 id="${id}">${esc(name)}</h3>\n`;
       }
       const html = this.parser.parseInline(tokens);
+      if (depth === 3 && headings.length) {
+        const parent = headings.at(-1);
+        const id = `${parent.id}-${parent.items.length + 1}`;
+        parent.items.push({ id, html });
+        return `<h3 id="${id}">${html}</h3>\n`;
+      }
       if (depth !== 2) return `<h${depth}>${html}</h${depth}>\n`;
       const id = `s${headings.length + 1}`;
-      headings.push({ id, html });
+      headings.push({ id, html, items: [] });
       return `<h2 id="${id}">${html}</h2>\n`;
     },
     codespan({ text }) {
@@ -111,22 +118,31 @@ ${game ? '<script src="game.js"></script>' : ''}
 </html>`;
 }
 
+// 페이지 맨 위의 목록. 묶음(h2)과 그 안의 항목(h3)으로 이동한다.
+function pageIndex(headings) {
+  if (headings.length < 2) return '';
+  const link = (h) => `<a href="#${h.id}">${h.html.replace(/<\/?a[^>]*>/g, '')}</a>`;
+  const hasItems = headings.some((h) => h.items.length);
+  return `<nav class="index${hasItems ? ' deep' : ''}" id="index" aria-label="이 페이지의 요소"><p>이 페이지의 요소</p><ul>${headings.map((h) =>
+    `<li>${link(h)}${h.items.length ? `<ul>${h.items.map((x) => `<li>${link(x)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul></nav>`;
+}
+
 function article(page, i) {
   const section = sections.find((s) => s.pages.includes(page.slug));
   const prev = pages.get(slugs[i - 1]);
   const next = pages.get(slugs[i + 1]);
-  const here = page.headings.length > 2 ? `<nav class="here" aria-label="이 페이지의 내용"><p>이 페이지의 내용</p><ul>${page.headings.map((h) => `<li><a href="#${h.id}">${h.html.replace(/<\/?a[^>]*>/g, '')}</a></li>`).join('')}</ul></nav>` : '';
-  return `<div class="page">${here}<article>
+  return `<article>
 <p class="where"><a href="index.html#${section.pages[0]}">${section.title}</a> ${section.pages.indexOf(page.slug) + 1} / ${section.pages.length}</p>
 <h1>${esc(page.title)}</h1>
 <p class="summary">${esc(page.summary)}</p>
+${pageIndex(page.headings)}
 ${page.html}
 <div class="done"><button type="button" id="done" aria-pressed="false">이 페이지 완료</button></div>
 <div class="turn">
 ${prev ? `<a href="${prev.slug}.html"><small>이전</small>${esc(prev.title)}</a>` : '<span></span>'}
 ${next ? `<a class="next" href="${next.slug}.html"><small>다음</small>${esc(next.title)}</a>` : '<span></span>'}
 </div>
-</article></div>`;
+</article>`;
 }
 
 const home = `<div class="hero">

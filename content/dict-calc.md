@@ -1,7 +1,7 @@
 # 계산과 시간 사전
 > 시간, 무작위, 방향, 범위를 계산할 때 쓰는 함수와 값.
 
-## 시간
+## Time: 시간
 
 ### Time.deltaTime {\bTime\.deltaTime\b}
 이전 프레임부터 지금까지 걸린 시간(초). `Update`에서 쓴다.
@@ -21,12 +21,18 @@ public class DeltaWord : MonoBehaviour
 }
 ```
 
+### Time.unscaledDeltaTime {\bTime\.unscaledDeltaTime\b}
+이전 프레임부터 걸린 실제 시간. `timeScale`이 0이어도 흐른다. 일시 정지 창에 쓴다.
+
 ### Time.fixedDeltaTime {\bTime\.fixedDeltaTime\b}
 `FixedUpdate`가 실행되는 간격(초). 기본은 0.02다.
 
 ```csharp
 float distance = 5f * Time.fixedDeltaTime;   // 속도 5일 때 한 번에 이동할 거리
 ```
+
+### Time.time {\bTime\.time\b}
+게임이 시작된 뒤 지난 시간(초).
 
 ### Time.timeScale {\bTime\.timeScale\b}
 게임 시간의 빠르기. `1f`는 정상, `0f`는 정지, `0.5f`는 절반 속도다.
@@ -38,7 +44,7 @@ Time.timeScale = 0f;   // 멈춤
 Time.timeScale = 1f;   // 다시 진행
 ```
 
-## 기다렸다 실행하기
+## 코루틴: 기다렸다 실행
 
 ### StartCoroutine {\bStartCoroutine\(}
 코루틴을 실행한다. 코루틴은 중간에 기다릴 수 있는 함수다.
@@ -63,190 +69,6 @@ public class StartCoroutineWord : MonoBehaviour
         Debug.Log("3초 뒤에 열림");
     }
 }
-```
-
-### WaitForSeconds {\bWaitForSeconds\b}
-코루틴에서 정한 시간(초)만큼 기다린다.
-
-- `Time.timeScale`이 0이면 시간이 흐르지 않아 계속 기다린다.
-
-```csharp file
-using System.Collections;
-using UnityEngine;
-
-public class WaitWord : MonoBehaviour
-{
-    private void Start()
-    {
-        StartCoroutine(Repeat());
-    }
-
-    private IEnumerator Repeat()
-    {
-        for (int i = 0; i < 3; i++)
-        {
-            Debug.Log("공격");
-            yield return new WaitForSeconds(0.5f);
-        }
-    }
-}
-```
-
-## 무작위와 범위
-
-### Random.Range {\bRandom\.Range\b}
-두 값 사이의 무작위 숫자를 돌려준다.
-
-- **넣는 값**: 최솟값, 최댓값
-- 소수를 넣으면 최댓값도 나올 수 있다. 정수를 넣으면 최댓값은 나오지 않는다.
-
-```csharp
-float x = Random.Range(-8f, 8f);   // -8부터 8까지의 소수
-int dice = Random.Range(1, 7);     // 1부터 6까지의 정수
-```
-
-### Mathf.Clamp {\bMathf\.Clamp\b|(?<!\.)\bClamp\(}
-값이 정한 범위를 벗어나지 않게 한다.
-
-- **넣는 값**: 확인할 값, 최솟값, 최댓값
-- **돌려주는 값**: 범위 안의 값. 최솟값보다 작으면 최솟값, 최댓값보다 크면 최댓값이다.
-
-```csharp
-int hp = Mathf.Clamp(120, 0, 100);
-Debug.Log(hp);   // 100
-```
-
-## 방향
-
-### x, y {\.[xy]\b}
-`Vector2`나 `Vector3`에 든 가로와 세로 값.
-
-```csharp
-Vector2 direction = new Vector2(1f, 0f);
-Debug.Log(direction.x);   // 1
-```
-
-### Vector2.zero {\bVector[23]\.zero\b}
-`(0, 0)`. 방향이 없음, 즉 멈춘 상태를 나타낼 때 쓴다.
-
-```csharp
-Vector2 direction = Vector2.zero;   // 처음에는 멈춤
-```
-
-### Vector3.right {\bVector3\.(right|left|up|down)\b}
-오른쪽으로 1만큼을 뜻하는 `(1, 0, 0)`. `Vector3.left`, `Vector3.up`, `Vector3.down`도 있다.
-
-```csharp
-transform.position += Vector3.right;   // 오른쪽으로 1만큼 이동
-```
-
-### normalized {\.normalized\b}
-방향은 그대로 두고 길이를 1로 맞춘 값. 대각선으로 움직일 때 빨라지지 않게 한다.
-
-```csharp
-Vector2 direction = new Vector2(1f, 1f);   // 길이 약 1.41
-Vector2 same = direction.normalized;       // 길이 1, 방향은 같음
-```
-
-### rotation {\.rotation\b}
-물체의 회전 상태. `transform.rotation`으로 읽거나 바꾼다.
-
-```csharp
-Debug.Log(transform.rotation);
-```
-
-### Quaternion.identity {\bQuaternion\.identity\b}
-회전하지 않은 상태. `Instantiate`에서 회전이 필요 없을 때 넣는다. `Quaternion`은 회전을 나타내는 자료형이다.
-
-```csharp
-transform.rotation = Quaternion.identity;   // 회전을 없앰
-```
-
-## 더 많은 시간
-
-### Time.time {\bTime\.time\b}
-게임이 시작된 뒤 지난 시간(초).
-
-### Time.unscaledDeltaTime {\bTime\.unscaledDeltaTime\b}
-이전 프레임부터 걸린 실제 시간. `timeScale`이 0이어도 흐른다. 일시 정지 창에 쓴다.
-
-### StopAllCoroutines {\bStopAllCoroutines\b}
-이 스크립트에서 실행 중인 코루틴을 모두 멈춘다.
-
-## 더 많은 계산
-
-### Mathf.Abs {\bMathf\.Abs\b}
-음수를 양수로 바꾼다. 방향과 관계없이 크기만 볼 때 쓴다.
-
-### Mathf.Min, Mathf.Max {\bMathf\.(Min|Max)\b}
-두 값 중 작은 값, 큰 값을 고른다.
-
-### Mathf.Clamp01 {\bMathf\.Clamp01\b}
-값을 0부터 1 사이로 맞춘다.
-
-### Mathf.MoveTowards {\bMathf\.MoveTowards\b}
-현재 값에서 목표 값으로 정한 만큼 다가간다. 일정한 빠르기로 바뀐다.
-
-### Mathf.Lerp {\bMathf\.Lerp\b}
-두 값 사이의 값을 비율로 구한다. 0은 앞의 값, 1은 뒤의 값이다.
-
-### Mathf.Approximately {\bMathf\.Approximately\b}
-소수 두 개가 거의 같은지 확인한다. 소수는 `==`로 비교하면 틀릴 수 있다.
-
-### Mathf.Sin, Mathf.Cos {\bMathf\.(Sin|Cos)\b}
-각도에 따라 -1과 1 사이를 부드럽게 오가는 값. 흔들림이나 원 모양에 쓴다.
-
-### Mathf.PI {\bMathf\.PI\b}
-원주율. 한 바퀴는 `Mathf.PI * 2f`다.
-
-### Vector3.Distance {\bVector[23]\.Distance\b}
-두 위치 사이의 거리.
-
-### sqrMagnitude {\.sqrMagnitude\b}
-길이의 제곱. 거리를 비교만 할 때 쓴다.
-
-### Vector2.ClampMagnitude {\bVector2\.ClampMagnitude\b}
-방향은 그대로 두고 길이가 정한 값을 넘지 않게 한다.
-
-### Random.insideUnitCircle {\bRandom\.insideUnitCircle\b}
-반지름 1인 원 안의 무작위 위치.
-
-### Vector3.one {\bVector3\.one\b}
-`(1, 1, 1)`. 크기를 원래대로 되돌릴 때 쓴다.
-
-### z {\.z\b}
-`Vector3`의 깊이 값.
-
-## 반복 예약
-
-### InvokeRepeating {\bInvokeRepeating\(}
-함수를 정한 간격으로 계속 실행한다.
-
-- **넣는 값**: 함수 이름, 처음 기다릴 시간, 간격
-- **비교**: 간단하지만 이름을 글자로 적어 실수하기 쉽다. 조건이 필요하면 코루틴이 낫다.
-
-```csharp file
-using UnityEngine;
-
-public class RepeatWord : MonoBehaviour
-{
-    private void Start()
-    {
-        InvokeRepeating(nameof(Spawn), 1f, 3f);   // 1초 뒤부터 3초마다
-    }
-
-    private void Spawn()
-    {
-        Debug.Log("생성");
-    }
-}
-```
-
-### CancelInvoke {\bCancelInvoke\(}
-`InvokeRepeating`으로 예약한 실행을 취소한다.
-
-```csharp
-CancelInvoke();
 ```
 
 ### StopCoroutine {\bStopCoroutine\(}
@@ -284,6 +106,9 @@ public class StopWord : MonoBehaviour
 }
 ```
 
+### StopAllCoroutines {\bStopAllCoroutines\b}
+이 스크립트에서 실행 중인 코루틴을 모두 멈춘다.
+
 ### Coroutine {\bCoroutine\b}
 실행 중인 코루틴을 가리키는 자료형. 나중에 멈추려고 저장한다.
 
@@ -291,21 +116,29 @@ public class StopWord : MonoBehaviour
 StopCoroutine(running);
 ```
 
-### WaitUntil {\bWaitUntil\(}
-코루틴에서 조건이 참이 될 때까지 기다린다.
+### WaitForSeconds {\bWaitForSeconds\b}
+코루틴에서 정한 시간(초)만큼 기다린다.
+
+- `Time.timeScale`이 0이면 시간이 흐르지 않아 계속 기다린다.
 
 ```csharp file
 using System.Collections;
 using UnityEngine;
 
-public class UntilWord : MonoBehaviour
+public class WaitWord : MonoBehaviour
 {
-    private bool isReady;
-
-    private IEnumerator Start()
+    private void Start()
     {
-        yield return new WaitUntil(() => isReady);
-        Debug.Log("준비 끝");
+        StartCoroutine(Repeat());
+    }
+
+    private IEnumerator Repeat()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            Debug.Log("공격");
+            yield return new WaitForSeconds(0.5f);
+        }
     }
 }
 ```
@@ -324,6 +157,25 @@ public class RealtimeWord : MonoBehaviour
         Time.timeScale = 0f;
         yield return new WaitForSecondsRealtime(3f);
         Time.timeScale = 1f;
+    }
+}
+```
+
+### WaitUntil {\bWaitUntil\(}
+코루틴에서 조건이 참이 될 때까지 기다린다.
+
+```csharp file
+using System.Collections;
+using UnityEngine;
+
+public class UntilWord : MonoBehaviour
+{
+    private bool isReady;
+
+    private IEnumerator Start()
+    {
+        yield return new WaitUntil(() => isReady);
+        Debug.Log("준비 끝");
     }
 }
 ```
@@ -347,7 +199,90 @@ public class EndFrameWord : MonoBehaviour
 }
 ```
 
-## 소수를 정수로
+## Invoke: 반복 예약
+
+### InvokeRepeating {\bInvokeRepeating\(}
+함수를 정한 간격으로 계속 실행한다.
+
+- **넣는 값**: 함수 이름, 처음 기다릴 시간, 간격
+- **비교**: 간단하지만 이름을 글자로 적어 실수하기 쉽다. 조건이 필요하면 코루틴이 낫다.
+
+```csharp file
+using UnityEngine;
+
+public class RepeatWord : MonoBehaviour
+{
+    private void Start()
+    {
+        InvokeRepeating(nameof(Spawn), 1f, 3f);   // 1초 뒤부터 3초마다
+    }
+
+    private void Spawn()
+    {
+        Debug.Log("생성");
+    }
+}
+```
+
+### CancelInvoke {\bCancelInvoke\(}
+`InvokeRepeating`으로 예약한 실행을 취소한다.
+
+```csharp
+CancelInvoke();
+```
+
+## Random: 무작위
+
+### Random.Range {\bRandom\.Range\b}
+두 값 사이의 무작위 숫자를 돌려준다.
+
+- **넣는 값**: 최솟값, 최댓값
+- 소수를 넣으면 최댓값도 나올 수 있다. 정수를 넣으면 최댓값은 나오지 않는다.
+
+```csharp
+float x = Random.Range(-8f, 8f);   // -8부터 8까지의 소수
+int dice = Random.Range(1, 7);     // 1부터 6까지의 정수
+```
+
+### Random.value {\bRandom\.value\b}
+0과 1 사이의 무작위 소수.
+
+```csharp
+if (Random.value < 0.2f)   // 20% 확률
+{
+    Debug.Log("치명타");
+}
+```
+
+### Random.insideUnitCircle {\bRandom\.insideUnitCircle\b}
+반지름 1인 원 안의 무작위 위치.
+
+## Mathf: 범위와 비교
+
+### Mathf.Clamp {\bMathf\.Clamp\b|(?<!\.)\bClamp\(}
+값이 정한 범위를 벗어나지 않게 한다.
+
+- **넣는 값**: 확인할 값, 최솟값, 최댓값
+- **돌려주는 값**: 범위 안의 값. 최솟값보다 작으면 최솟값, 최댓값보다 크면 최댓값이다.
+
+```csharp
+int hp = Mathf.Clamp(120, 0, 100);
+Debug.Log(hp);   // 100
+```
+
+### Mathf.Clamp01 {\bMathf\.Clamp01\b}
+값을 0부터 1 사이로 맞춘다.
+
+### Mathf.Min, Mathf.Max {\bMathf\.(Min|Max)\b}
+두 값 중 작은 값, 큰 값을 고른다.
+
+### Mathf.Abs {\bMathf\.Abs\b}
+음수를 양수로 바꾼다. 방향과 관계없이 크기만 볼 때 쓴다.
+
+### Mathf.Approximately {\bMathf\.Approximately\b}
+소수 두 개가 거의 같은지 확인한다. 소수는 `==`로 비교하면 틀릴 수 있다.
+
+## Mathf: 반올림
 
 ### Mathf.RoundToInt {\bMathf\.RoundToInt\b}
 가장 가까운 정수로 바꾼다. 딱 절반이면 짝수 쪽으로 간다.
@@ -383,22 +318,21 @@ int showing = Mathf.CeilToInt(timeLeft);   // 0.1초 남아도 1로 표시
 float half = Mathf.Round(3.7f);   // 4
 ```
 
-## 거듭제곱과 반복 값
+## Mathf: 부드럽게 바꾸기
 
-### Mathf.Pow {\bMathf\.Pow\b}
-거듭제곱을 구한다. `Pow(1.15f, 3f)`는 1.15를 세 번 곱한 값이다.
+### Mathf.MoveTowards {\bMathf\.MoveTowards\b}
+현재 값에서 목표 값으로 정한 만큼 다가간다. 일정한 빠르기로 바뀐다.
 
-- **쓰는 곳**: 레벨마다 비싸지는 가격
+### Mathf.Lerp {\bMathf\.Lerp\b}
+두 값 사이의 값을 비율로 구한다. 0은 앞의 값, 1은 뒤의 값이다.
 
-```csharp given int:level
-int price = Mathf.RoundToInt(10f * Mathf.Pow(1.15f, level));
-```
+### Mathf.SmoothStep {\bMathf\.SmoothStep\b}
+천천히 출발해 천천히 멈추는 중간값을 구한다.
 
-### Mathf.Sqrt {\bMathf\.Sqrt\b}
-제곱근을 구한다. 9를 넣으면 3이다.
+- **비교**: `Lerp`는 일정한 빠르기다.
 
-```csharp
-float side = Mathf.Sqrt(9f);   // 3
+```csharp given float:progress
+float x = Mathf.SmoothStep(0f, 5f, progress);
 ```
 
 ### Mathf.PingPong {\bMathf\.PingPong\b}
@@ -419,16 +353,26 @@ float x = Mathf.PingPong(Time.time * 2f, 4f);   // 0 → 4 → 0
 float offset = Mathf.Repeat(Time.time, 10f);   // 0 → 10, 다시 0
 ```
 
-### Mathf.SmoothStep {\bMathf\.SmoothStep\b}
-천천히 출발해 천천히 멈추는 중간값을 구한다.
+## Mathf: 거듭제곱과 각도
 
-- **비교**: `Lerp`는 일정한 빠르기다.
+### Mathf.Pow {\bMathf\.Pow\b}
+거듭제곱을 구한다. `Pow(1.15f, 3f)`는 1.15를 세 번 곱한 값이다.
 
-```csharp given float:progress
-float x = Mathf.SmoothStep(0f, 5f, progress);
+- **쓰는 곳**: 레벨마다 비싸지는 가격
+
+```csharp given int:level
+int price = Mathf.RoundToInt(10f * Mathf.Pow(1.15f, level));
 ```
 
-## 각도와 방향
+### Mathf.Sqrt {\bMathf\.Sqrt\b}
+제곱근을 구한다. 9를 넣으면 3이다.
+
+```csharp
+float side = Mathf.Sqrt(9f);   // 3
+```
+
+### Mathf.Sin, Mathf.Cos {\bMathf\.(Sin|Cos)\b}
+각도에 따라 -1과 1 사이를 부드럽게 오가는 값. 흔들림이나 원 모양에 쓴다.
 
 ### Mathf.Atan2 {\bMathf\.Atan2\b}
 방향을 각도로 바꾼다. **y를 먼저** 넣는다. 결과에 `Rad2Deg`를 곱하면 도(°)가 된다.
@@ -439,6 +383,9 @@ float angle = Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg;
 transform.rotation = Quaternion.Euler(0f, 0f, angle);
 ```
 
+### Mathf.PI {\bMathf\.PI\b}
+원주율. 한 바퀴는 `Mathf.PI * 2f`다.
+
 ### Mathf.Rad2Deg, Deg2Rad {\bMathf\.(Rad2Deg|Deg2Rad)\b}
 각도의 단위를 바꾸는 값. `Rad2Deg`는 도(°)로, `Deg2Rad`는 라디안으로 바꿀 때 곱한다.
 
@@ -446,33 +393,73 @@ transform.rotation = Quaternion.Euler(0f, 0f, angle);
 float x = Mathf.Cos(60f * Mathf.Deg2Rad);   // 0.5
 ```
 
-### Quaternion.Euler {\bQuaternion\.Euler\b}
-x, y, z 각도로 회전값을 만든다. 2D는 z만 쓴다.
+## Math: 아주 큰 수
+
+### Math.Floor, Pow, Min, Max {\bMath\.(Floor|Pow|Min|Max)\b}
+`Mathf`와 같은 계산을 `double`로 한다. `using System;`이 필요하다.
+
+- **비교**: 보통은 `Mathf`를 쓰고, 아주 큰 수를 다룰 때만 `Math`를 쓴다.
+
+## Vector: 방향과 거리
+
+### x, y {\.[xy]\b}
+`Vector2`나 `Vector3`에 든 가로와 세로 값.
 
 ```csharp
-transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+Vector2 direction = new Vector2(1f, 0f);
+Debug.Log(direction.x);   // 1
 ```
 
-### Quaternion.AngleAxis {\bQuaternion\.AngleAxis\b}
-한 축을 기준으로 정한 각도만큼 돌린 회전값을 만든다.
+### z {\.z\b}
+`Vector3`의 깊이 값.
+
+### Vector2.zero {\bVector[23]\.zero\b}
+`(0, 0)`. 방향이 없음, 즉 멈춘 상태를 나타낼 때 쓴다.
 
 ```csharp
-transform.rotation = Quaternion.AngleAxis(45f, Vector3.forward);
+Vector2 direction = Vector2.zero;   // 처음에는 멈춤
 ```
 
-### Quaternion.LookRotation {\bQuaternion\.LookRotation\b}
-앞쪽(z)이 그 방향을 보는 회전값을 만든다. **3D용**이다.
+### Vector3.one {\bVector3\.one\b}
+`(1, 1, 1)`. 크기를 원래대로 되돌릴 때 쓴다.
 
-```csharp given Vector3:way
-transform.rotation = Quaternion.LookRotation(way);
+### Vector3.right {\bVector3\.(right|left|up|down)\b}
+오른쪽으로 1만큼을 뜻하는 `(1, 0, 0)`. `Vector3.left`, `Vector3.up`, `Vector3.down`도 있다.
+
+```csharp
+transform.position += Vector3.right;   // 오른쪽으로 1만큼 이동
 ```
 
-### Quaternion.Slerp, RotateTowards {\bQuaternion\.(Slerp|RotateTowards)\b}
-두 회전 사이를 부드럽게 돌린다. `RotateTowards`는 한 번에 돌 각도를 정한다.
+### Vector2.up, Vector3.forward {\bVector2\.(up|down|left|right|one)\b|\bVector3\.forward\b}
+자주 쓰는 방향. `Vector2.up`은 (0, 1), `Vector3.forward`는 (0, 0, 1)이다.
 
-```csharp given Quaternion:goal
-transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, 180f * Time.deltaTime);
+```csharp
+Vector2 jump = Vector2.up * 5f;
 ```
+
+### normalized {\.normalized\b}
+방향은 그대로 두고 길이를 1로 맞춘 값. 대각선으로 움직일 때 빨라지지 않게 한다.
+
+```csharp
+Vector2 direction = new Vector2(1f, 1f);   // 길이 약 1.41
+Vector2 same = direction.normalized;       // 길이 1, 방향은 같음
+```
+
+### magnitude {\.magnitude\b}
+방향 값의 길이. 속도에 쓰면 빠르기가 된다.
+
+```csharp given Rigidbody2D:body
+float speed = body.linearVelocity.magnitude;
+```
+
+### sqrMagnitude {\.sqrMagnitude\b}
+길이의 제곱. 거리를 비교만 할 때 쓴다.
+
+### Vector3.Distance {\bVector[23]\.Distance\b}
+두 위치 사이의 거리.
+
+### Vector2.ClampMagnitude {\bVector2\.ClampMagnitude\b}
+방향은 그대로 두고 길이가 정한 값을 넘지 않게 한다.
 
 ### Vector2.Angle, SignedAngle {\bVector[23]\.(Angle|SignedAngle)\b}
 두 방향 사이의 각도. `SignedAngle`은 왼쪽이면 양수, 오른쪽이면 음수다.
@@ -506,31 +493,46 @@ Vector3 side = Vector3.Cross(Vector3.up, Vector3.forward);   // 오른쪽
 Vector2 bounced = Vector2.Reflect(move, Vector2.up);
 ```
 
-### magnitude {\.magnitude\b}
-방향 값의 길이. 속도에 쓰면 빠르기가 된다.
+## Quaternion: 회전
 
-```csharp given Rigidbody2D:body
-float speed = body.linearVelocity.magnitude;
-```
-
-### Vector2.up, Vector3.forward {\bVector2\.(up|down|left|right|one)\b|\bVector3\.forward\b}
-자주 쓰는 방향. `Vector2.up`은 (0, 1), `Vector3.forward`는 (0, 0, 1)이다.
+### rotation {\.rotation\b}
+게임오브젝트의 회전 상태. `transform.rotation`으로 읽거나 바꾼다.
 
 ```csharp
-Vector2 jump = Vector2.up * 5f;
+Debug.Log(transform.rotation);
 ```
 
-### Random.value {\bRandom\.value\b}
-0과 1 사이의 무작위 소수.
+### Quaternion.identity {\bQuaternion\.identity\b}
+회전하지 않은 상태. `Instantiate`에서 회전이 필요 없을 때 넣는다. `Quaternion`은 회전을 나타내는 자료형이다.
 
 ```csharp
-if (Random.value < 0.2f)   // 20% 확률
-{
-    Debug.Log("치명타");
-}
+transform.rotation = Quaternion.identity;   // 회전을 없앰
 ```
 
-### Math.Floor, Pow, Min, Max {\bMath\.(Floor|Pow|Min|Max)\b}
-`Mathf`와 같은 계산을 `double`로 한다. `using System;`이 필요하다.
+### Quaternion.Euler {\bQuaternion\.Euler\b}
+x, y, z 각도로 회전값을 만든다. 2D는 z만 쓴다.
 
-- **비교**: 보통은 `Mathf`를 쓰고, 아주 큰 수를 다룰 때만 `Math`를 쓴다.
+```csharp
+transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+```
+
+### Quaternion.AngleAxis {\bQuaternion\.AngleAxis\b}
+한 축을 기준으로 정한 각도만큼 돌린 회전값을 만든다.
+
+```csharp
+transform.rotation = Quaternion.AngleAxis(45f, Vector3.forward);
+```
+
+### Quaternion.LookRotation {\bQuaternion\.LookRotation\b}
+앞쪽(z)이 그 방향을 보는 회전값을 만든다. **3D용**이다.
+
+```csharp given Vector3:way
+transform.rotation = Quaternion.LookRotation(way);
+```
+
+### Quaternion.Slerp, RotateTowards {\bQuaternion\.(Slerp|RotateTowards)\b}
+두 회전 사이를 부드럽게 돌린다. `RotateTowards`는 한 번에 돌 각도를 정한다.
+
+```csharp given Quaternion:goal
+transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, 180f * Time.deltaTime);
+```

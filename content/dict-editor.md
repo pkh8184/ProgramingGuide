@@ -83,7 +83,7 @@ Inspector에서 편집 중인 데이터. `Update`로 읽고 `ApplyModifiedProper
 바꾼 값을 적용한다. 되돌리기도 자동으로 된다.
 
 ### objectReferenceValue {\.objectReferenceValue\b}
-변수에 연결된 물체나 파일. 없으면 비어 있다.
+변수에 연결된 게임오브젝트나 파일. 없으면 비어 있다.
 
 ### boolValue {\.boolValue\b}
 참 또는 거짓 변수의 값.
@@ -95,7 +95,7 @@ Inspector에 표시되는 변수 이름.
 변수의 종류.
 
 ### SerializedPropertyType.ObjectReference {\bSerializedPropertyType\.ObjectReference\b}
-물체나 파일을 연결하는 종류의 변수.
+게임오브젝트나 파일을 연결하는 종류의 변수.
 
 ### GetIterator, NextVisible {\.(GetIterator|NextVisible)\(}
 보이는 변수를 처음부터 하나씩 살펴본다.
@@ -150,19 +150,19 @@ Inspector에 표시되는 변수 이름.
 편집기 창을 다시 그린다.
 
 ### OnSelectionChange {\bOnSelectionChange\b}
-선택한 물체가 바뀌면 실행된다.
+선택한 게임오브젝트가 바뀌면 실행된다.
 
 ### Selection.gameObjects {\bSelection\.gameObjects\b}
-지금 선택한 물체들.
+지금 선택한 게임오브젝트들.
 
 ### Undo.RecordObject {\bUndo\.RecordObjects?\b}
-바꾸기 전 상태를 기록해 `Ctrl + Z`로 되돌릴 수 있게 한다. 물체가 여러 개면 `RecordObjects`를 쓴다.
+바꾸기 전 상태를 기록해 `Ctrl + Z`로 되돌릴 수 있게 한다. 게임오브젝트가 여러 개면 `RecordObjects`를 쓴다.
 
 ### Undo.RegisterCreatedObjectUndo {\bUndo\.RegisterCreatedObjectUndo\b}
-새로 만든 물체를 `Ctrl + Z`로 없앨 수 있게 한다.
+새로 만든 게임오브젝트를 `Ctrl + Z`로 없앨 수 있게 한다.
 
 ### PrefabUtility.InstantiatePrefab {\bPrefabUtility\.InstantiatePrefab\b}
-편집기에서 프리팹과의 연결을 유지한 채 물체를 만든다.
+편집기에서 프리팹과의 연결을 유지한 채 게임오브젝트를 만든다.
 
 ### GetType, Assembly, GetName {\.(GetType|Assembly|GetName|Name)\b}
 이 스크립트가 어느 묶음에서 왔는지 확인한다. 직접 만든 스크립트는 보통 `Assembly-CSharp`에 들어 있다.
@@ -170,7 +170,7 @@ Inspector에 표시되는 변수 이름.
 ## 보조선
 
 ### OnDrawGizmosSelected {\bOnDrawGizmosSelected\b}
-물체를 선택했을 때 Scene 창에 보조선을 그린다.
+게임오브젝트를 선택했을 때 Scene 창에 보조선을 그린다.
 
 ### Gizmos.color {\bGizmos\.color\b}
 보조선의 색을 정한다.

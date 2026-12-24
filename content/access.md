@@ -76,7 +76,7 @@ public class Trap : MonoBehaviour
 ### 무엇을 고를까
 
 1. 이 스크립트 안에서만 쓴다: `private`
-2. Inspector에서 값을 정하거나 물체를 연결한다: `[SerializeField] private`
+2. Inspector에서 값을 정하거나 게임오브젝트를 연결한다: `[SerializeField] private`
 3. 다른 스크립트가 호출해야 하는 함수다: `public`
 
 [SerializeField](inspector.html)는 Inspector 연결 페이지에서 설명한다.

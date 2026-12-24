@@ -18,16 +18,16 @@
 | `ObstacleSpawner` | 간격을 두고 만들기 | [조합 2](combo-timer.html) |
 | `ScrollingGround` | 끝없이 이어지는 배경 | [계산과 시간 사전](dict-calc.html) |
 
-## 1. 물체 만들기
+## 1. 게임오브젝트 만들기
 
-| 물체 | 모양 | 위치 | 크기 | 붙일 것 |
+| 게임오브젝트 | 모양 | 위치 | 크기 | 붙일 것 |
 |---|---|---|---|---|
 | `Ground` | Square | 0, -3.5 | 30, 1 | Box Collider 2D, Layer `Ground` |
 | `Player` | Square | -5, -2.5 | 1, 1 | Box Collider 2D, Rigidbody 2D(Gravity Scale 4, Sleeping Mode: Never Sleep, Freeze Position X, Freeze Rotation Z) |
-| `Foot` | 빈 물체. Player의 자식 | 0, -0.5 | 1, 1 | |
-| `RunnerGame` | 빈 물체 | 0, 0 | 1, 1 | |
+| `Foot` | 빈 게임오브젝트. Player의 자식 | 0, -0.5 | 1, 1 | |
+| `RunnerGame` | 빈 게임오브젝트 | 0, 0 | 1, 1 | |
 
-**Never Sleep**은 가만히 있는 물체도 충돌을 계속 확인하게 한다. 이것이 없으면 장애물을 놓칠 수 있다.
+**Never Sleep**은 가만히 있는 게임오브젝트도 충돌을 계속 확인하게 한다. 이것이 없으면 장애물을 놓칠 수 있다.
 
 Layer `Ground`가 없으면 [점프와 바닥 확인](jump.html)의 방법으로 만든다.
 
@@ -198,7 +198,7 @@ public class Obstacle : MonoBehaviour
 
 ## 5. 장애물 만들기
 
-빈 물체를 X `12`, Y `-2.25`에 두고 붙인다. 크기가 다른 프리팹을 여러 개 넣으면 무작위로 고른다.
+빈 게임오브젝트를 X `12`, Y `-2.25`에 두고 붙인다. 크기가 다른 프리팹을 여러 개 넣으면 무작위로 고른다.
 
 ```csharp file runner
 using UnityEngine;

@@ -80,7 +80,7 @@ public class LongLine : MonoBehaviour
 
 | 순서 | 부분 | 뜻 |
 |---|---|---|
-| 1 | `gameObject` | 이 물체의 |
+| 1 | `gameObject` | 이 게임오브젝트의 |
 | 2 | `.GetComponent<SpriteRenderer>()` | 그림 컴포넌트를 찾아 |
 | 3 | `.color` | 그 색에 |
 | 4 | `= Color.red` | 빨간색을 넣는다 |

@@ -14,13 +14,13 @@
 
 `linearVelocity`는 Unity 6의 이름이다. 이전 버전과 옛 자료에서는 `velocity`라고 쓴다.
 
-## 다른 물체 찾기
+## 다른 게임오브젝트 찾기
 
 | 방법 | 속도 | 실수 가능성 | 추천 상황 |
 |---|---|---|---|
 | `[SerializeField]` 연결 | 가장 빠르다 | 연결을 빠뜨리면 바로 안다 | **장면에 함께 있을 때** |
 | 만들 때 전달 | 빠르다 | 낮다 | 프리팹을 만든 직후 |
-| `GetComponent` | 보통 | 낮다 | 같은 물체. `Awake`에서 한 번 |
+| `GetComponent` | 보통 | 낮다 | 같은 게임오브젝트. `Awake`에서 한 번 |
 | `FindWithTag` | 느리다 | 태그 철자를 틀릴 수 있다 | `Start`에서 한 번 |
 | `FindFirstObjectByType` | 느리다 | 여러 개면 무엇이 나올지 모른다 | 임시 확인용 |
 
@@ -70,7 +70,7 @@ public class ChaserSpawner : MonoBehaviour
 |---|---|
 | `Update`와 시간 변수 | 반복되는 일, 도중에 간격이 바뀌는 일 |
 | [코루틴](coroutine.html) | 순서가 있는 일 |
-| `Destroy(물체, 시간)` | 없애기만 할 때 |
+| `Destroy(게임오브젝트, 시간)` | 없애기만 할 때 |
 
 ## 만들고 없애기
 

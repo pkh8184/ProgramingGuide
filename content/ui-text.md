@@ -43,7 +43,7 @@ public class ScoreView : MonoBehaviour
 }
 ```
 
-`scoreText`는 글자 물체이고, `scoreText.text`는 그 안에 표시되는 문구다. 스크립트를 빈 물체에 붙이고 `Score Text` 항목에 글자 물체를 끌어다 놓는다.
+`scoreText`는 글자 게임오브젝트이고, `scoreText.text`는 그 안에 표시되는 문구다. 스크립트를 빈 게임오브젝트에 붙이고 `Score Text` 항목에 그 글자를 끌어다 놓는다.
 
 ## 주의할 점
 

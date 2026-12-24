@@ -49,9 +49,9 @@ public class DoorSwitch : MonoBehaviour
 
 ## 연결 순서
 
-1. 빈 물체 두 개를 만들고 `Door`와 `DoorSwitch`를 각각 붙인다.
-2. `DoorSwitch`가 붙은 물체를 선택한다.
-3. Inspector의 `Door` 항목에 `Door`가 붙은 물체를 끌어다 놓는다.
+1. 빈 게임오브젝트 두 개를 만들고 `Door`와 `DoorSwitch`를 각각 붙인다.
+2. `DoorSwitch`가 붙은 게임오브젝트를 선택한다.
+3. Inspector의 `Door` 항목에 `Door`가 붙은 게임오브젝트를 끌어다 놓는다.
 4. 실행하고 E를 누른다.
 
 ## 역할 나누기
@@ -64,8 +64,8 @@ public class DoorSwitch : MonoBehaviour
 | 다른 스크립트를 찾는 방법 | 쓰는 때 |
 |---|---|
 | `[SerializeField]`로 연결 | 둘 다 처음부터 장면에 있을 때. 가장 먼저 고려한다 |
-| `GetComponent<이름>()` | 같은 물체에 붙어 있을 때 |
-| `GameObject.FindWithTag("태그")` | 실행 중에 만들어진 물체가 장면의 물체를 찾을 때 |
+| `GetComponent<이름>()` | 같은 게임오브젝트에 붙어 있을 때 |
+| `GameObject.FindWithTag("태그")` | 실행 중에 만들어진 게임오브젝트가 장면의 게임오브젝트를 찾을 때 |
 
 ## 직접 해보기
 

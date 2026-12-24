@@ -8,7 +8,7 @@ export const strip = (code) => code.replace(/\/\/.*|(\$?)"[^"\n]*"/g, (m, dollar
   (dollar ? m.replace(/:[A-Z]\d*(?=\})/g, blank).replace(/[^{}]+(?=\{|"?$)|[{}"]/g, blank) : blank(m)));
 
 export function dictHeading(text) {
-  const [, name, pattern] = text.match(/^(.+?)(?: \{(.+)\})?$/);
+  const [, name, pattern] = text.match(/^(.+?)(?: \{([^ ].*)\})?$/);
   return { name, pattern, id: name.replace(/[^\w가-힣.]+/g, '-').replace(/-$/, '') };
 }
 

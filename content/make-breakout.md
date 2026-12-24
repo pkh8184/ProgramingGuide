@@ -18,18 +18,18 @@
 | `Brick` | 맞으면 사라지기 | [충돌](collision.html) |
 | `BrickSpawner` | 벽돌 배치 | [반복문](loop.html), [프리팹](prefab.html) |
 
-## 1. 물체 만들기
+## 1. 게임오브젝트 만들기
 
 새 2D 장면을 만들고 Main Camera의 Size를 `5`로 한다.
 
-| 물체 | 모양 | 위치 | 크기 | 붙일 것 |
+| 게임오브젝트 | 모양 | 위치 | 크기 | 붙일 것 |
 |---|---|---|---|---|
 | `Paddle` | Square | 0, -4 | 2, 0.3 | Box Collider 2D, Rigidbody 2D(Body Type: Kinematic) |
 | `Ball` | Circle | 0, -3.5 | 0.4, 0.4 | Circle Collider 2D, Rigidbody 2D(Gravity Scale 0) |
 | `WallLeft` | Square | -8.5, 0 | 0.5, 11 | Box Collider 2D |
 | `WallRight` | Square | 8.5, 0 | 0.5, 11 | Box Collider 2D |
 | `WallTop` | Square | 0, 5 | 18, 0.5 | Box Collider 2D |
-| `Bottom` | 빈 물체 | 0, -6 | 18, 1 | Box Collider 2D(**Is Trigger**), 태그 `Bottom` |
+| `Bottom` | 빈 게임오브젝트 | 0, -6 | 18, 1 | Box Collider 2D(**Is Trigger**), 태그 `Bottom` |
 
 **공이 잘 튕기게 하기**
 
@@ -39,7 +39,7 @@
 
 ## 2. 점수와 승패
 
-Canvas에 TextMeshPro 글자를 만들어 연결한다. 물체 이름은 `BreakoutGame`으로 한다.
+Canvas에 TextMeshPro 글자를 만들어 연결한다. 게임오브젝트 이름은 `BreakoutGame`으로 한다.
 
 ```csharp file breakout
 using TMPro;
@@ -264,7 +264,7 @@ public class Brick : MonoBehaviour
 
 ## 6. 벽돌 배치
 
-바깥쪽 `for`는 줄, 안쪽 `for`는 칸이다. 빈 물체에 붙인다.
+바깥쪽 `for`는 줄, 안쪽 `for`는 칸이다. 빈 게임오브젝트에 붙인다.
 
 ```csharp file breakout
 using UnityEngine;
@@ -295,7 +295,7 @@ public class BrickSpawner : MonoBehaviour
 
 ## 7. 연결
 
-| 물체 | 항목 | 넣을 것 |
+| 게임오브젝트 | 항목 | 넣을 것 |
 |---|---|---|
 | BreakoutGame | Label, Ball | 글자, Ball |
 | Ball | Game, Paddle | BreakoutGame, Paddle |

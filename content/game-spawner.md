@@ -3,7 +3,7 @@
 
 ## 코드
 
-빈 물체를 만들고 이름을 `EnemySpawner`로 바꾼다. 여기에 `EnemySpawner` 스크립트를 붙인다.
+빈 게임오브젝트를 만들고 이름을 `EnemySpawner`로 바꾼다. 여기에 `EnemySpawner` 스크립트를 붙인다.
 
 ```csharp file game EnemySpawner
 using UnityEngine;
@@ -37,7 +37,7 @@ public class EnemySpawner : MonoBehaviour
 
 ## 연결
 
-EnemySpawner 물체를 선택하고 `Enemy Prefab` 항목에 **Prefabs 폴더의 Enemy**를 끌어다 놓는다. Hierarchy가 아니라 Project 창에 있는 것을 연결한다.
+EnemySpawner 게임오브젝트를 선택하고 `Enemy Prefab` 항목에 **Prefabs 폴더의 Enemy**를 끌어다 놓는다. Hierarchy가 아니라 Project 창에 있는 것을 연결한다.
 
 ## 코드 설명
 

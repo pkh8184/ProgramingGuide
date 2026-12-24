@@ -1,7 +1,7 @@
 # 4단계: 코인
 > 플레이어가 닿으면 점수를 올리고 다른 위치로 옮긴다.
 
-## 물체 만들기
+## 게임오브젝트 만들기
 
 1. **2D Object > Sprites > Circle**을 만들고 이름을 `Coin`으로 바꾼다.
 2. Position은 X `3`, Y `2`, Z `0`으로 바꾼다.
@@ -40,7 +40,7 @@ public class Coin : MonoBehaviour
 
 ## 연결
 
-Coin을 선택하고 `Game Manager` 항목에 GameManager 물체를 끌어다 놓는다.
+Coin을 선택하고 `Game Manager` 항목에 GameManager 게임오브젝트를 끌어다 놓는다.
 
 ## 코드 설명
 

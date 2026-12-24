@@ -42,7 +42,7 @@ bool isDead = false;
 |---|---|
 | `Vector2` | 가로(x), 세로(y) 값 한 쌍 |
 | `Vector3` | 가로(x), 세로(y), 깊이(z) 값 |
-| `GameObject` | 장면에 있는 물체 |
+| `GameObject` | 장면에 있는 게임오브젝트 |
 
 ```csharp
 Vector2 position = new Vector2(3f, 1.5f);

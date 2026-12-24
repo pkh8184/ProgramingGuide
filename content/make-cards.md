@@ -19,7 +19,7 @@
 ## 1. 화면 만들기
 
 1. Canvas를 만들고 Canvas Scaler를 **Scale With Screen Size**, `1080 x 1920`으로 한다.
-2. 빈 물체 `Board`를 만들고 크기를 `960 x 1280`으로 한다.
+2. 빈 게임오브젝트 `Board`를 만들고 크기를 `960 x 1280`으로 한다.
 3. `Board`에 **Grid Layout Group**을 붙인다. Cell Size `220 x 300`, Spacing `20 x 20`.
 4. Constraint는 **Fixed Column Count** `4`로 한다.
 5. 위쪽에 TextMeshPro 글자를 만든다.
@@ -177,7 +177,7 @@ public class CardGame : MonoBehaviour
 
 ## 4. 연결
 
-| 물체 | 항목 | 넣을 것 |
+| 게임오브젝트 | 항목 | 넣을 것 |
 |---|---|---|
 | Card 프리팹 | Button, Background, Label | 자기 자신, 자기 자신, 안의 글자 |
 | CardGame | Prefab, Board, Label | Card 프리팹, Board, 위쪽 글자 |

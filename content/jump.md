@@ -6,7 +6,7 @@
 1. 플레이어에 Rigidbody 2D(Gravity Scale `3`, Freeze Rotation Z)와 Collider 2D를 붙인다.
 2. 바닥으로 쓸 Square에 Box Collider 2D를 붙인다.
 3. Inspector 위쪽 **Layer > Add Layer...**에서 `Ground`를 만들고 바닥에 지정한다.
-4. 플레이어 안에 빈 물체 `Foot`을 만들어 발 위치에 둔다.
+4. 플레이어 안에 빈 게임오브젝트 `Foot`을 만들어 발 위치에 둔다.
 
 ## 작성 방법
 

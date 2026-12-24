@@ -9,7 +9,7 @@
 게임이 시작될 때, 첫 `Update` 직전에 한 번 실행된다.
 
 - **쓰는 곳**: 처음 값 정하기, 컴포넌트 가져오기
-- 실행 중에 만든 물체는 만들어진 뒤에 한 번 실행된다.
+- 실행 중에 만든 게임오브젝트는 만들어진 뒤에 한 번 실행된다.
 
 ```csharp file
 using UnityEngine;
@@ -95,7 +95,7 @@ public class TriggerWord : MonoBehaviour
 ```
 
 ### OnCollisionEnter2D {\bOnCollisionEnter2D\(}
-통과하지 못하는 물체와 부딪힌 순간 한 번 실행된다.
+통과하지 못하는 게임오브젝트와 부딪힌 순간 한 번 실행된다.
 
 - **받는 값**: `Collision2D collision`. 부딪힌 상대와 위치 같은 정보다.
 - **쓰는 곳**: 벽이나 바닥에 닿았는지 확인
@@ -134,7 +134,7 @@ public class PointerClickWord : MonoBehaviour, IPointerClickHandler
 ## 켜지고 꺼질 때
 
 ### Awake {\bAwake\(}
-물체가 처음 켜질 때 한 번 실행된다. `Start`보다 먼저다.
+게임오브젝트가 처음 켜질 때 한 번 실행된다. `Start`보다 먼저다.
 
 ### OnEnable {\bOnEnable\(}
 켜질 때마다 실행된다. 이벤트를 등록하는 곳이다.
@@ -219,7 +219,7 @@ public class ExitWord : MonoBehaviour
 ```
 
 ### OnCollisionStay2D {\bOnCollisionStay2D\(}
-통과하지 못하는 물체와 닿아 있는 동안 계속 실행된다.
+통과하지 못하는 게임오브젝트와 닿아 있는 동안 계속 실행된다.
 
 ```csharp file
 using UnityEngine;
@@ -234,7 +234,7 @@ public class TouchStayWord : MonoBehaviour
 ```
 
 ### OnCollisionExit2D {\bOnCollisionExit2D\(}
-통과하지 못하는 물체에서 떨어진 순간 한 번 실행된다.
+통과하지 못하는 게임오브젝트에서 떨어진 순간 한 번 실행된다.
 
 ```csharp file
 using UnityEngine;
@@ -251,7 +251,7 @@ public class LeaveWord : MonoBehaviour
 ## 화면과 앱의 상태
 
 ### OnBecameInvisible {\bOnBecameInvisible\(}
-물체가 모든 카메라의 화면 밖으로 나간 순간 실행된다.
+게임오브젝트가 모든 카메라의 화면 밖으로 나간 순간 실행된다.
 
 - **쓰는 곳**: 화면을 벗어난 총알 없애기
 - **주의**: 편집기에서는 Scene 창에 보여도 화면 안으로 친다.
@@ -328,7 +328,7 @@ public class QuitWord : MonoBehaviour
 ### OnTriggerEnter {\bOnTriggerEnter\(}
 3D 트리거에 닿은 순간 실행된다. 2D의 `OnTriggerEnter2D`와 같은 역할이다.
 
-- **주의**: 2D 물체에는 반응하지 않는다. 이름 끝의 `2D`를 확인한다.
+- **주의**: 2D 게임오브젝트에는 반응하지 않는다. 이름 끝의 `2D`를 확인한다.
 
 ```csharp file
 using UnityEngine;
@@ -343,7 +343,7 @@ public class Trigger3DWord : MonoBehaviour
 ```
 
 ### OnCollisionEnter {\bOnCollisionEnter\(}
-3D 물체와 부딪힌 순간 실행된다.
+3D 게임오브젝트와 부딪힌 순간 실행된다.
 
 ```csharp file
 using UnityEngine;

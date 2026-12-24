@@ -146,7 +146,7 @@ public class DialogExample : MonoBehaviour
 }
 ```
 
-`InvokeOnUnityMainThread`로 Unity 쪽에 돌아온 뒤에 물체를 다룬다. 다른 스레드에서 물체를 만지면 오류가 난다.
+`InvokeOnUnityMainThread`로 Unity 쪽에 돌아온 뒤에 게임오브젝트를 다룬다. 다른 스레드에서 만지면 오류가 난다.
 
 ## 내가 만든 Java 쓰기
 

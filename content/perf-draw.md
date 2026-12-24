@@ -70,7 +70,7 @@ public class ScreenSwitch : MonoBehaviour
 
     public void SetShop(bool isOpen)
     {
-        shop.enabled = isOpen;          // 물체를 끄는 것보다 다시 켤 때 빠르다
+        shop.enabled = isOpen;          // 게임오브젝트를 끄는 것보다 다시 켤 때 빠르다
         gameCamera.enabled = !isOpen;   // 가려진 게임은 그리지 않는다
     }
 }

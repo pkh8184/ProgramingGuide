@@ -19,7 +19,7 @@ Rect Transform 왼쪽 위의 네모 그림을 누르면 기준 위치(Anchor)를
 
 ## 코드
 
-빈 물체(**Create Empty**)를 만들고 이름을 `GameManager`로 바꾼다. 여기에 `GameManager` 스크립트를 붙인다.
+빈 게임오브젝트(**Create Empty**)를 만들고 이름을 `GameManager`로 바꾼다. 여기에 `GameManager` 스크립트를 붙인다.
 
 ```csharp file game GameManager
 using UnityEngine;
@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
 
 ## 연결
 
-`GameManager` 물체를 선택하고 Inspector의 세 항목에 글자 물체를 하나씩 끌어다 놓는다.
+`GameManager` 게임오브젝트를 선택하고 Inspector의 세 항목에 글자 게임오브젝트를 하나씩 끌어다 놓는다.
 
 ## 코드 설명
 

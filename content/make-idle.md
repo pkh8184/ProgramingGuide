@@ -20,7 +20,7 @@
 ## 1. 화면 만들기
 
 1. Canvas에 골드 글자, 큰 버튼 하나, 강화 버튼 두 개를 만든다. (모두 TextMeshPro)
-2. 빈 물체 `IdleGame`을 만든다.
+2. 빈 게임오브젝트 `IdleGame`을 만든다.
 
 ## 2. 저장할 값
 
@@ -36,6 +36,8 @@ public class IdleData
     public long savedTicks;
 }
 ```
+
+`IdleData`는 게임오브젝트에 붙이지 않는다. 아래의 `IdleGame`이 `new IdleData()`로 만들어 쓴다.
 
 골드는 `double`을 쓴다. `int`는 약 21억을 넘으면 값이 망가진다.
 
@@ -60,7 +62,7 @@ public static class NumberText
 }
 ```
 
-`static` 클래스는 물체에 붙이지 않는다. `NumberText.Short(1234)`처럼 바로 쓴다.
+`static` 클래스는 게임오브젝트에 붙이지 않는다. 다른 스크립트에서 `NumberText.Short(1234)`처럼 바로 쓴다.
 
 ## 4. 게임 진행
 

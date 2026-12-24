@@ -190,7 +190,7 @@ public class ClassSheet : MonoBehaviour
 }
 ```
 
-`MonoBehaviour`를 물려받은 클래스는 `new`로 만들지 않고 물체에 붙인다. [클래스](class.html)
+`MonoBehaviour`를 물려받은 클래스는 `new`로 만들지 않고 게임오브젝트에 붙인다. [클래스](class.html)
 
 ## 프로퍼티와 enum
 
@@ -234,7 +234,7 @@ if (target != null)
 }
 ```
 
-Unity 물체에는 `?.`와 `??`를 쓰지 않는다. 없앤 물체를 비어 있다고 판단하지 못한다. [Dictionary와 null](dictionary-null.html)
+게임오브젝트와 컴포넌트에는 `?.`와 `??`를 쓰지 않는다. 없앤 것을 비어 있다고 판단하지 못한다. [Dictionary와 null](dictionary-null.html)
 
 ## 스크립트 기본 틀
 

@@ -1,9 +1,9 @@
 # 마우스와 클릭
-> 마우스 위치를 게임 안의 위치로 바꾸고, 물체를 클릭한다.
+> 마우스 위치를 게임 안의 위치로 바꾸고, 게임오브젝트를 클릭한다.
 
 ## 화면 위치와 게임 위치
 
-마우스 위치는 화면의 점(픽셀) 단위다. 물체의 위치와 단위가 달라서 바꿔야 한다.
+마우스 위치는 화면의 점(픽셀) 단위다. 게임오브젝트의 위치와 단위가 달라서 바꿔야 한다.
 
 ```csharp file
 using UnityEngine;
@@ -23,7 +23,7 @@ public class MouseAim : MonoBehaviour
         Vector2 screen = Mouse.current.position.ReadValue();
         Vector2 world = mainCamera.ScreenToWorldPoint(screen);
 
-        // 물체의 오른쪽이 마우스를 향하게 돌린다
+        // 게임오브젝트의 오른쪽이 마우스를 향하게 돌린다
         transform.right = world - (Vector2)transform.position;
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -51,11 +51,11 @@ public class MouseAim : MonoBehaviour
 
 | 방법 | 추천 상황 |
 |---|---|
-| `OverlapPoint` | 게임 안의 2D 물체 |
+| `OverlapPoint` | 게임 안의 2D 게임오브젝트 |
 | [Button](ui-button.html) | 화면 버튼 |
 | `IPointerClickHandler` | [직접 만든 UI](ui-custom.html) |
 
 ## 주의할 점
 
-- 클릭할 물체에 Collider 2D가 있어야 한다.
-- UI 버튼을 눌렀을 때 뒤의 물체까지 클릭되면 `EventSystem.current.IsPointerOverGameObject()`가 참일 때 건너뛴다.
+- 클릭할 게임오브젝트에 Collider 2D가 있어야 한다.
+- UI 버튼을 눌렀을 때 뒤의 게임오브젝트까지 클릭되면 `EventSystem.current.IsPointerOverGameObject()`가 참일 때 건너뛴다.

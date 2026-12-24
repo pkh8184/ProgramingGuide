@@ -66,7 +66,7 @@ public class Monster
 
 ### 2. 클래스로 실제 몬스터 만들기
 
-클래스로 만든 실제 데이터를 **객체**라고 한다. `new`를 써서 만든다.
+클래스로 만든 실제 데이터를 **객체**라고 한다. `new`를 써서 만든다. Hierarchy에 있는 [게임오브젝트](gameobject.html)도 객체의 한 종류다.
 
 ```csharp file
 using UnityEngine;
@@ -118,8 +118,8 @@ Unity 스크립트도 클래스다. 클래스 이름 뒤에 `: MonoBehaviour`가
 | | 일반 클래스 | Unity 스크립트 |
 |---|---|---|
 | 모양 | `class Monster` | `class Player : MonoBehaviour` |
-| 만드는 방법 | `new`를 쓴다 | 물체에 붙인다 |
-| 쓰는 곳 | 데이터를 묶을 때 | 화면 속 물체를 움직일 때 |
+| 만드는 방법 | `new`를 쓴다 | 게임오브젝트에 붙인다 |
+| 쓰는 곳 | 데이터를 묶을 때 | 게임오브젝트를 움직일 때 |
 
 처음에는 거의 모든 클래스에 `: MonoBehaviour`를 붙인다. 이것이 무엇인지는 [MonoBehaviour](monobehaviour.html)에서 설명한다.
 

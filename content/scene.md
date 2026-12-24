@@ -55,12 +55,12 @@ public class SceneLoader : MonoBehaviour
 
 ## 장면 사이에 값 전달하기
 
-장면이 바뀌면 이전 장면의 물체와 변수는 모두 없어진다.
+장면이 바뀌면 이전 장면의 게임오브젝트와 변수는 모두 없어진다.
 
 | 방법 | 추천 상황 |
 |---|---|
 | `static` 변수 | 선택한 스테이지 번호 같은 간단한 값 |
-| `DontDestroyOnLoad` | 소리 관리처럼 계속 있어야 하는 물체 |
+| `DontDestroyOnLoad` | 소리 관리처럼 계속 있어야 하는 게임오브젝트 |
 | [저장](save-data.html) | 게임을 껐다 켜도 남아야 하는 값 |
 
 ## 주의할 점

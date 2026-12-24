@@ -73,7 +73,7 @@ public class NullCheck : MonoBehaviour
 }
 ```
 
-`Debug.LogWarning`에 `this`를 함께 넣으면 Console의 문구를 눌렀을 때 문제가 있는 물체가 Hierarchy에서 표시된다.
+`Debug.LogWarning`에 `this`를 함께 넣으면 Console의 문구를 눌렀을 때 문제가 있는 게임오브젝트가 Hierarchy에서 표시된다.
 
 ### 확인하는 기준
 
@@ -82,4 +82,4 @@ public class NullCheck : MonoBehaviour
 
 ## 주의할 점
 
-Unity의 물체와 컴포넌트에는 `?.`를 쓰지 않고 `== null`로 확인한다. `Destroy`한 물체는 `?.`로는 비어 있는 것으로 처리되지 않아 오류가 날 수 있다.
+게임오브젝트와 컴포넌트에는 `?.`를 쓰지 않고 `== null`로 확인한다. `Destroy`한 것은 `?.`로는 비어 있는 것으로 처리되지 않아 오류가 날 수 있다.

@@ -5,7 +5,7 @@
 
 1. Canvas 안에 Image `PausePanel`을 만들어 화면 전체로 늘이고 반투명한 검은색으로 바꾼다.
 2. 안에 글자 `Paused`와 버튼 `Resume`을 넣는다.
-3. 빈 물체 `PauseMenu`를 만들고 아래 스크립트를 붙인다. **`PausePanel`에 붙이지 않는다.** 꺼진 물체에서는 `Update`가 실행되지 않아 Esc로 열 수 없다.
+3. 빈 게임오브젝트 `PauseMenu`를 만들고 아래 스크립트를 붙인다. **`PausePanel`에 붙이지 않는다.** 꺼진 게임오브젝트에서는 `Update`가 실행되지 않아 Esc로 열 수 없다.
 
 ```csharp file game
 using UnityEngine;

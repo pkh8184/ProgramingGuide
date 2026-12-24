@@ -64,4 +64,4 @@ public class MoveRight : MonoBehaviour
 
 ## 직접 해보기
 
-원 물체에 `MoveRight`를 붙여 실행한다. `Vector3.right`를 `Vector3.up`으로 바꾸면 위로 움직인다.
+원(Circle)에 `MoveRight`를 붙여 실행한다. `Vector3.right`를 `Vector3.up`으로 바꾸면 위로 움직인다.

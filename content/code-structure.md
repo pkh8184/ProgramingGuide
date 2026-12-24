@@ -31,7 +31,7 @@ public class Player : MonoBehaviour
 |---|---|---|
 | `using UnityEngine;` | [using](using.html) | Unity가 만든 기능을 이 파일에서 쓰겠다 |
 | `public class Player` | [클래스](class.html) 만들기 | `Player`라는 이름의 묶음을 만든다 |
-| `: MonoBehaviour` | [상속](monobehaviour.html) | 물체에 붙일 수 있는 스크립트로 만든다 |
+| `: MonoBehaviour` | [상속](monobehaviour.html) | 게임오브젝트에 붙일 수 있는 스크립트로 만든다 |
 | `{` `}` | [범위](dict-symbol.html) | 클래스나 함수의 시작과 끝이다 |
 | `private` | [접근 제한자](access.html) | 이 클래스 안에서만 쓴다 |
 | `int hp = 100;` | [변수](variable.html) 만들기 | 체력을 기억한다 |

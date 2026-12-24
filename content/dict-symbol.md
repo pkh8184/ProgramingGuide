@@ -191,7 +191,7 @@ string state = hp > 0 ? "생존" : "쓰러짐";
 ```
 
 ### 비어 있지 않으면 실행 ?.
-왼쪽이 비어 있지 않을 때만 뒤를 실행한다. Unity의 물체와 컴포넌트에는 쓰지 않는다.
+왼쪽이 비어 있지 않을 때만 뒤를 실행한다. 게임오브젝트와 컴포넌트에는 쓰지 않는다.
 
 ```csharp given System.Action:onOpen
 onOpen?.Invoke();

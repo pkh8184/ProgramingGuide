@@ -51,9 +51,9 @@ Assets/Scripts/Player.cs(12,20): error CS1002: ; expected
 | 이름 | 원인 | 해결 방법 |
 |---|---|---|
 | `NullReferenceException` | 비어 있는 변수를 썼다 | 변수에 값을 넣었는지, `FindWithTag`로 찾는 태그가 맞는지 확인한다 |
-| `MissingComponentException` | 붙어 있지 않은 컴포넌트를 썼다 | `GetComponent`로 가져올 컴포넌트를 물체에 붙인다 |
-| `UnassignedReferenceException` | Inspector 항목을 연결하지 않았다 | `None`으로 된 항목에 물체를 끌어다 놓는다 |
-| `MissingReferenceException` | 이미 없앤 물체를 썼다 | `Destroy`한 뒤에도 쓰는 곳이 있는지 확인한다 |
+| `MissingComponentException` | 붙어 있지 않은 컴포넌트를 썼다 | `GetComponent`로 가져올 컴포넌트를 게임오브젝트에 붙인다 |
+| `UnassignedReferenceException` | Inspector 항목을 연결하지 않았다 | `None`으로 된 항목에 게임오브젝트를 끌어다 놓는다 |
+| `MissingReferenceException` | 이미 없앤 게임오브젝트를 썼다 | `Destroy`한 뒤에도 쓰는 곳이 있는지 확인한다 |
 | `ArgumentOutOfRangeException` | 리스트의 범위를 벗어났다 | 인덱스가 `Count`보다 작은지 확인한다 |
 | `IndexOutOfRangeException` | 배열의 범위를 벗어났다 | 인덱스가 `Length`보다 작은지 확인한다 |
 | `InvalidOperationException` (Input 관련) | 이전 입력 방식을 썼다 | `Keyboard.current`로 바꾼다. [키 입력](input.html) 참고 |
@@ -61,7 +61,7 @@ Assets/Scripts/Player.cs(12,20): error CS1002: ; expected
 
 ## 오류는 없는데 동작하지 않을 때
 
-1. 스크립트를 물체에 붙였는가?
+1. 스크립트를 게임오브젝트에 붙였는가?
 2. `Start`, `Update`, `OnTriggerEnter2D`의 철자와 대소문자가 정확한가?
 3. 코드를 저장했는가?
 4. Inspector의 값이 코드와 다르지 않은가?

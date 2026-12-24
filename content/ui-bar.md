@@ -42,7 +42,7 @@ public class SmoothBar : MonoBehaviour
 
 | 방법 | 장점 | 추천 상황 |
 |---|---|---|
-| World Space Canvas | 물체의 자식으로 넣으면 끝난다 | 적이 몇 마리일 때 |
+| World Space Canvas | 게임오브젝트의 자식으로 넣으면 끝난다 | 적이 몇 마리일 때 |
 | 화면 UI를 따라 움직이기 | 크기가 일정하고 다른 UI와 함께 관리한다 | 이름표, 말풍선, 적이 많을 때 |
 
 ```csharp file

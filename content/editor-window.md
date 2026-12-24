@@ -3,14 +3,14 @@
 
 ## 활용할 수 있는 작업
 
-- 선택한 물체의 이름을 한꺼번에 바꾸기
-- 물체를 같은 간격으로 배치하기
+- 선택한 게임오브젝트의 이름을 한꺼번에 바꾸기
+- 게임오브젝트를 같은 간격으로 배치하기
 - 연결이 빠진 항목 찾기
 - 아이템 데이터를 한 창에서 관리하기
 
 ## 작성 방법
 
-선택한 물체의 이름과 간격을 정리하는 창이다. `Editor` 폴더에 둔다.
+선택한 게임오브젝트의 이름과 간격을 정리하는 창이다. `Editor` 폴더에 둔다.
 
 ```csharp file
 using UnityEditor;
@@ -33,7 +33,7 @@ public class ArrangeWindow : EditorWindow
         spacing = EditorGUILayout.FloatField("간격", spacing);
 
         GameObject[] selected = Selection.gameObjects;
-        EditorGUILayout.LabelField("선택한 물체", selected.Length + "개");
+        EditorGUILayout.LabelField("선택한 게임오브젝트", selected.Length + "개");
 
         using (new EditorGUI.DisabledScope(selected.Length == 0))
         {
@@ -81,7 +81,7 @@ public class ArrangeWindow : EditorWindow
 | `[MenuItem("Tools/...")]` | 위쪽 메뉴에 항목을 추가한다 |
 | `GetWindow` | 창을 연다. 이미 있으면 앞으로 가져온다 |
 | `OnGUI` | 창을 그릴 때마다 실행된다. 입력칸과 버튼을 순서대로 적는다 |
-| `Selection.gameObjects` | 지금 선택한 물체들 |
+| `Selection.gameObjects` | 지금 선택한 게임오브젝트들 |
 | `Undo.RecordObject` | 바꾸기 **전에** 호출한다. `Ctrl + Z`가 된다 |
 | `Repaint` | 창을 다시 그린다 |
 
@@ -127,7 +127,7 @@ public class EmptyFieldFinder
 }
 ```
 
-경고를 누르면 해당 물체가 표시된다. 일부러 비워 둔 항목도 함께 나오므로 확인하고 고친다.
+경고를 누르면 해당 게임오브젝트가 표시된다. 일부러 비워 둔 항목도 함께 나오므로 확인하고 고친다.
 
 ## 주의할 점
 

@@ -7,11 +7,11 @@
 |---|---|
 | Animation Clip | 동작 하나. 예: 달리기 |
 | Animator Controller | 어떤 때 어떤 동작으로 바꿀지 정한 것 |
-| Animator | 물체에 붙여 재생하는 컴포넌트 |
+| Animator | 게임오브젝트에 붙여 재생하는 컴포넌트 |
 
 ## 만드는 순서
 
-1. 물체를 선택하고 **Window > Animation > Animation**을 연다.
+1. 게임오브젝트를 선택하고 **Window > Animation > Animation**을 연다.
 2. **Create**를 눌러 `Idle`로 저장하고 그림을 순서대로 끌어다 놓는다. 같은 방법으로 `Run`을 만든다.
 3. **Window > Animation > Animator**를 연다.
 4. Parameters의 **+**에서 Bool `IsRunning`과 Trigger `Attack`을 만든다.

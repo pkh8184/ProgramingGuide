@@ -12,10 +12,10 @@
 
 | 창 이름 | 하는 일 |
 |---|---|
-| Hierarchy | 현재 장면에 있는 물체의 목록 |
-| Scene | 물체를 배치하는 화면 |
+| Hierarchy | 현재 장면의 게임오브젝트 목록. 플레이어, 적, 카메라처럼 게임에 놓는 것 하나하나를 **게임오브젝트**라고 한다 |
+| Scene | 게임오브젝트를 배치하는 화면 |
 | Game | 실행했을 때 보이는 화면 |
-| Inspector | 선택한 물체의 설정값 |
+| Inspector | 선택한 게임오브젝트의 설정값 |
 | Project | 프로젝트에 들어 있는 파일 목록 |
 | Console | 코드가 출력한 문구와 오류 |
 
@@ -25,8 +25,8 @@ Console 창이 안 보이면 메뉴에서 **Window > General > Console**을 누�
 
 **스크립트**는 C# 코드를 적는 파일이다. 파일 이름은 `.cs`로 끝난다.
 
-1. Hierarchy의 빈 곳을 오른쪽 클릭하고 **Create Empty**를 누른다. 빈 물체가 생긴다.
-2. 그 물체를 선택하고 Inspector에서 **Add Component**를 누른다.
+1. Hierarchy의 빈 곳을 오른쪽 클릭하고 **Create Empty**를 누른다. 빈 게임오브젝트가 생긴다.
+2. 그 게임오브젝트를 선택하고 Inspector에서 **Add Component**를 누른다.
 3. 검색창에 `HelloCode`를 입력하고 **New script**를 누른 뒤 **Create and Add**를 누른다.
 4. Project 창에 생긴 `HelloCode` 파일을 더블클릭한다.
 5. 내용을 모두 지우고 아래 코드를 넣은 뒤 `Ctrl + S`로 저장한다.

@@ -287,7 +287,7 @@ public class TileNamespace : MonoBehaviour
     private void Start()
     {
         Vector3Int cell = ground.WorldToCell(transform.position);
-        ground.SetTile(cell, null);   // 이 물체가 있는 칸의 타일을 없앤다
+        ground.SetTile(cell, null);   // 이 게임오브젝트가 있는 칸의 타일을 없앤다
     }
 }
 ```

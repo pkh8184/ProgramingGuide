@@ -433,7 +433,7 @@ public class YieldWord : MonoBehaviour
 ```
 
 ### null
-비어 있음을 뜻하는 값. 연결된 물체가 없는 상태다.
+비어 있음을 뜻하는 값. 연결된 게임오브젝트가 없는 상태다.
 
 - 비어 있는 변수의 값이나 함수를 쓰면 `NullReferenceException` 오류가 난다. 위처럼 먼저 확인하면 막을 수 있다.
 

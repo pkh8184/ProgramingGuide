@@ -73,7 +73,7 @@ public class LessGarbage : MonoBehaviour
 
 ## 불러오고 내보내기
 
-- 장면을 바꾸면 이전 장면의 물체는 없어진다.
+- 장면을 바꾸면 이전 장면의 게임오브젝트는 없어진다.
 - `DontDestroyOnLoad`와 `static` 변수가 들고 있는 그림은 계속 남는다.
 - 장면이 연결한 것은 쓰지 않아도 모두 불러온다. 큰 그림을 한 장면에 다 연결하지 않는다.
 

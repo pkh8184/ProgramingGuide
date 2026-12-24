@@ -3,12 +3,12 @@
 
 ## Enemy 태그 만들기
 
-1. 아무 물체나 선택하고 Inspector 위쪽의 **Tag > Add Tag...**를 누른다.
+1. 아무 게임오브젝트나 선택하고 Inspector 위쪽의 **Tag > Add Tag...**를 누른다.
 2. **+**를 누르고 `Enemy`를 입력해 저장한다.
 
 ## 코드
 
-`PlayerHealth` 스크립트를 만들어 Player에 붙인다. `PlayerMove`는 그대로 둔다. 물체 하나에 스크립트를 여러 개 붙일 수 있다.
+`PlayerHealth` 스크립트를 만들어 Player에 붙인다. `PlayerMove`는 그대로 둔다. 게임오브젝트 하나에 스크립트를 여러 개 붙일 수 있다.
 
 ```csharp file game PlayerHealth
 using UnityEngine;
@@ -53,7 +53,7 @@ public class PlayerHealth : MonoBehaviour
 
 ## 연결
 
-Player를 선택하고 Player Health의 `Game Manager` 항목에 GameManager 물체를 끌어다 놓는다.
+Player를 선택하고 Player Health의 `Game Manager` 항목에 GameManager 게임오브젝트를 끌어다 놓는다.
 
 ## 코드 설명
 

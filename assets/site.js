@@ -173,16 +173,89 @@
     });
   }
 
-  // 지금 읽는 부분 표시
-  const marks = [...document.querySelectorAll('.here a')];
-  const heads = marks.map((a) => document.getElementById(a.hash.slice(1)));
-  const mark = () => {
-    let now = 0;
-    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) now = i; });
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = heads.length - 1;
-    marks.forEach((a, i) => a.classList.toggle('now', i === now));
-  };
-  if (marks.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
+  // 페이지 맨 위의 목록이 화면을 벗어나면 고정 바로 바꿔 보여 준다.
+  const index = $('index');
+  if (index) {
+    const bar = document.createElement('nav');
+    bar.className = 'bar';
+    bar.setAttribute('aria-label', '페이지 안 이동');
+    bar.innerHTML = '<div><ul></ul><button type="button" aria-expanded="false">전체 목록</button></div><div><ul></ul></div>';
+    const [groupRow, itemRow] = bar.querySelectorAll('ul');
+    const toggle = bar.querySelector('button');
+    const full = index.cloneNode(true);
+    full.removeAttribute('id');
+    full.querySelector('p').remove();
+    full.hidden = true;
+    bar.append(full);
+
+    const linkIn = (row, a) => {
+      const li = document.createElement('li');
+      const link = a.cloneNode(true);
+      li.append(link);
+      row.append(li);
+      return link;
+    };
+    const target = (a) => document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const groups = [...index.querySelectorAll(':scope > ul > li')].map((li) => {
+      const [first, ...items] = li.querySelectorAll('a');
+      return { head: target(first), link: linkIn(groupRow, first), items: items.map((a) => ({ a, head: target(a) })) };
+    });
+    itemRow.parentElement.hidden = !groups.some((g) => g.items.length);
+    $('main').before(bar);
+    // 줄의 높이를 고정해 묶음이 바뀌어도 바가 흔들리지 않게 한다
+    itemRow.style.minHeight = `${groupRow.offsetHeight}px`;
+    const barHeight = bar.offsetHeight;
+    const line = 60 + barHeight + 14;   // 이동한 제목이 고정 바에 가리지 않는 위치
+    document.documentElement.style.scrollPaddingTop = `${line}px`;
+
+    const center = (row, link) => { row.scrollLeft = link.offsetLeft - row.offsetLeft - (row.clientWidth - link.offsetWidth) / 2; };
+    const setFull = (on) => {
+      full.hidden = !on;
+      toggle.setAttribute('aria-expanded', on);
+      toggle.textContent = on ? '닫기' : '전체 목록';
+    };
+    let group;
+    let item;
+    const mark = () => {
+      const show = index.getBoundingClientRect().bottom < line;
+      if (!show && !bar.hidden) setFull(false);
+      bar.hidden = !show;
+      if (!show) return;
+
+      // 페이지 끝에서는 더 내려갈 수 없으므로, 이동한 제목이나 마지막 제목을 기준으로 한다
+      let limit = line + 8;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+        const top = location.hash ? target(location)?.getBoundingClientRect().top : undefined;
+        limit = top >= line - 8 && top < innerHeight ? top + 1 : innerHeight;
+      }
+      const passed = (x) => x.head.getBoundingClientRect().top <= limit;
+      const nowGroup = groups.findLast(passed) ?? groups[0];
+      if (nowGroup !== group) {
+        group = nowGroup;
+        item = null;
+        for (const g of groups) g.link.classList.toggle('now', g === group);
+        itemRow.replaceChildren();
+        for (const x of group.items) x.link = linkIn(itemRow, x.a);
+        itemRow.scrollLeft = 0;
+        center(groupRow, group.link);
+      }
+      const nowItem = group.items.findLast(passed);
+      if (nowItem !== item) {
+        item = nowItem;
+        for (const x of group.items) x.link.classList.toggle('now', x === item);
+        if (item) center(itemRow, item.link);
+      }
+    };
+    toggle.addEventListener('click', () => setFull(full.hidden));
+    full.addEventListener('click', (e) => { if (e.target.closest('a')) setFull(false); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.bar')) setFull(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setFull(false); });
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    addEventListener('hashchange', mark);
+    mark();
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  }
 
   document.querySelector('#side [aria-current]')?.scrollIntoView({ block: 'center' });
 }

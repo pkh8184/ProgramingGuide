@@ -29,7 +29,7 @@ public class CameraFollow : MonoBehaviour
 
 ## 화면 흔들기
 
-카메라를 빈 물체의 자식으로 넣고, 부모에는 `CameraFollow`, 카메라에는 `CameraShake`를 붙인다. 서로 위치를 덮어쓰지 않는다. 부모의 z는 `0`, 카메라의 z는 `-10`으로 둔다.
+카메라를 빈 게임오브젝트의 자식으로 넣고, 부모에는 `CameraFollow`, 카메라에는 `CameraShake`를 붙인다. 서로 위치를 덮어쓰지 않는다. 부모의 z는 `0`, 카메라의 z는 `-10`으로 둔다.
 
 ```csharp file
 using System.Collections;

@@ -17,8 +17,8 @@
 | [매개변수](method.html) | 함수가 받는 데이터 |
 | [호출](method.html) | 함수를 실행하는 것 |
 | [클래스](class.html) | 변수와 함수를 묶은 설계도 |
-| [객체](class.html) | 클래스로 만든 실제 데이터 |
-| [MonoBehaviour](monobehaviour.html) | 물체에 붙일 수 있는 스크립트의 기본 클래스 |
+| [객체](class.html) | 클래스로 만든 실제 데이터. 게임오브젝트도 객체의 한 종류다 |
+| [MonoBehaviour](monobehaviour.html) | 게임오브젝트에 붙일 수 있는 스크립트의 기본 클래스 |
 | [상속](monobehaviour.html) | 다른 클래스의 기능을 물려받는 것 |
 | [접근 제한자](access.html) | 다른 클래스가 쓸 수 있는지 정하는 것 |
 | [속성](inspector.html) | `[SerializeField]`처럼 변수 앞에 붙이는 설정 |
@@ -32,21 +32,22 @@
 
 | 용어 | 뜻 |
 |---|---|
-| 장면 (Scene) | 게임의 화면 하나. 물체를 배치하는 단위 |
-| [게임오브젝트](gameobject.html) | 장면에 있는 물체 |
-| [컴포넌트](gameobject.html) | 물체에 붙이는 기능 |
+| 장면 (Scene) | 게임의 화면 하나. 게임오브젝트를 배치하는 단위 |
+| [게임오브젝트](gameobject.html) | Hierarchy에 보이는 것 하나하나. 플레이어, 적, 카메라 등 |
+| [컴포넌트](gameobject.html) | 게임오브젝트에 붙이는 기능 |
+| [붙인다](gameobject.html) | 게임오브젝트에 컴포넌트나 스크립트를 추가하는 것 |
 | [스크립트](setup.html) | C# 코드를 적은 파일 |
 | [프레임](lifecycle.html) | 화면 한 장 |
-| [Inspector](inspector.html) | 선택한 물체의 설정값을 보여 주는 창 |
+| [Inspector](inspector.html) | 선택한 게임오브젝트의 설정값을 보여 주는 창 |
 | [Collider](collision.html) | 충돌을 감지하는 범위 |
 | [트리거](collision.html) | 막지 않고 닿은 것만 알려 주는 충돌 |
-| [태그](collision.html) | 물체를 구분하는 이름표 |
-| [프리팹](prefab.html) | 물체를 파일로 저장한 것 |
+| [태그](collision.html) | 게임오브젝트를 구분하는 이름표 |
+| [프리팹](prefab.html) | 게임오브젝트를 파일로 저장한 것 |
 | [UI](ui-text.html) | 점수, 버튼처럼 화면에 표시되는 정보 |
 | [프로퍼티](property.html) | 읽기와 쓰기 권한을 따로 정하는 값 |
 | [이벤트](event.html) | 일이 생겼다고 알리는 신호 |
 | [싱글턴](sound.html) | 게임 전체에 하나만 두고 어디서나 쓰는 구조 |
-| [오브젝트 풀](object-pool.html) | 물체를 끄고 켜며 다시 쓰는 방법 |
+| [오브젝트 풀](object-pool.html) | 게임오브젝트를 끄고 켜며 다시 쓰는 방법 |
 | [데이터 에셋](scriptable-object.html) | 설정값을 파일로 만든 것 |
 | [Anchor](ui-layout.html) | UI의 위치를 잡는 기준점 |
 | [커스텀 UI](ui-custom.html) | 필요한 동작을 직접 만든 UI 부품 |
@@ -69,4 +70,4 @@
 | [드로우 콜](perf-draw.html) | 그리라는 명령 한 번 |
 | [아틀라스](perf-draw.html) | 여러 그림을 합친 한 장 |
 | [코어](perf-job.html) | CPU에서 계산을 맡는 부분. 여러 개가 동시에 일한다 |
-| [스레드](app-java.html) | 코드가 실행되는 흐름. Unity 물체는 기본 스레드에서만 다룬다 |
+| [스레드](app-java.html) | 코드가 실행되는 흐름. 게임오브젝트는 기본 스레드에서만 다룬다 |

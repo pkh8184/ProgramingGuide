@@ -11,7 +11,7 @@
 
 ## 소리 관리 스크립트
 
-여러 곳에서 쓰므로 소리를 재생하는 물체 하나를 두고 모두가 여기에 요청한다.
+여러 곳에서 쓰므로 소리를 재생하는 게임오브젝트 하나를 두고 모두가 여기에 요청한다.
 
 ```csharp file sound
 using UnityEngine;
@@ -84,6 +84,6 @@ public class CoinSound : MonoBehaviour
 
 ## 주의할 점
 
-- 코인 물체에 Audio Source를 붙이고 바로 `Destroy`하면 소리도 끊긴다. 위처럼 다른 물체에서 재생한다.
+- 코인 게임오브젝트에 Audio Source를 붙이고 바로 `Destroy`하면 소리도 끊긴다. 위처럼 다른 게임오브젝트에서 재생한다.
 - 배경 음악은 Audio Source의 **Loop**와 **Play On Awake**를 켠다.
 - 파티클은 Hierarchy에서 **Effects > Particle System**으로 만들고 Looping을 끈다.
