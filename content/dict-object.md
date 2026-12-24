@@ -324,6 +324,9 @@ SpriteRenderer에 표시되는 그림.
 spriteRenderer.color = Color.red;
 ```
 
+### color.a {\bcolor\.a\b}
+색의 투명도. 0은 보이지 않고 1은 완전히 보인다.
+
 ### Color.red {\bColor\.red\b}
 빨간색. `Color.blue`, `Color.yellow`, `Color.white`도 있다.
 
@@ -466,6 +469,9 @@ RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right);
 ```csharp given RaycastHit2D:hit
 Debug.Log(hit.distance);
 ```
+
+### LayerMask.NameToLayer {\bLayerMask\.NameToLayer\b}
+레이어 이름을 번호로 바꾼다. 없는 이름이면 -1이다.
 
 ### LayerMask {\bLayerMask\b}
 확인할 Layer를 고르는 자료형.

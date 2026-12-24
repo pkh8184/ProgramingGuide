@@ -45,7 +45,7 @@ function declared(code) {
     ...[...code.matchAll(/\bevent [\w<>, ]+ (\w+);/g)].map((m) => m[1]),
   ];
   classes.push(...classes.filter((n) => n.endsWith('Attribute')).map((n) => n.slice(0, -9)));
-  const functions = [...code.matchAll(/\b(?:private|public|protected) (?:(?:static|override|virtual) )*[\w<>[\]]+ (\w+)\(/g)].map((m) => m[1]);
+  const functions = [...code.matchAll(/\b(?:private|public|protected) (?:(?:static|override|virtual) )*(?:\([^)]*\)|[\w<>[\]]+) (\w+)(?:<\w+>)?\(/g)].map((m) => m[1]);
   functions.push(...[...code.matchAll(/^\s*void (\w+)\(/gm)].map((m) => m[1]));
   return { classes, functions, members };
 }
@@ -59,7 +59,7 @@ export function explain(source, dictionary, current, isFile) {
   const used = found.filter((d) => d.slug !== 'dict-word');
   const { classes, functions, members } = declared(code);
   const names = new Set(found.map((d) => d.name));
-  const variables = [...code.matchAll(/\b([\w<>[\]]+) (\w+)(?=\s*(?:=(?!=)|;|,|\)| in ))/g)]
+  const variables = [...code.matchAll(/\b([\w<>[\]]+(?:\[,\])?) (\w+)(?=\s*(?:=(?!=)|;|,|\)| in ))/g)]
     .filter(([, type, n]) => !['return', 'using', 'namespace', 'new', 'class', 'case', 'in'].includes(type) && !names.has(n)).map((m) => m[2]);
   const own = [
     ...classes.map((n) => [n, '클래스']),
@@ -86,7 +86,7 @@ export function undocumented(snippets, dictionary) {
     const own = new Set([
       ...Object.values(declared(scope)).flat(),
       ...[...scope.matchAll(/\bnamespace (\w+)/g)].map((m) => m[1]),
-      ...[...scope.matchAll(/\b[\w<>[\]]+ (\w+)\s*(?==|;|,|\)| in )/g)].map((m) => m[1]),
+      ...[...scope.matchAll(/\b[\w<>[\]]+(?:\[,\])? (\w+)\s*(?==|;|,|\)| in )/g)].map((m) => m[1]),
       ...[...scope.matchAll(/\(?(\w+)(?:, (\w+)\))? =>/g)].flatMap((m) => [m[1], m[2]]),
       ...s.given.map((g) => g.split(' ')[1]),
     ]);

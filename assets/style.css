@@ -162,3 +162,5 @@ th { color: var(--muted); font-weight: 600; font-size: 15px; }
   .map section { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) { .index.deep > ul > li { grid-template-columns: minmax(0, 1fr); } body { font-size: 16px; } pre { font-size: 14px; padding: 16px; } table { font-size: 15px; } }
+.answer { margin: 16px 0 0; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; }
+.answer > summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--green); }

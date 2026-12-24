@@ -133,3 +133,5 @@ public class ReturnExample : MonoBehaviour
 ## 직접 해보기
 
 `DamageExample`에 체력을 늘리는 `Heal(int amount)`를 만들고, `Start` 마지막에 `Heal(10);`을 넣는다. 최종 체력은 30이다.
+
+더 연습하려면 [함수 응용 30일](fn-01.html)을 하루에 한 페이지씩 본다.

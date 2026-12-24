@@ -120,6 +120,9 @@ public class TilemapWord : MonoBehaviour
 }
 ```
 
+### Component {\bComponent\b}
+모든 컴포넌트의 바탕이 되는 클래스. `where T : Component`처럼 컴포넌트만 받게 할 때 쓴다.
+
 ## 2D 물리
 
 ### Rigidbody2D {\bRigidbody2D\b}
@@ -488,3 +491,6 @@ public class WriterWord : MonoBehaviour
 
 ### Exception {\bException\b}
 실행 중에 생긴 오류의 정보. `using System;`이 필요하다.
+
+### Func {\bFunc<}
+결과가 있는 함수를 담는 자료형. `< >`의 맨 뒤가 결과의 자료형이다. [18일: Func](fn-18.html)

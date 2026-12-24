@@ -282,6 +282,9 @@ Debug.Log(hp);   // 100
 ### Mathf.Approximately {\bMathf\.Approximately\b}
 소수 두 개가 거의 같은지 확인한다. 소수는 `==`로 비교하면 틀릴 수 있다.
 
+### Mathf.Infinity {\bMathf\.Infinity\b}
+어떤 수보다도 큰 값. 가장 작은 것을 찾을 때 처음 값으로 쓴다.
+
 ## Mathf: 반올림
 
 ### Mathf.RoundToInt {\bMathf\.RoundToInt\b}
@@ -454,6 +457,9 @@ float speed = body.linearVelocity.magnitude;
 
 ### sqrMagnitude {\.sqrMagnitude\b}
 길이의 제곱. 거리를 비교만 할 때 쓴다.
+
+### Vector3.Lerp {\bVector[23]\.Lerp\b}
+두 위치 사이의 위치를 비율로 구한다. 0은 앞의 위치, 1은 뒤의 위치다.
 
 ### Vector3.Distance {\bVector[23]\.Distance\b}
 두 위치 사이의 거리.
